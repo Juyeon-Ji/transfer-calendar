@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>현찬·현빈 2027 편입 캘린더</title>
+  <meta name="description" content="2027학년도 편입 원서 마감·필기시험 일정 캘린더" />
+  <meta property="og:title" content="현찬·현빈 2027 편입 캘린더" />
+  <meta property="og:description" content="원서 마감 · 필기시험 타임라인 한눈에 보기" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-2: #f1f3f6;
+      --border: #e5e8ee;
+      --text: #111827;
+      --text-2: #4b5563;
+      --text-3: #8b95a5;
+      --chan: #2563eb;
+      --chan-dot: #3b82f6;
+      --chan-bg: #eff6ff;
+      --chan-border: #bfdbfe;
+      --bin: #db2777;
+      --bin-dot: #ec4899;
+      --bin-bg: #fdf2f8;
+      --bin-border: #fbcfe8;
+      --both: #7c3aed;
+      --both-dot: #8b5cf6;
+      --both-bg: #f5f3ff;
+      --both-border: #ddd6fe;
+      --done: #15803d;
+      --done-bg: #f0fdf4;
+      --done-border: #86efac;
+      --urgent: #dc2626;
+      --urgent-bg: #fef2f2;
+      --urgent-border: #fecaca;
+      --extra: #64748b;
+      --extra-bg: #f8fafc;
+      --extra-border: #cbd5e1;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0d12;
+        --surface: #141720;
+        --surface-2: #1c202c;
+        --border: #262b38;
+        --text: #f3f4f6;
+        --text-2: #9ca3af;
+        --text-3: #6b7280;
+        --chan: #60a5fa;
+        --chan-dot: #60a5fa;
+        --chan-bg: rgba(37, 99, 235, 0.16);
+        --chan-border: rgba(96, 165, 250, 0.35);
+        --bin: #f472b6;
+        --bin-dot: #f472b6;
+        --bin-bg: rgba(219, 39, 119, 0.16);
+        --bin-border: rgba(244, 114, 182, 0.35);
+        --both: #a78bfa;
+        --both-dot: #a78bfa;
+        --both-bg: rgba(124, 58, 237, 0.16);
+        --both-border: rgba(167, 139, 250, 0.35);
+        --done: #4ade80;
+        --done-bg: rgba(22, 163, 74, 0.16);
+        --done-border: rgba(74, 222, 128, 0.35);
+        --urgent: #f87171;
+        --urgent-bg: rgba(220, 38, 38, 0.16);
+        --urgent-border: rgba(248, 113, 113, 0.35);
+        --extra: #94a3b8;
+        --extra-bg: rgba(100, 116, 139, 0.12);
+        --extra-border: rgba(148, 163, 184, 0.28);
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--text-2);
+      margin-top: 2px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-2);
+      align-items: center;
+    }
+
+    .dot-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Urgent Banner */
+    .urgent-banner {
+      background: var(--urgent-bg);
+      border: 1px solid var(--urgent-border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .urgent-badge {
+      background: var(--urgent);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+
+    .urgent-text strong { color: var(--urgent); }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .view-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .view-tabs .seg-btn {
+      width: 100%;
+      text-align: center;
+      padding: 8px 6px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .switch-btn.on {
+      border-color: var(--text-3);
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .switch-track {
+      width: 30px;
+      height: 17px;
+      border-radius: 999px;
+      background: var(--border);
+      position: relative;
+      transition: background 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.15s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .switch-btn.on .switch-track {
+      background: var(--text);
+    }
+
+    .switch-btn.on .switch-thumb {
+      transform: translateX(13px);
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .sum-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .sum-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .sum-name {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sum-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    .sum-meta {
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.45;
+    }
+
+    /* Calendar Grid */
+    .calendars-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 780px) {
+      .calendars-wrap {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .cal-month {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cal-month span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+
+    .weekdays, .days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .weekdays div {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-3);
+      padding-bottom: 4px;
+    }
+
+    .weekdays div:first-child { color: #ef4444; }
+    .weekdays div:last-child { color: #3b82f6; }
+
+    .day-cell {
+      min-height: 66px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+      min-width: 0;
+    }
+
+    .day-cell.empty {
+      border-color: transparent;
+      background: transparent;
+      cursor: default;
+    }
+
+    .day-cell.today {
+      border-color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .day-cell.selected {
+      outline: 2px solid var(--chan);
+      outline-offset: -1px;
+    }
+
+    .day-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .day-cell.sun .day-num { color: #ef4444; }
+    .day-cell.sat .day-num { color: #3b82f6; }
+
+    .today-tag {
+      font-size: 9px;
+      font-family: inherit;
+      background: var(--text);
+      color: var(--bg);
+      padding: 0 3px;
+      border-radius: 4px;
+      line-height: 1.35;
+    }
+
+    .pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      padding: 2.5px 4px;
+      border-radius: 5px;
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pill-head {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .pill-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .p-dot {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .p-dot.chan { background: var(--chan-dot); }
+    .p-dot.bin { background: var(--bin-dot); }
+    .p-dot.extra { background: var(--extra); }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 10px calc(28px + env(safe-area-inset-bottom));
+      }
+      .cal-card {
+        padding: 12px 8px;
+      }
+      .weekdays, .days {
+        gap: 2.5px;
+      }
+      .day-cell {
+        min-height: 58px;
+        padding: 3px 2.5px;
+        border-radius: 7px;
+      }
+      .day-num {
+        font-size: 10.5px;
+      }
+      .today-tag {
+        font-size: 8px;
+        padding: 0 2.5px;
+      }
+      .pill {
+        font-size: 9.5px;
+        line-height: 1.18;
+        letter-spacing: -0.035em;
+        padding: 2px 2.5px;
+        border-radius: 4px;
+      }
+      .p-dot {
+        width: 4.5px;
+        height: 4.5px;
+      }
+    }
+
+    .pill.chan { background: var(--chan-bg); color: var(--chan); border-color: var(--chan-border); }
+    .pill.bin { background: var(--bin-bg); color: var(--bin); border-color: var(--bin-border); }
+    .pill.both { background: var(--both-bg); color: var(--both); border-color: var(--both-border); }
+    .pill.is-exam {
+      font-weight: 700;
+      border-width: 1.5px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .pill.is-done {
+      background: var(--done-bg) !important;
+      color: var(--done) !important;
+      border-color: var(--done-border) !important;
+      border-style: solid !important;
+      font-weight: 600;
+    }
+    .pill.deadline { background: var(--urgent-bg); color: var(--urgent); border-color: var(--urgent-border); border-style: dashed; font-weight: 500; }
+    .pill.extra { background: var(--extra-bg); color: var(--extra); border-color: var(--extra-border); border-style: dashed; }
+
+    .tl-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      margin-bottom: 4px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      line-height: 1.35;
+    }
+
+    .tag.exam {
+      background: #18181b;
+      color: #ffffff;
+      border-color: #18181b;
+    }
+
+    /* Detail Drawer / Section */
+    .detail-panel {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .detail-head {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Timeline View */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tl-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .tl-item.is-deadline {
+      border-left: 3px solid var(--urgent);
+    }
+
+    .tl-item.is-extra {
+      border-style: dashed;
+      opacity: 0.9;
+    }
+
+    .tl-date {
+      font-family: 'JetBrains Mono', monospace;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tl-day {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .tl-time {
+      font-size: 11.5px;
+      color: var(--text-2);
+    }
+
+    .tl-dday {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--text-2);
+      width: fit-content;
+    }
+
+    .tl-dday.today {
+      background: var(--urgent);
+      color: #fff;
+    }
+
+    .tl-body {
+      min-width: 0;
+    }
+
+    .tl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tl-univ {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .tag.chan { background: var(--chan-bg); color: var(--chan); border-color: var(--chan-border); }
+    .tag.bin { background: var(--bin-bg); color: var(--bin); border-color: var(--bin-border); }
+    .tag.both { background: var(--both-bg); color: var(--both); border-color: var(--both-border); }
+    .tag.deadline { background: var(--urgent-bg); color: var(--urgent); border-color: var(--urgent-border); }
+    .tag.extra { background: var(--extra-bg); color: var(--extra); border-color: var(--extra-border); }
+
+    .tl-major {
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .tl-note {
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .check-row {
+      margin-top: 8px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chk-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-2);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-label input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--chan);
+      cursor: pointer;
+    }
+
+    .chk-label.checked {
+      color: var(--both);
+      font-weight: 600;
+    }
+
+    .empty-msg {
+      color: var(--text-3);
+      font-size: 13px;
+      padding: 8px 0;
+    }
+
+    /* Roster View (대학·학과 한눈에 보기) */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .roster-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .roster-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .roster-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .roster-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .roster-sub {
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .roster-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    .roster-left {
+      min-width: 0;
+    }
+
+    .roster-univ {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .roster-major {
+      font-size: 12.5px;
+      color: var(--text-2);
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    .roster-right {
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .roster-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+
+    .status-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .status-badge.done { background: var(--done-bg); color: var(--done); border: 1px solid var(--done-border); }
+    .status-badge.pending { background: var(--urgent-bg); color: var(--urgent); border: 1px solid var(--urgent-border); }
+    .status-badge.plan { background: var(--bin-bg); color: var(--bin); border: 1px solid var(--bin-border); }
+    .status-badge.extra { background: var(--extra-bg); color: var(--extra); border: 1px solid var(--extra-border); }
+
+    /* Bottom Sheet / Modal for Date Detail */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 14px 16px calc(22px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 16px;
+        padding: 18px 20px;
+      }
+    }
+
+    .modal-grabber {
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: 0 auto 12px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-grabber { display: none; }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="title-row">
+        <div>
+          <h1>현찬·현빈 2027 편입 캘린더</h1>
+          <div class="subtitle">2026.12.09 기준 · 원서 마감 및 필기시험 타임라인</div>
+        </div>
+        <div class="legend">
+          <span class="dot-label"><span class="dot" style="background:var(--both-dot)"></span>둘 다</span>
+          <span class="dot-label"><span class="dot" style="background:var(--chan-dot)"></span>현찬</span>
+          <span class="dot-label"><span class="dot" style="background:var(--bin-dot)"></span>현빈</span>
+          <span class="dot-label"><span class="dot" style="background:var(--urgent)"></span>마감</span>
+          <span class="dot-label"><span class="dot" style="background:var(--done)"></span>완료</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="urgent-banner">
+      <span class="urgent-badge" id="urgentBadge">D-3</span>
+      <div class="urgent-text">
+        <strong>현찬 5곳·현빈 7곳 모두 원서·결제 완료!</strong>
+        첫 시험은 12/12(토) 10시 한국항공대 · 아주대 서류 마감은 12/15(화) 18시!
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="view-tabs" id="viewSwitch">
+        <button class="seg-btn active" data-view="calendar">📅 캘린더</button>
+        <button class="seg-btn" data-view="timeline">⏱️ 타임라인</button>
+        <button class="seg-btn" data-view="roster">🎓 대학·학과</button>
+      </div>
+      <div class="filter-bar">
+        <div class="segmented" id="personFilter">
+          <button class="seg-btn active" data-person="all">전체</button>
+          <button class="seg-btn" data-person="chan"><span class="dot" style="background:var(--chan-dot)"></span>현찬</button>
+          <button class="seg-btn" data-person="bin"><span class="dot" style="background:var(--bin-dot)"></span>현빈</button>
+        </div>
+        <button class="switch-btn" id="toggleExtra" type="button" aria-pressed="false">
+          <span>1월 추가 추천</span>
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Calendar View -->
+    <div id="calendarView">
+      <div class="calendars-wrap">
+        <div class="cal-card">
+          <div class="cal-month">2026년 12월 <span>원서 마감 &amp; 전반기 시험</span></div>
+          <div class="weekdays">
+            <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+          </div>
+          <div class="days" id="cal-2026-12"></div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-month">2027년 1월 <span>후반기 시험</span></div>
+          <div class="weekdays">
+            <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+          </div>
+          <div class="days" id="cal-2027-01"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:8px; font-size:11.5px; color:var(--text-3); text-align:center;">
+        날짜를 누르면 시간·위치 상세가 바로 열립니다
+      </div>
+    </div>
+
+    <!-- Timeline View -->
+    <div id="timelineView" class="hidden">
+      <div class="timeline" id="fullTimeline"></div>
+    </div>
+
+    <!-- Roster View -->
+    <div id="rosterView" class="hidden">
+      <div class="summary-grid">
+        <div class="sum-card">
+          <div class="sum-head">
+            <span class="sum-name"><span class="dot" style="background:var(--chan-dot)"></span>현찬</span>
+            <span class="sum-count">5곳 완료 + 1월 추가</span>
+          </div>
+          <div class="sum-meta">12월(항공·국민·건국·가천·홍익) 모두 결제 완료. 1월 인서울 대학 + 아주대·인하대 추가 지원 계획.</div>
+        </div>
+        <div class="sum-card">
+          <div class="sum-head">
+            <span class="sum-name"><span class="dot" style="background:var(--bin-dot)"></span>현빈</span>
+            <span class="sum-count">7곳 지원</span>
+          </div>
+          <div class="sum-meta">항공·국민·건국·가천·홍익 + 숭실(기계)·아주(기계). 12/12 항공대 첫 시험부터 1/11 아주대까지 겹침 없음.</div>
+        </div>
+      </div>
+      <div class="roster-grid" id="rosterGrid"></div>
+    </div>
+  </div>
+
+  <!-- Date Detail Bottom Sheet / Modal -->
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-grabber"></div>
+      <div class="modal-head">
+        <div class="modal-title" id="detailTitle">2026-12-09 (수) 일정</div>
+        <button class="modal-close" id="closeModal" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="timeline" id="detailList"></div>
+    </div>
+  </div>
+
+  <script>
+    // 실제 오늘(한국 시간) 기준으로 '오늘' 표시와 D-day가 자동 갱신됩니다.
+    const TODAY = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+    // Events data
+    const EVENTS = [
+      // Deadlines (접수 마감)
+      {
+        id: 'dl-hongik',
+        date: '2026-12-09',
+        time: '~17:00 마감',
+        type: 'deadline',
+        who: 'both',
+        done: true,
+        univ: '홍익대 원서 마감',
+        short: '홍익 마감',
+        major: '현찬: 산업·데이터공학과(결제 완료) / 현빈: 기계·시스템디자인공학과(결제 완료)',
+        note: '영어 25 + 수학 15 · 전적대 25%(동일계 5% 가산). 두 사람 모두 접수·결제 완료!',
+        checks: []
+      },
+      {
+        id: 'dl-soongsil',
+        date: '2026-12-10',
+        time: '~18:00 마감',
+        type: 'deadline',
+        who: 'bin',
+        done: true,
+        univ: '숭실대 원서 마감',
+        short: '숭실 마감',
+        major: '현빈: 기계공학부 (접수·결제 완료)',
+        note: '전형료 결제까지 완료! (1단계 합격 시 서류는 1/8~12 제출)',
+        checks: []
+      },
+      {
+        id: 'dl-inha',
+        date: '2026-12-11',
+        time: '~18:00 마감',
+        type: 'deadline',
+        who: 'chan',
+        univ: '인하대 원서 마감',
+        short: '인하 마감',
+        major: '현찬 추가 계획 (추천: 반도체시스템 10·공과계열 12)',
+        note: '모레 18:00 마감! 2단계 전적대 30% 반영(점수 차 최대 3점 수준).',
+        checks: ['현찬 접수 완료']
+      },
+      {
+        id: 'dl-ajou',
+        date: '2026-12-12',
+        time: '~18:00 마감',
+        type: 'deadline',
+        who: 'both',
+        univ: '아주대 원서 마감',
+        short: '아주 마감',
+        major: '현빈: 기계공학부(결제 완료) / 현찬: 추가 계획 (첨단신소재·전자·미래모빌리티 추천)',
+        note: '현빈 결제 완료(서류 필요 여부만 확인)! 현찬 추가 접수 시 12/12 항공대 시험날 저녁 18시 마감이므로 미리 접수 추천.',
+        checks: ['현찬 접수 완료', '현빈 서류 필요 여부 확인']
+      },
+
+      // Extra candidate deadlines
+      {
+        id: 'dl-extra-1217',
+        date: '2026-12-17',
+        time: '접수 마감일',
+        type: 'deadline',
+        who: 'extra',
+        univ: '세종·서강·광운·명지 원서 마감 (추가 후보)',
+        short: '세종·서강·광운·명지 마감',
+        major: '세종·광운·명지(12/14~17 접수) / 서강(12/15~17 접수)',
+        note: '1월 추천 학교 4곳이 같은 날 마감! 지원할 학교가 있으면 마감 시간(통상 17~18시) 전에 접수 필요.',
+        checks: []
+      },
+      {
+        id: 'dl-extra-skku',
+        date: '2026-12-18',
+        time: '접수 마감(예정)',
+        type: 'deadline',
+        who: 'extra',
+        univ: '성균관대 원서 마감 (추가 후보)',
+        short: '성균관 마감',
+        major: '12/16~18 접수 예정 · 영어 50 + 수학 50',
+        note: '1/2(토) 13:00 시험. 최종 요강 마감 시각 확인 필요.',
+        checks: []
+      },
+      {
+        id: 'dl-extra-dongguk',
+        date: '2026-12-23',
+        time: '접수 마감일',
+        type: 'deadline',
+        who: 'extra',
+        univ: '동국대 원서 마감 (추가 후보)',
+        short: '동국 마감',
+        major: '12/21~23 접수 · 기계로봇에너지(20)·시스템반도체(7)',
+        note: '1/10(일) 10:00 시험.',
+        checks: []
+      },
+
+      // Exams - December
+      {
+        id: 'ex-kau',
+        date: '2026-12-12',
+        time: '10:00~11:40 (09:30 입실)',
+        location: '경기도 고양시 덕양구 항공대학로 76 (한국항공대 캠퍼스)',
+        type: 'exam',
+        who: 'both',
+        univ: '한국항공대 필기시험',
+        short: '항공 10시',
+        major: '현찬: AI융합대학 / 현빈: AI융합대학',
+        note: '첫 시험! 공과·AI융합대학 오전 10시 시험(09:30 입실 완료). 수험표·신분증 필수!',
+        checks: ['수험표·시험장 확인']
+      },
+      {
+        id: 'ex-kookmin',
+        date: '2026-12-20',
+        time: '필기시험 (시간 수험표 확인)',
+        location: '서울 성북구 정릉로 77 (국민대 북악캠퍼스)',
+        type: 'exam',
+        who: 'both',
+        univ: '국민대 필기시험',
+        short: '국민대',
+        major: '현찬: 미래모빌리티학과(6명) / 현빈: 지능형반도체융합전자전공',
+        note: '12/12 항공대 이후 일주일 간격.',
+        checks: ['수험표·시험장 확인']
+      },
+      {
+        id: 'ex-konkuk',
+        date: '2026-12-24',
+        time: '14:00 시험',
+        location: '서울 광진구 능동로 120 (건국대 서울캠퍼스)',
+        type: 'exam',
+        who: 'both',
+        univ: '건국대 필기시험',
+        short: '건국 14시',
+        major: '현찬: 기계·로봇·자동차공학부(25명) / 현빈: 건축학전공',
+        note: '크리스마스 이브 오후 2시 시험.',
+        checks: ['수험표·시험장 확인']
+      },
+      {
+        id: 'ex-gachon',
+        date: '2026-12-28',
+        time: '필기시험 (시간 수험표 확인)',
+        location: '경기 성남시 수정구 성남대로 1342 (가천대 글로벌캠퍼스)',
+        type: 'exam',
+        who: 'both',
+        univ: '가천대 필기시험',
+        short: '가천대',
+        major: '현찬: 스마트팩토리전공(12명) / 현빈: 인공지능학과',
+        note: '자연계 수학 25문항(60분) 100% 반영.',
+        checks: ['수험표·시험장 확인']
+      },
+      {
+        id: 'ex-hongik',
+        date: '2026-12-31',
+        time: '필기시험 (시간 수험표 확인)',
+        location: '서울 마포구 와우산로 94 (홍익대 서울캠퍼스)',
+        type: 'exam',
+        who: 'both',
+        univ: '홍익대 서울 필기시험',
+        short: '홍익대',
+        major: '현찬: 산업·데이터공학과(15명) / 현빈: 기계·시스템디자인공학과',
+        note: '영어 25 + 수학 15. 12월 마지막 시험!',
+        checks: ['수험표·시험장 확인']
+      },
+
+      // Exams - January
+      {
+        id: 'ex-sejong-skku',
+        date: '2027-01-02',
+        time: '09:00 / 13:00',
+        location: '세종대(서울 광진구 능동로 209) / 성균관대(서울·수원 수험표 확인)',
+        type: 'exam',
+        who: 'extra',
+        univ: '세종대 / 성균관대 (추가 후보)',
+        short: '세종·성균',
+        major: '세종(12/14~17 접수, 수학) · 성균관(12/16~18 예정, 영어50+수학50)',
+        note: '현찬·현빈 1월 일정에 겹치지 않는 추가 선택지.',
+        checks: []
+      },
+      {
+        id: 'ex-soongsil',
+        date: '2027-01-05',
+        time: '10:00 시험',
+        location: '서울 동작구 상도로 369 (숭실대 캠퍼스)',
+        type: 'exam',
+        who: 'bin',
+        univ: '숭실대 필기시험',
+        short: '숭실 10시',
+        major: '현빈: 기계공학부',
+        note: '영어 25 + 수학 25 · 전적대 10%. 현찬도 12/10까지 추가 지원 고려 가능.',
+        checks: ['수험표·시험장 확인']
+      },
+      {
+        id: 'ex-inha',
+        date: '2027-01-08',
+        time: '15:00 시험',
+        location: '인천 미추홀구 인하로 100 (인하대 용현캠퍼스)',
+        type: 'exam',
+        who: 'chan',
+        univ: '인하대 필기시험',
+        short: '인하 15시',
+        major: '현찬 추가 계획 (반도체시스템 10명·공과계열 12명 추천)',
+        note: '오후 3시 시험. 원서 마감 12/11(목) 18:00.',
+        checks: ['수험표·시험장 확인']
+      },
+      {
+        id: 'ex-sogang',
+        date: '2027-01-09',
+        time: '10:00 시험',
+        location: '서울 마포구 백범로 35 (서강대 캠퍼스)',
+        type: 'exam',
+        who: 'extra',
+        univ: '서강대 필기시험 (추가 후보)',
+        short: '서강 10시',
+        major: '전자(10)·기계(8)·화공생명(7) · 12/15~17 접수',
+        note: '영어 30 + 수학 20. (같은 날 14:10 한양대 수학100%)',
+        checks: []
+      },
+      {
+        id: 'ex-dongguk',
+        date: '2027-01-10',
+        time: '10:00 시험',
+        location: '서울 중구 필동로1길 30 (동국대 서울캠퍼스)',
+        type: 'exam',
+        who: 'extra',
+        univ: '동국대 필기시험 (추가 후보)',
+        short: '동국 10시',
+        major: '기계로봇에너지(20)·시스템반도체(7) · 12/21~23 접수',
+        note: '영어 20 + 수학 20.',
+        checks: []
+      },
+      {
+        id: 'ex-ajou',
+        date: '2027-01-11',
+        time: '오전 시험',
+        location: '경기 수원시 영통구 월드컵로 206 (아주대 캠퍼스)',
+        type: 'exam',
+        who: 'both',
+        univ: '아주대 필기시험',
+        short: '아주 오전',
+        major: '현빈: 기계공학부 / 현찬: 추가 계획 (첨단신소재·전자·미래모빌리티 추천)',
+        note: '필기 100% (전적대 미반영). 원서 마감 12/12(금) 18:00.',
+        checks: ['수험표·시험장 확인']
+      },
+      {
+        id: 'ex-kwangwoon',
+        date: '2027-01-13',
+        time: '필기시험 (시간 수험표 확인)',
+        location: '서울 노원구 광운로 20 (광운대 캠퍼스)',
+        type: 'exam',
+        who: 'extra',
+        univ: '광운대 필기시험 (추가 후보)',
+        short: '광운대',
+        major: '전자·정보통신·반도체 계열 · 12/14~17 접수',
+        note: '영어 30 + 수학 25.',
+        checks: []
+      },
+      {
+        id: 'ex-myongji',
+        date: '2027-01-14',
+        time: '서울 인문캠 시험',
+        location: '서울 서대문구 거북골로 34 (명지대 인문캠퍼스 시험장)',
+        type: 'exam',
+        who: 'extra',
+        univ: '명지대 자연 필기시험 (안정권 후보)',
+        short: '명지대',
+        major: '반도체(11)·기계(13)·전자/전기(각 11) · 12/14~17 접수',
+        note: '전적대 미반영 필기 100%(영어10+수학15). 공대·반도체대 67학점 이상 필요.',
+        checks: []
+      },
+
+      // Document Submission Deadlines
+      {
+        id: 'doc-ajou',
+        date: '2026-12-15',
+        time: '~18:00 서류 마감',
+        type: 'doc',
+        who: 'both',
+        univ: '아주대 서류 제출 마감 (전원 필수)',
+        short: '아주 서류',
+        major: '현빈 지원 / 현찬 추가 시 동일 (원서접수 사이트 업로드)',
+        note: '11/9 이후 발급 서류 PDF 스캔 → "수험번호9자리.zip" 업로드! 미제출 시 예비번호 없이 불합격(환불 불가).',
+        checks: ['서류 PDF 압축·업로드 완료', '12/17 도착 확인']
+      },
+      {
+        id: 'doc-konkuk',
+        date: '2027-01-07',
+        time: '~17:00 서류 마감',
+        type: 'doc',
+        who: 'both',
+        univ: '건국대 서류 제출·학업계획서 마감 (1단계 합격자)',
+        short: '건국 서류',
+        major: '1/5(화) 14:00 1단계 합격자만 제출 (1/5~7 17시)',
+        note: '온라인 PDF 업로드 + 2단계 전형료 납부 + 학업계획서 입력. 우편·방문 불가.',
+        checks: ['1단계 합격 시 PDF·학계서 제출']
+      },
+      {
+        id: 'doc-hongik-ssu',
+        date: '2027-01-12',
+        time: '소인 / ~18:00',
+        type: 'doc',
+        who: 'both',
+        univ: '홍익대(우편)·숭실대(온라인) 서류 마감',
+        short: '홍익·숭실 서류',
+        major: '홍익: 1/7 1단계 대상자(1/8~12 등기우편) / 숭실(현빈): 1/8 1단계 합격자(~18시 온라인)',
+        note: '홍익대는 1/12 소인 등기우편만 인정(방문·택배 불가). 숭실대는 12/9 이후 발급분만 인정.',
+        checks: ['홍익 등기우편 발송(1단계 시)', '숭실 온라인 업로드(현빈 1단계 시)']
+      },
+      {
+        id: 'doc-kookmin',
+        date: '2027-01-13',
+        time: '~17:00 서류 마감',
+        type: 'doc',
+        who: 'both',
+        univ: '국민대 서류 제출 마감 (1단계 합격자)',
+        short: '국민 서류',
+        major: '1/8(금) 14:00 1단계 합격자만 제출 (1/8~13 17시)',
+        note: '2027년 1월 이후 발급분 출력 스캔 후 PDF 1개 병합 업로드(기졸업/기수료자 제외).',
+        checks: ['1단계 합격 시 PDF 업로드']
+      },
+      {
+        id: 'doc-kau',
+        date: '2027-01-19',
+        time: '~16:00 서류 마감',
+        type: 'doc',
+        who: 'both',
+        univ: '한국항공대 온라인 서류 마감 (전원)',
+        short: '항공 서류',
+        major: '1/8(금) ~ 1/19(화) 16:00 원서접수 시스템 업로드',
+        note: 'PDF 스캔 후 ZIP(50MB 이내) 업로드. 미제출 시 지원자격 미달 불합격.',
+        checks: ['온라인 ZIP 서류 업로드 완료']
+      },
+      {
+        id: 'doc-gachon',
+        date: '2027-01-22',
+        time: '~13:00 서류 마감',
+        type: 'doc',
+        who: 'both',
+        univ: '가천대 온라인 서류 마감 (전원)',
+        short: '가천 서류',
+        major: '12/2(수) ~ 1/22(금) 13:00 원서접수 사이트 업로드',
+        note: '저용량 PDF 1개로 합본 업로드(방문·우편 불가). 13시 마감이니 오전 중 완료 권장!',
+        checks: ['PDF 합본 업로드 완료']
+      }
+    ];
+
+    let state = {
+      person: 'all', // 'all' | 'chan' | 'bin'
+      view: 'calendar', // 'calendar' | 'timeline'
+      showExtra: false,
+      selectedDate: TODAY
+    };
+
+    function visibleEvents() {
+      return EVENTS.filter(ev => {
+        if (ev.who === 'extra' && !state.showExtra) return false;
+        if (state.person === 'chan') {
+          return ev.who === 'chan' || ev.who === 'both' || (ev.who === 'extra' && state.showExtra);
+        }
+        if (state.person === 'bin') {
+          return ev.who === 'bin' || ev.who === 'both' || (ev.who === 'extra' && state.showExtra);
+        }
+        return true;
+      });
+    }
+
+    function ddayLabel(dateStr) {
+      const t = new Date(TODAY + 'T00:00:00+09:00');
+      const d = new Date(dateStr + 'T00:00:00+09:00');
+      const diff = Math.round((d - t) / (1000 * 60 * 60 * 24));
+      if (diff === 0) return 'D-Day';
+      if (diff > 0) return `D-${diff}`;
+      return `D+${Math.abs(diff)}`;
+    }
+
+    function pillClass(ev) {
+      if (ev.who === 'extra') return 'extra';
+      if (ev.type === 'deadline' || ev.type === 'doc') return 'deadline';
+      return ev.who; // chan | bin | both
+    }
+
+    function tagLabel(ev) {
+      if (ev.who === 'extra') return '추가 후보';
+      if (ev.who === 'both') return '현찬·현빈 공통';
+      if (ev.who === 'chan') return '현찬';
+      return '현빈';
+    }
+
+    function isEventDone(ev) {
+      if (ev.done) return true;
+      if (ev.checks && ev.checks.length > 0) {
+        return ev.checks.every((_, idx) => localStorage.getItem(checkKey(ev.id, idx)) === '1');
+      }
+      return false;
+    }
+
+    function renderMonth(containerId, year, monthZeroBased) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      const firstDay = new Date(year, monthZeroBased, 1).getDay();
+      const daysInMonth = new Date(year, monthZeroBased + 1, 0).getDate();
+      const evs = visibleEvents();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'day-cell empty';
+        el.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const mm = String(monthZeroBased + 1).padStart(2, '0');
+        const dd = String(d).padStart(2, '0');
+        const dateStr = `${year}-${mm}-${dd}`;
+        const dow = new Date(year, monthZeroBased, d).getDay();
+
+        const cell = document.createElement('div');
+        cell.className = 'day-cell';
+        if (dow === 0) cell.classList.add('sun');
+        if (dow === 6) cell.classList.add('sat');
+        if (dateStr === TODAY) cell.classList.add('today');
+        if (dateStr === state.selectedDate) cell.classList.add('selected');
+
+        const numRow = document.createElement('div');
+        numRow.className = 'day-num';
+        numRow.innerHTML = `<span>${d}</span>` + (dateStr === TODAY ? '<span class="today-tag">오늘</span>' : '');
+        cell.appendChild(numRow);
+
+        const dayEvents = evs.filter(e => e.date === dateStr);
+        dayEvents.forEach(ev => {
+          const pill = document.createElement('div');
+          const done = isEventDone(ev);
+          const icon = done ? '✓' : (ev.type === 'exam' ? '✏️' : ev.type === 'doc' ? '📄' : '⏰');
+          let dotsHtml = '<span class="pill-dots">';
+          if (ev.who === 'chan' || ev.who === 'both') dotsHtml += '<span class="p-dot chan" title="현찬"></span>';
+          if (ev.who === 'bin' || ev.who === 'both') dotsHtml += '<span class="p-dot bin" title="현빈"></span>';
+          if (ev.who === 'extra') dotsHtml += '<span class="p-dot extra" title="추가 후보"></span>';
+          dotsHtml += '</span>';
+
+          pill.className = `pill ${pillClass(ev)} ${ev.type === 'exam' ? 'is-exam' : ''} ${done ? 'is-done' : ''}`;
+          pill.innerHTML = `<div class="pill-head">${dotsHtml}<span>${icon}</span></div><div>${ev.short}</div>`;
+          cell.appendChild(pill);
+        });
+
+        cell.addEventListener('click', () => {
+          state.selectedDate = dateStr;
+          render();
+          document.getElementById('detailModal').classList.remove('hidden');
+        });
+
+        el.appendChild(cell);
+      }
+    }
+
+    function checkKey(evId, idx) {
+      return `chk_${evId}_${idx}`;
+    }
+
+    function createEventCard(ev) {
+      const card = document.createElement('div');
+      card.className = 'tl-item';
+      if (ev.type === 'deadline') card.classList.add('is-deadline');
+      if (ev.who === 'extra') card.classList.add('is-extra');
+
+      const dObj = new Date(ev.date + 'T00:00:00+09:00');
+      const dowNames = ['일', '월', '화', '수', '목', '금', '토'];
+      const mmdd = `${ev.date.slice(5, 7)}/${ev.date.slice(8, 10)} (${dowNames[dObj.getDay()]})`;
+      const dday = ddayLabel(ev.date);
+
+      let checksHtml = '';
+      if (ev.checks && ev.checks.length > 0) {
+        checksHtml = '<div class="check-row">';
+        ev.checks.forEach((label, idx) => {
+          const k = checkKey(ev.id, idx);
+          const isChecked = localStorage.getItem(k) === '1';
+          checksHtml += `
+            <label class="chk-label ${isChecked ? 'checked' : ''}" data-key="${k}">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} />
+              <span>${label}</span>
+            </label>
+          `;
+        });
+        checksHtml += '</div>';
+      }
+
+      const whoClass = ev.who === 'extra' ? 'extra' : ev.who;
+      const typeTag = ev.type === 'deadline'
+        ? '<span class="tag deadline">⏰ 원서 마감</span>'
+        : ev.type === 'doc'
+        ? '<span class="tag deadline">📄 서류 마감</span>'
+        : '<span class="tag exam">✏️ 시험</span>';
+      const metaHtml = `
+        <div class="tl-meta">
+          <span class="meta-chip">🕒 ${ev.time}</span>
+          ${ev.location ? `<span class="meta-chip">📍 ${ev.location}</span>` : ''}
+        </div>
+      `;
+
+      card.innerHTML = `
+        <div class="tl-date">
+          <div class="tl-day">${mmdd}</div>
+          <div class="tl-time">${ev.time}</div>
+          <span class="tl-dday ${dday === 'D-Day' ? 'today' : ''}">${dday}</span>
+        </div>
+        <div class="tl-body">
+          <div class="tl-top">
+            <span class="tl-univ">${ev.univ}</span>
+            ${typeTag}
+            <span class="tag ${whoClass}">${tagLabel(ev)}</span>
+          </div>
+          <div class="tl-major">${ev.major}</div>
+          ${metaHtml}
+          <div class="tl-note">${ev.note}</div>
+          ${checksHtml}
+        </div>
+      `;
+
+      card.querySelectorAll('.chk-label input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const lbl = e.target.closest('.chk-label');
+          const k = lbl.dataset.key;
+          if (e.target.checked) {
+            localStorage.setItem(k, '1');
+            lbl.classList.add('checked');
+          } else {
+            localStorage.removeItem(k);
+            lbl.classList.remove('checked');
+          }
+          renderMonth('cal-2026-12', 2026, 11);
+          renderMonth('cal-2027-01', 2027, 0);
+        });
+      });
+
+      return card;
+    }
+
+    function renderDetail() {
+      const titleEl = document.getElementById('detailTitle');
+      const listEl = document.getElementById('detailList');
+      const dObj = new Date(state.selectedDate + 'T00:00:00+09:00');
+      const dowNames = ['일', '월', '화', '수', '목', '금', '토'];
+      titleEl.textContent = `${state.selectedDate} (${dowNames[dObj.getDay()]}) 일정`;
+
+      const evs = visibleEvents().filter(e => e.date === state.selectedDate);
+      listEl.innerHTML = '';
+      if (evs.length === 0) {
+        listEl.innerHTML = '<div class="empty-msg">이 날짜에는 등록된 편입 마감/시험 일정이 없습니다.</div>';
+        return;
+      }
+      evs.forEach(ev => listEl.appendChild(createEventCard(ev)));
+    }
+
+    function renderTimeline() {
+      const el = document.getElementById('fullTimeline');
+      el.innerHTML = '';
+      const evs = visibleEvents().slice().sort((a, b) => a.date.localeCompare(b.date));
+      evs.forEach(ev => el.appendChild(createEventCard(ev)));
+    }
+
+    const ROSTERS = {
+      chan: {
+        name: '현찬',
+        meta: '5곳 완료 + 1월 추가',
+        color: 'var(--chan)',
+        items: [
+          { univ: '한국항공대', major: 'AI융합대학', date: '12/12 시험', status: '접수·결제 완료', badge: 'done' },
+          { univ: '국민대', major: '미래모빌리티학과 (6명)', date: '12/20 시험', status: '접수·결제 완료', badge: 'done' },
+          { univ: '건국대', major: '기계·로봇·자동차공학부 (25명)', date: '12/24 14:00', status: '접수·결제 완료', badge: 'done' },
+          { univ: '가천대', major: '스마트팩토리전공 (12명)', date: '12/28 시험', status: '접수·결제 완료', badge: 'done' },
+          { univ: '홍익대 서울', major: '산업·데이터공학과 (15명)', date: '12/31 시험', status: '접수·결제 완료', badge: 'done' },
+          { univ: '인하대', major: '추가 계획 (학과 미정)', date: '01/08 15:00', status: '12/11 18시 마감', badge: 'pending' },
+          { univ: '아주대', major: '추가 계획 (학과 미정)', date: '01/11 오전', status: '12/12 18시 마감', badge: 'pending' },
+          { univ: '1월 인서울 대학', major: '숭실·서강·동국·광운 등 검토 중', date: '1월 중', status: '추가 계획', badge: 'plan' }
+        ]
+      },
+      bin: {
+        name: '현빈',
+        meta: '7곳 결제 완료',
+        color: 'var(--bin)',
+        items: [
+          { univ: '한국항공대', major: 'AI융합대학', date: '12/12 시험', status: '접수·결제 완료', badge: 'done' },
+          { univ: '국민대', major: '지능형반도체융합전자전공', date: '12/20 시험', status: '접수·결제 완료', badge: 'done' },
+          { univ: '건국대', major: '건축학전공', date: '12/24 14:00', status: '접수·결제 완료', badge: 'done' },
+          { univ: '가천대', major: '인공지능학과', date: '12/28 시험', status: '접수·결제 완료', badge: 'done' },
+          { univ: '홍익대 서울', major: '기계·시스템디자인공학과', date: '12/31 시험', status: '접수·결제 완료', badge: 'done' },
+          { univ: '숭실대', major: '기계공학부', date: '01/05 10:00', status: '결제 완료 (서류 확인 중)', badge: 'done' },
+          { univ: '아주대', major: '기계공학부', date: '01/11 오전', status: '결제 완료 (서류 확인 중)', badge: 'done' }
+        ]
+      },
+      extra: [
+        { univ: '세종대', major: '자연계 수학 100% (12/14~17 접수)', date: '01/02 09:00', status: '추가 후보', badge: 'extra' },
+        { univ: '성균관대', major: '영어 50+수학 50 (12/16~18 예정)', date: '01/02 13:00', status: '추가 후보', badge: 'extra' },
+        { univ: '서강대', major: '전자(10)·기계(8)·화공생명(7) (12/15~17)', date: '01/09 10:00', status: '추가 후보', badge: 'extra' },
+        { univ: '동국대', major: '기계로봇에너지(20)·시스템반도체(7) (12/21~23)', date: '01/10 10:00', status: '추가 후보', badge: 'extra' },
+        { univ: '아주대', major: '첨단신소재(10)·전자(9)·미래모빌리티(8) (12/9~12)', date: '01/11 오전', status: '12/12 마감', badge: 'extra' },
+        { univ: '광운대', major: '전자·정보통신·반도체 계열 (12/14~17)', date: '01/13 시험', status: '추가 후보', badge: 'extra' },
+        { univ: '명지대 자연', major: '반도체(11)·기계(13)·전자/전기(11) (12/14~17)', date: '01/14 시험', status: '안정권 후보', badge: 'extra' }
+      ]
+    };
+
+    function renderRoster() {
+      const grid = document.getElementById('rosterGrid');
+      grid.innerHTML = '';
+
+      const keys = state.person === 'chan' ? ['chan'] : state.person === 'bin' ? ['bin'] : ['chan', 'bin'];
+      keys.forEach(k => {
+        const person = ROSTERS[k];
+        const card = document.createElement('div');
+        card.className = 'roster-card';
+        const rowsHtml = person.items.map(it => `
+          <div class="roster-row">
+            <div class="roster-left">
+              <div class="roster-univ">${it.univ}</div>
+              <div class="roster-major">${it.major}</div>
+            </div>
+            <div class="roster-right">
+              <span class="roster-date">${it.date}</span>
+              <span class="status-badge ${it.badge}">${it.status}</span>
+            </div>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="roster-head">
+            <div class="roster-title"><span class="dot" style="background:${person.color}"></span>${person.name}</div>
+            <div class="roster-sub">${person.meta}</div>
+          </div>
+          <div class="roster-list">${rowsHtml}</div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (state.showExtra) {
+        const extraCard = document.createElement('div');
+        extraCard.className = 'roster-card';
+        extraCard.style.gridColumn = '1 / -1';
+        const rowsHtml = ROSTERS.extra.map(it => `
+          <div class="roster-row">
+            <div class="roster-left">
+              <div class="roster-univ">${it.univ}</div>
+              <div class="roster-major">${it.major}</div>
+            </div>
+            <div class="roster-right">
+              <span class="roster-date">${it.date}</span>
+              <span class="status-badge ${it.badge}">${it.status}</span>
+            </div>
+          </div>
+        `).join('');
+        extraCard.innerHTML = `
+          <div class="roster-head">
+            <div class="roster-title"><span class="dot" style="background:var(--extra)"></span>1월 추가 추천 학교</div>
+            <div class="roster-sub">일정 겹침 없는 선택지</div>
+          </div>
+          <div class="roster-list">${rowsHtml}</div>
+        `;
+        grid.appendChild(extraCard);
+      }
+    }
+
+    function updateUrgentBadge() {
+      const badge = document.getElementById('urgentBadge');
+      if (!badge) return;
+      const upcoming = EVENTS.map(e => e.date).filter(d => d >= TODAY).sort()[0];
+      if (!upcoming) {
+        badge.textContent = '일정 종료';
+        return;
+      }
+      badge.textContent = ddayLabel(upcoming);
+    }
+
+    function render() {
+      renderMonth('cal-2026-12', 2026, 11);
+      renderMonth('cal-2027-01', 2027, 0);
+      renderDetail();
+      renderTimeline();
+      renderRoster();
+
+      document.getElementById('calendarView').classList.toggle('hidden', state.view !== 'calendar');
+      document.getElementById('timelineView').classList.toggle('hidden', state.view !== 'timeline');
+      document.getElementById('rosterView').classList.toggle('hidden', state.view !== 'roster');
+      updateUrgentBadge();
+    }
+
+    // Event bindings
+    document.querySelectorAll('#personFilter .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#personFilter .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.person = btn.dataset.person;
+        render();
+      });
+    });
+
+    document.querySelectorAll('#viewSwitch .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#viewSwitch .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.view = btn.dataset.view;
+        render();
+      });
+    });
+
+    document.getElementById('toggleExtra').addEventListener('click', (e) => {
+      state.showExtra = !state.showExtra;
+      e.currentTarget.classList.toggle('on', state.showExtra);
+      e.currentTarget.setAttribute('aria-pressed', String(state.showExtra));
+      render();
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => {
+      document.getElementById('detailModal').classList.add('hidden');
+    });
+
+    document.getElementById('detailModal').addEventListener('click', () => {
+      document.getElementById('detailModal').classList.add('hidden');
+    });
+
+    render();
+  </script>
+</body>
+</html>
