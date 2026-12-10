@@ -1387,6 +1387,30 @@
     </div>
   </div>
 
+  <!-- Past Exam Modal (static links for mini-app compatibility) -->
+  <div class="modal-backdrop hidden" id="pastModal">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-grabber"></div>
+      <div class="modal-head">
+        <div class="modal-title" id="pastTitle">최근 3년 공식 기출문제</div>
+        <button class="modal-close" id="closePastModal" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="map-links-box" id="pastLinksBox" style="margin-top:0;padding-top:0;border-top:0;">
+        <div class="map-link-row hidden" data-past-ev="ex-kau"><span class="map-link-name">한국항공대 (AI융합 · 수학)</span><span class="map-link-btns"><a class="meta-link" href="https://ibhak.kau.ac.kr/admission/html/transfer/previousView.asp?p_board_idx=6118">26년</a><a class="meta-link" href="https://ibhak.kau.ac.kr/admission/html/transfer/previousView.asp?p_board_idx=6046">25년</a><a class="meta-link" href="https://ibhak.kau.ac.kr/admission/html/transfer/previousView.asp?p_board_idx=5973">24년</a></span></div>
+        <div class="map-link-row hidden" data-past-ev="ex-kookmin"><span class="map-link-name">국민대 (자연계 필기 공식 기출 미공개)</span><span class="map-link-btns"><a class="meta-link" href="https://admission.kookmin.ac.kr/solution/dataroom.php?category=transfer">입학처 자료실</a></span></div>
+        <div class="map-link-row hidden" data-past-ev="ex-konkuk"><span class="map-link-name">건국대 (영어 20 + 수학 20)</span><span class="map-link-btns"><a class="meta-link" href="https://admission.konkuk.ac.kr/nctgrBbs/admission/12/6287/1205039/artclView.do">26년</a><a class="meta-link" href="https://admission.konkuk.ac.kr/bbs/admission/6287/1191946/artclView.do">25년</a><a class="meta-link" href="https://admission.konkuk.ac.kr/bbs/admission/6287/1188225/artclView.do">24년</a></span></div>
+        <div class="map-link-row hidden" data-past-ev="ex-khu"><span class="map-link-name">경희대 (자연계 수학)</span><span class="map-link-btns"><a class="meta-link" href="https://iphak.khu.ac.kr/detail.do?board_seq=17130&menuurl=OLHcDjf5y8irJ9Yv2xNqow%3D%3D&pageNo=1">26년</a><a class="meta-link" href="https://iphak.khu.ac.kr/detail.do?board_seq=13765&menuurl=OLHcDjf5y8irJ9Yv2xNqow%3D%3D&pageNo=1">25년</a><a class="meta-link" href="https://iphak.khu.ac.kr/detail.do?board_seq=10800&menuurl=OLHcDjf5y8irJ9Yv2xNqow%3D%3D&pageNo=1">24년</a></span></div>
+        <div class="map-link-row hidden" data-past-ev="ex-dankook"><span class="map-link-name">단국대 죽전 (수학 · 답안 포함)</span><span class="map-link-btns"><a class="meta-link" href="https://ipsi.dankook.ac.kr/jukjeon/doumi/ex_list.html?bbsid=juk_issue&mode=view&bltn_seq=51005">26년</a><a class="meta-link" href="https://ipsi.dankook.ac.kr/jukjeon/doumi/ex_list.html?bbsid=juk_issue&mode=view&bltn_seq=47760">25년</a><a class="meta-link" href="https://ipsi.dankook.ac.kr/jukjeon/doumi/ex_list.html?bbsid=juk_issue&mode=view&bltn_seq=44669">24년</a></span></div>
+        <div class="map-link-row hidden" data-past-ev="ex-gachon"><span class="map-link-name">가천대 (수학 · 정답표 포함)</span><span class="map-link-btns"><a class="meta-link" href="https://admission.gachon.ac.kr/admission/html/transfer/noticeView.asp?BOARD_IDX=34100">26년</a><a class="meta-link" href="https://admission.gachon.ac.kr/admission/html/transfer/noticeView.asp?BOARD_IDX=27184">25년</a><a class="meta-link" href="https://admission.gachon.ac.kr/admission/html/transfer/noticeView.asp?BOARD_IDX=21315">24년</a></span></div>
+        <div class="map-link-row hidden" data-past-ev="ex-hongik"><span class="map-link-name">홍익대 (영어 25 + 수학 15)</span><span class="map-link-btns"><a class="meta-link" href="https://www.hongik.ac.kr/kr/admission/previous-question-transfer.do?mode=view&articleNo=151421">26년</a><a class="meta-link" href="https://www.hongik.ac.kr/kr/admission/previous-question-transfer.do?mode=view&articleNo=136463">25년</a><a class="meta-link" href="https://www.hongik.ac.kr/kr/admission/previous-question-transfer.do?mode=view&articleNo=93222">24년</a></span></div>
+        <div class="map-link-row hidden" data-past-ev="ex-soongsil"><span class="map-link-name">숭실대 (영어 25 + 수학 25)</span><span class="map-link-btns"><a class="meta-link" href="https://admission.ssu.ac.kr/board/exam_view.asp?flag2=3&number=134&page_no=1_4_5">26년</a><a class="meta-link" href="https://admission.ssu.ac.kr/board/exam_view.asp?flag2=3&number=126&page_no=1_4_5">25년</a><a class="meta-link" href="https://admission.ssu.ac.kr/board/exam_view.asp?flag2=3&number=123&page_no=1_4_5">24년</a></span></div>
+        <div class="map-link-row hidden" data-past-ev="ex-hanyang"><span class="map-link-name">한양대 (올해 수학 100% / 24·25 영+수)</span><span class="map-link-btns"><a class="meta-link" href="https://go.hanyang.ac.kr/web/pds/pds_view.do?bn=20579&m_type=PYEONIP">26년</a><a class="meta-link" href="https://go.hanyang.ac.kr/web/pds/pds_view.do?bn=17932&m_type=PYEONIP">25년</a><a class="meta-link" href="https://go.hanyang.ac.kr/web/pds/pds_view.do?bn=13606&m_type=PYEONIP">24년</a></span></div>
+        <div class="map-link-row hidden" data-past-ev="ex-cau"><span class="map-link-name">중앙대 (자연계 수학(나) 100%)</span><span class="map-link-btns"><a class="meta-link" href="https://admission.cau.ac.kr/detail.do?board_seq=3224&categoryid=15&menuurl=N8k61QHZh8h%2BjzuIpvU9og%3D%3D&pageNo=1">26년</a><a class="meta-link" href="https://admission.cau.ac.kr/detail.do?board_seq=3071&categoryid=15&menuurl=N8k61QHZh8h%2BjzuIpvU9og%3D%3D&pageNo=1">25년</a><a class="meta-link" href="https://admission.cau.ac.kr/detail.do?board_seq=2871&categoryid=15&menuurl=N8k61QHZh8h%2BjzuIpvU9og%3D%3D&pageNo=1">24년</a></span></div>
+        <div class="map-link-row hidden" data-past-ev="ex-ajou"><span class="map-link-name">아주대 (영어 + 수학)</span><span class="map-link-btns"><a class="meta-link" href="https://www.iajou.ac.kr/pasttest/view.php?bn=78458&m_type=PYEONIP">26년</a><a class="meta-link" href="https://www.iajou.ac.kr/pasttest/view.php?bn=76487&m_type=PYEONIP">25년</a><a class="meta-link" href="https://www.iajou.ac.kr/pasttest/view.php?bn=75179&m_type=PYEONIP">24년</a></span></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Date Detail Bottom Sheet / Modal -->
   <div class="modal-backdrop hidden" id="detailModal">
     <div class="modal-sheet" onclick="event.stopPropagation()">
@@ -1958,12 +1982,12 @@
         type: 'doc',
         who: 'both',
         linkedResultId: 'res-konkuk',
-        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF + 학계서' },
+        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF + 학계서', essay: '학계서 2문항 (1,500자 + 800자) · 발표 후 이틀 컷' },
         univ: '건국대 서류 제출·학업계획서 마감 (1단계 합격자)',
         short: '건국 서류',
         major: '1/5(화) 14:00 1단계 합격자만 제출 (1/5~7 17시)',
         note: '온라인 PDF 업로드 + 2단계 전형료 납부 + 학업계획서 입력. 우편·방문 불가.',
-        checks: ['현찬 서류·학계서(1차 시)', '현빈 서류·학계서(1차 시)']
+        checks: ['현찬 학계서 초안', '현빈 학계서 초안', '현찬 서류·학계서(1차 시)', '현빈 서류·학계서(1차 시)']
       },
       {
         id: 'doc-hongik-ssu',
@@ -2014,12 +2038,12 @@
         type: 'doc',
         who: 'both',
         linkedResultId: 'res-hanyang',
-        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF 1개 + 학계서' },
+        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF 1개 + 학계서', essay: '학계서 1문항 · 발표 후 이틀 컷 (초안 권장)' },
         univ: '한양대 서류·학계서 마감 (1단계 합격자)',
         short: '한양 서류',
         major: '1/13(수) 1단계 합격자만 제출 (1/13~15 17시 온라인)',
         note: '학력·성적증명서+토익 성적표 PDF 1개 업로드 + 학업계획서 입력.',
-        checks: ['현찬 PDF·학계서(1차 시)', '현빈 PDF·학계서(1차 시)']
+        checks: ['현찬 학계서 초안', '현빈 학계서 초안', '현찬 PDF·학계서(1차 시)', '현빈 PDF·학계서(1차 시)']
       },
       {
         id: 'doc-cau',
@@ -2028,12 +2052,12 @@
         type: 'doc',
         who: 'both',
         linkedResultId: 'res-cau',
-        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF(50MB) + 학계서' },
+        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF(50MB) + 학계서', essay: '학계서 3문항 (각 800자) · 발표 다음 날 16시 컷!' },
         univ: '중앙대 서류·학계서 마감 (1단계 합격자)',
         short: '중앙 서류',
         major: '1/15(금) 1단계 합격자만 제출 (1/15~16 16시 온라인)',
         note: '학업계획서 온라인 입력(문항당 800자 3문항) + 성적증명서·학력증명서 PDF 합본(50MB 이내) 업로드.',
-        checks: ['현찬 PDF·학계서(1차 시)', '현빈 PDF·학계서(1차 시)']
+        checks: ['현찬 학계서 초안', '현빈 학계서 초안', '현찬 PDF·학계서(1차 시)', '현빈 PDF·학계서(1차 시)']
       },
       {
         id: 'doc-kau',
@@ -2126,11 +2150,30 @@
       return '현빈';
     }
 
+    const EXAM_META = {
+      'ex-kau': { format: '수학(이공계) 단일과목 · 100분', hasPast: true },
+      'ex-kookmin': { format: '영어 + 수학 · 1단계 필기', hasPast: true },
+      'ex-konkuk': { format: '영어 20 + 수학 20 · 60분', hasPast: true },
+      'ex-khu': { format: '자연계 수학 필답형 (수학 90%+토익 10%)', hasPast: true },
+      'ex-dankook': { format: '자연계 수학 100% · 90분', hasPast: true },
+      'ex-gachon': { format: '자연계 수학 100% (전원 서류)', hasPast: true },
+      'ex-hongik': { format: '영어 25 + 수학 15 · 60분', hasPast: true },
+      'ex-soongsil': { format: '영어 25 + 수학 25 · 60분', hasPast: true },
+      'ex-hanyang': { format: '자연계 수학 100% (토익 600↑)', hasPast: true },
+      'ex-cau': { format: '자연계 수학(나) 100%', hasPast: true },
+      'ex-ajou': { format: '영어 + 수학 일괄 100%', hasPast: true },
+    };
+
     function getEventChecks(ev) {
       if (ev.type === 'exam' && ev.who !== 'extra') {
-        if (ev.who === 'both') return ['현찬 준비 완료', '현빈 준비 완료'];
-        if (ev.who === 'chan') return ['현찬 준비 완료'];
-        return ['현빈 준비 완료'];
+        const base = [];
+        if (ev.who === 'both' || ev.who === 'chan') base.push('현찬 준비 완료');
+        if (ev.who === 'both' || ev.who === 'bin') base.push('현빈 준비 완료');
+        if (EXAM_META[ev.id] && EXAM_META[ev.id].hasPast) {
+          if (ev.who === 'both' || ev.who === 'chan') base.push('현찬 기출 26', '현찬 기출 25', '현찬 기출 24');
+          if (ev.who === 'both' || ev.who === 'bin') base.push('현빈 기출 26', '현빈 기출 25', '현빈 기출 24');
+        }
+        return base;
       }
       return ev.checks || [];
     }
@@ -2141,12 +2184,16 @@
       return true;
     }
 
+    function isRequiredCheck(label) {
+      return !label.includes('기출 ') && !label.includes('학계서 초안');
+    }
+
     function isEventDone(ev) {
       if (ev.done) return true;
       const checks = getEventChecks(ev);
       const relevant = checks
         .map((label, idx) => ({ label, idx }))
-        .filter(it => isCheckVisibleForPerson(it.label));
+        .filter(it => isCheckVisibleForPerson(it.label) && isRequiredCheck(it.label));
       if (relevant.length > 0) {
         return relevant.every(it => localStorage.getItem(checkKey(ev.id, it.idx)) === '1');
       }
@@ -2284,6 +2331,18 @@
           <div class="tl-meta">
             <span class="doc-badge">📅 발급 ${ev.docMeta.issuedAfter}</span>
             <span class="doc-badge">📎 ${ev.docMeta.format}</span>
+            ${ev.docMeta.essay ? `<span class="doc-badge" style="background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border);">✍️ ${ev.docMeta.essay}</span>` : ''}
+          </div>
+        `;
+      }
+
+      const examInfo = EXAM_META[ev.id];
+      let examMetaHtml = '';
+      if (examInfo) {
+        examMetaHtml = `
+          <div class="tl-meta">
+            <span class="doc-badge">📝 ${examInfo.format}</span>
+            ${examInfo.hasPast ? `<button type="button" class="meta-link open-past-btn" data-past-ev="${ev.id}" style="border:1px solid var(--chan-border);cursor:pointer;">📚 기출 3개년</button>` : ''}
           </div>
         `;
       }
@@ -2321,12 +2380,28 @@
           </div>
           <div class="tl-major">${ev.major}</div>
           ${docMetaHtml}
+          ${examMetaHtml}
           ${metaHtml}
           <div class="tl-note">${ev.note}</div>
           ${prepNote}
           ${checksHtml}
         </div>
       `;
+
+      const pastBtn = card.querySelector('.open-past-btn');
+      if (pastBtn) {
+        pastBtn.addEventListener('click', () => {
+          const evId = pastBtn.dataset.pastEv;
+          const modal = document.getElementById('pastModal');
+          const title = document.getElementById('pastTitle');
+          if (!modal) return;
+          if (title) title.textContent = `${ev.univ} 기출문제`;
+          modal.querySelectorAll('.map-link-row').forEach(row => {
+            row.classList.toggle('hidden', row.dataset.pastEv !== evId);
+          });
+          modal.classList.remove('hidden');
+        });
+      }
 
       const mapBtn = card.querySelector('.open-map-btn');
       if (mapBtn) {
@@ -3165,6 +3240,14 @@
 
     document.getElementById('guideModal').addEventListener('click', () => {
       document.getElementById('guideModal').classList.add('hidden');
+    });
+
+    document.getElementById('closePastModal').addEventListener('click', () => {
+      document.getElementById('pastModal').classList.add('hidden');
+    });
+
+    document.getElementById('pastModal').addEventListener('click', () => {
+      document.getElementById('pastModal').classList.add('hidden');
     });
 
     document.querySelectorAll('#univChips .sum-pill').forEach(btn => {
