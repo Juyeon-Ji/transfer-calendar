@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>현찬·현빈 2027 편입 캘린더</title>
   <style>
     :root {
@@ -35,6 +35,9 @@
       --extra: #64748b;
       --extra-bg: #f8fafc;
       --extra-border: #cbd5e1;
+      --result: #b45309;
+      --result-bg: #fffbeb;
+      --result-border: #fcd34d;
       --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
       --radius: 14px;
     }
@@ -69,6 +72,9 @@
         --extra: #94a3b8;
         --extra-bg: rgba(100, 116, 139, 0.12);
         --extra-border: rgba(148, 163, 184, 0.28);
+        --result: #fbbf24;
+        --result-bg: rgba(217, 119, 6, 0.16);
+        --result-border: rgba(251, 191, 36, 0.35);
         --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
       }
     }
@@ -529,6 +535,7 @@
       font-weight: 600;
     }
     .pill.deadline { background: var(--urgent-bg); color: var(--urgent); border-color: var(--urgent-border); border-style: dashed; font-weight: 500; }
+    .pill.result { background: var(--result-bg); color: var(--result); border-color: var(--result-border); font-weight: 600; }
     .pill.extra { background: var(--extra-bg); color: var(--extra); border-color: var(--extra-border); border-style: dashed; }
 
     .tl-meta {
@@ -553,10 +560,114 @@
       line-height: 1.35;
     }
 
+    .meta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--chan);
+      background: var(--chan-bg);
+      border: 1px solid var(--chan-border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .doc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--urgent);
+      background: var(--urgent-bg);
+      border: 1px solid var(--urgent-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
     .tag.exam {
       background: #18181b;
       color: #ffffff;
       border-color: #18181b;
+    }
+
+    .tag.result {
+      background: var(--result-bg);
+      color: var(--result);
+      border-color: var(--result-border);
+    }
+
+    .tag.done {
+      background: var(--done-bg);
+      color: var(--done);
+      border-color: var(--done-border);
+    }
+
+    .tl-item.is-done {
+      border-left: 3px solid var(--done);
+      opacity: 0.72;
+    }
+
+    .tl-item.is-past:not(.is-done) {
+      opacity: 0.68;
+    }
+
+    .tl-item.is-result {
+      border-left: 3px solid var(--result);
+    }
+
+    .tl-item.is-linked-pass {
+      border-color: var(--result-border);
+      box-shadow: 0 0 0 1px var(--result-border);
+    }
+
+    .summary-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .sum-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tl-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pin-btn {
+      margin-top: 4px;
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .pin-btn.pinned {
+      background: var(--both-bg);
+      color: var(--both);
+      border-color: var(--both-border);
     }
 
     /* Detail Drawer / Section */
@@ -1047,23 +1158,23 @@
       <div class="title-row">
         <div>
           <h1>현찬·현빈 2027 편입 캘린더</h1>
-          <div class="subtitle">2026.12.09 기준 · 원서 마감 및 필기시험 타임라인</div>
+          <div class="subtitle" id="headerSubtitle">2027 편입 원서·서류·필기·발표 타임라인</div>
         </div>
         <div class="legend">
           <span class="dot-label"><span class="dot" style="background:var(--both-dot)"></span>둘 다</span>
           <span class="dot-label"><span class="dot" style="background:var(--chan-dot)"></span>현찬</span>
           <span class="dot-label"><span class="dot" style="background:var(--bin-dot)"></span>현빈</span>
           <span class="dot-label"><span class="dot" style="background:var(--urgent)"></span>마감</span>
+          <span class="dot-label"><span class="dot" style="background:var(--result)"></span>발표</span>
           <span class="dot-label"><span class="dot" style="background:var(--done)"></span>완료</span>
         </div>
       </div>
     </div>
 
-    <div class="urgent-banner">
-      <span class="urgent-badge" id="urgentBadge">D-3</span>
-      <div class="urgent-text">
-        <strong>현찬 11곳·현빈 10곳(+동국 희망) 완료!</strong>
-        내일(12/11) 17시 둘 다 경희대 서류 마감 · 모레(12/12) 10시 항공대 첫 시험!
+    <div class="urgent-banner" id="urgentBanner" style="cursor:pointer;">
+      <span class="urgent-badge" id="urgentBadge">D-1</span>
+      <div class="urgent-text" id="urgentText">
+        임박한 일정을 불러오는 중입니다...
       </div>
     </div>
 
@@ -1080,10 +1191,7 @@
           <button class="seg-btn" data-person="chan"><span class="dot" style="background:var(--chan-dot)"></span>현찬</button>
           <button class="seg-btn" data-person="bin"><span class="dot" style="background:var(--bin-dot)"></span>현빈</button>
         </div>
-        <button class="switch-btn" id="toggleExtra" type="button" aria-pressed="false">
-          <span>1월 추가 추천</span>
-          <span class="switch-track"><span class="switch-thumb"></span></span>
-        </button>
+        <div class="summary-chips" id="summaryChips"></div>
       </div>
     </div>
 
@@ -1113,6 +1221,15 @@
 
     <!-- Timeline View -->
     <div id="timelineView" class="hidden">
+      <div class="tl-toolbar">
+        <div class="univ-chips" id="tlChips">
+          <button class="univ-chip active" data-tfilter="upcoming">예정만</button>
+          <button class="univ-chip" data-tfilter="all">지난 일정 포함</button>
+          <button class="univ-chip" data-tfilter="doc">📄 서류</button>
+          <button class="univ-chip" data-tfilter="exam">✏️ 시험</button>
+          <button class="univ-chip" data-tfilter="result">📢 발표</button>
+        </div>
+      </div>
       <div class="timeline" id="fullTimeline"></div>
     </div>
 
@@ -1146,7 +1263,7 @@
           <button class="univ-chip" data-ufilter="rec">미지원 추천</button>
           <button class="univ-chip" data-ufilter="closed">접수 마감</button>
         </div>
-        <div class="univ-note">2027 이공계 일반편입 · 이공계 일반편입 기준</div>
+        <div class="univ-note">2027 이공계 일반편입</div>
       </div>
       <div id="allUnivContent"></div>
     </div>
@@ -1294,6 +1411,7 @@
         time: '접수 마감일',
         type: 'deadline',
         who: 'extra',
+        pinUnivs: ['세종대', '서강대', '광운대', '명지대 자연'],
         univ: '세종·서강·광운·명지 원서 마감 (추가 후보)',
         short: '세종·서강·광운·명지 마감',
         major: '세종·광운·명지(12/14~17 접수) / 서강(12/15~17 접수)',
@@ -1306,6 +1424,7 @@
         time: '접수 마감(예정)',
         type: 'deadline',
         who: 'extra',
+        pinUniv: '성균관대',
         univ: '성균관대 원서 마감 (추가 후보)',
         short: '성균관 마감',
         major: '12/16~18 접수 예정 · 영어 50 + 수학 50',
@@ -1426,6 +1545,7 @@
         location: '세종대(서울 광진구 능동로 209) / 성균관대(서울·수원 수험표 확인)',
         type: 'exam',
         who: 'extra',
+        pinUnivs: ['세종대', '성균관대'],
         univ: '세종대 / 성균관대 (추가 후보)',
         short: '세종·성균',
         major: '세종(12/14~17 접수, 수학) · 성균관(12/16~18 예정, 영어50+수학50)',
@@ -1465,6 +1585,7 @@
         location: '서울 마포구 백범로 35 (서강대 캠퍼스)',
         type: 'exam',
         who: 'extra',
+        pinUniv: '서강대',
         univ: '서강대 필기시험 (추가 후보)',
         short: '서강 10시',
         major: '전자(10)·기계(8)·화공생명(7) · 12/15~17 접수',
@@ -1530,6 +1651,7 @@
         location: '서울 노원구 광운로 20 (광운대 캠퍼스)',
         type: 'exam',
         who: 'extra',
+        pinUniv: '광운대',
         univ: '광운대 필기시험 (추가 후보)',
         short: '광운대',
         major: '전자·정보통신·반도체 계열 · 12/14~17 접수',
@@ -1543,11 +1665,98 @@
         location: '서울 서대문구 거북골로 34 (명지대 인문캠퍼스 시험장)',
         type: 'exam',
         who: 'extra',
-        univ: '명지대 자연 필기시험 (안정권 후보)',
+        pinUniv: '명지대 자연',
+        univ: '명지대 자연 필기시험 (추가 후보)',
         short: '명지대',
         major: '반도체(11)·기계(13)·전자/전기(각 11) · 12/14~17 접수',
         note: '전적대 미반영 필기 100%(영어10+수학15). 공대·반도체대 67학점 이상 필요.',
         checks: []
+      },
+
+      // 1단계 합격 발표일 (Stage 1 Results)
+      {
+        id: 'res-konkuk',
+        date: '2027-01-05',
+        time: '14:00 발표',
+        type: 'result',
+        who: 'both',
+        univ: '건국대 1단계 합격자 발표',
+        short: '건국 발표',
+        major: '합격 시 1/5~7 17시 온라인 PDF·학계서 제출 + 2단계 전형료 납부',
+        note: '발표 당일부터 바로 서류 제출이 시작됩니다. 합격 여부를 체크하면 서류 일정이 강조됩니다.',
+        checks: ['현찬 1차 합격', '현빈 1차 합격']
+      },
+      {
+        id: 'res-hongik',
+        date: '2027-01-07',
+        time: '1단계 발표',
+        type: 'result',
+        who: 'both',
+        univ: '홍익대 1단계 대상자 발표',
+        short: '홍익 발표',
+        major: '대상자만 1/8~12 등기우편 소인 마감 (방문·택배 불가)',
+        note: '발표 확인 후 1/12 소인 전까지 우체국 등기 발송이 필요합니다.',
+        checks: ['현찬 1차 합격', '현빈 1차 합격']
+      },
+      {
+        id: 'res-soongsil',
+        date: '2027-01-08',
+        time: '1단계 발표',
+        type: 'result',
+        who: 'both',
+        univ: '숭실대 1단계 합격자 발표',
+        short: '숭실 발표',
+        major: '합격 시 1/8~12 18시 온라인 서류 제출 (12/9 이후 발급분)',
+        note: '발표 후 1/12 18시까지 온라인 업로드 완료 필요.',
+        checks: ['현찬 1차 합격', '현빈 1차 합격']
+      },
+      {
+        id: 'res-kookmin',
+        date: '2027-01-08',
+        time: '14:00 발표',
+        type: 'result',
+        who: 'both',
+        univ: '국민대 1단계 합격자 발표',
+        short: '국민 발표',
+        major: '합격 시 1/8~13 17시 온라인 PDF 1개 병합 업로드',
+        note: '2027년 1월 이후 발급분 출력 스캔 필수(기졸업/기수료자 제외).',
+        checks: ['현찬 1차 합격', '현빈 1차 합격']
+      },
+      {
+        id: 'res-dankook',
+        date: '2027-01-08',
+        time: '18:00 발표',
+        type: 'result',
+        who: 'chan',
+        univ: '단국대 죽전 1단계 합격자 발표',
+        short: '단국 발표',
+        major: '현찬: 합격 시 1/11~12 18시 온라인 서류 제출',
+        note: '금요일 18시 발표 → 월·화 이틀 내 온라인 업로드.',
+        checks: ['현찬 1차 합격']
+      },
+      {
+        id: 'res-hanyang',
+        date: '2027-01-13',
+        time: '1단계 발표',
+        type: 'result',
+        who: 'both',
+        univ: '한양대 서울 1단계 합격자 발표',
+        short: '한양 발표',
+        major: '합격 시 1/13~15 17시 PDF 1개 업로드 + 학업계획서 입력',
+        note: '발표 후 이틀 내 서류 및 학업계획서 제출 완료 필요.',
+        checks: ['현찬 1차 합격', '현빈 1차 합격']
+      },
+      {
+        id: 'res-cau',
+        date: '2027-01-15',
+        time: '1단계 발표',
+        type: 'result',
+        who: 'both',
+        univ: '중앙대 1단계 합격자 발표',
+        short: '중앙 발표',
+        major: '합격 시 1/15~16 16시 학계서(800자×3) + PDF 합본 업로드',
+        note: '발표 다음 날 16시 마감이라 일정이 매우 빠듯합니다. 미리 초안 준비 권장!',
+        checks: ['현찬 1차 합격', '현빈 1차 합격']
       },
 
       // Document Submission Deadlines
@@ -1558,6 +1767,7 @@
         type: 'doc',
         who: 'bin',
         done: true,
+        docMeta: { issuedAfter: '12/1 이후', format: 'PDF 온라인' },
         univ: '경희대 온라인 서류 (현빈 제출 완료)',
         short: '현빈 경희 서류',
         major: '현빈: 인공지능학과 (유웨이어플라이 업로드 완료)',
@@ -1570,6 +1780,7 @@
         time: '~17:00 서류 마감',
         type: 'doc',
         who: 'chan',
+        docMeta: { issuedAfter: '12/1 이후', format: 'PDF 온라인' },
         univ: '경희대 온라인 서류 마감 (현찬)',
         short: '현찬 경희 서류',
         major: '현찬: 소프트웨어융합학과 (유웨이어플라이 업로드)',
@@ -1583,6 +1794,7 @@
         type: 'doc',
         who: 'bin',
         done: true,
+        docMeta: { issuedAfter: '11/9 이후', format: 'ZIP 업로드' },
         univ: '아주대 서류 제출 (현빈 제출 완료)',
         short: '현빈 아주 서류',
         major: '현빈: 기계공학부 (서류 제출 완료)',
@@ -1595,6 +1807,7 @@
         time: '~18:00 서류 마감',
         type: 'doc',
         who: 'chan',
+        docMeta: { issuedAfter: '11/9 이후', format: 'ZIP(수험번호9자리)' },
         univ: '아주대 서류 제출 마감 (현찬)',
         short: '현찬 아주 서류',
         major: '현찬: 미래모빌리티학과 (원서접수 사이트 업로드)',
@@ -1607,6 +1820,8 @@
         time: '~17:00 서류 마감',
         type: 'doc',
         who: 'both',
+        linkedResultId: 'res-konkuk',
+        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF + 학계서' },
         univ: '건국대 서류 제출·학업계획서 마감 (1단계 합격자)',
         short: '건국 서류',
         major: '1/5(화) 14:00 1단계 합격자만 제출 (1/5~7 17시)',
@@ -1619,11 +1834,13 @@
         time: '소인 / ~18:00',
         type: 'doc',
         who: 'both',
+        linkedResultId: 'res-hongik',
+        docMeta: { issuedAfter: '숭실 12/9 이후', format: '홍익 등기 / 숭실 온라인' },
         univ: '홍익대(우편)·숭실대(온라인) 서류 마감',
         short: '홍익·숭실 서류',
-        major: '홍익: 1/7 1단계 대상자(1/8~12 등기우편) / 숭실(현빈): 1/8 1단계 합격자(~18시 온라인)',
+        major: '홍익: 1/7 1단계 대상자(1/8~12 등기우편) / 숭실: 1/8 1단계 합격자(~18시 온라인)',
         note: '홍익대는 1/12 소인 등기우편만 인정(방문·택배 불가). 숭실대는 12/9 이후 발급분만 인정.',
-        checks: ['홍익 등기우편 발송(1단계 시)', '숭실 온라인 업로드(현빈 1단계 시)']
+        checks: ['홍익 등기우편 발송(1단계 시)', '숭실 온라인 업로드(1단계 시)']
       },
       {
         id: 'doc-dankook',
@@ -1631,6 +1848,8 @@
         time: '~18:00 서류 마감',
         type: 'doc',
         who: 'chan',
+        linkedResultId: 'res-dankook',
+        docMeta: { issuedAfter: '1단계 합격자', format: '온라인 업로드' },
         univ: '단국대 죽전 서류 마감 (1단계 합격자)',
         short: '단국 서류',
         major: '현찬: 1/8(금) 18:00 1단계 합격자만 제출 (1/11~12 18시 온라인)',
@@ -1643,6 +1862,8 @@
         time: '~17:00 서류 마감',
         type: 'doc',
         who: 'both',
+        linkedResultId: 'res-kookmin',
+        docMeta: { issuedAfter: '2027.1 이후', format: 'PDF 1개 병합' },
         univ: '국민대 서류 제출 마감 (1단계 합격자)',
         short: '국민 서류',
         major: '1/8(금) 14:00 1단계 합격자만 제출 (1/8~13 17시)',
@@ -1655,6 +1876,8 @@
         time: '~17:00 서류 마감',
         type: 'doc',
         who: 'both',
+        linkedResultId: 'res-hanyang',
+        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF 1개 + 학계서' },
         univ: '한양대 서류·학계서 마감 (1단계 합격자)',
         short: '한양 서류',
         major: '1/13(수) 1단계 합격자만 제출 (1/13~15 17시 온라인)',
@@ -1667,6 +1890,8 @@
         time: '~16:00 서류 마감',
         type: 'doc',
         who: 'both',
+        linkedResultId: 'res-cau',
+        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF(50MB) + 학계서' },
         univ: '중앙대 서류·학계서 마감 (1단계 합격자)',
         short: '중앙 서류',
         major: '1/15(금) 1단계 합격자만 제출 (1/15~16 16시 온라인)',
@@ -1679,6 +1904,7 @@
         time: '~16:00 서류 마감',
         type: 'doc',
         who: 'both',
+        docMeta: { issuedAfter: '전원 제출', format: 'ZIP(50MB)' },
         univ: '한국항공대 온라인 서류 마감 (전원)',
         short: '항공 서류',
         major: '1/8(금) ~ 1/19(화) 16:00 원서접수 시스템 업로드',
@@ -1691,6 +1917,7 @@
         time: '~13:00 서류 마감',
         type: 'doc',
         who: 'both',
+        docMeta: { issuedAfter: '12/2~ 오픈', format: '저용량 PDF 1개' },
         univ: '가천대 온라인 서류 마감 (전원)',
         short: '가천 서류',
         major: '12/2(수) ~ 1/22(금) 13:00 원서접수 사이트 업로드',
@@ -1702,19 +1929,30 @@
     let state = {
       person: 'all', // 'all' | 'chan' | 'bin'
       view: 'calendar', // 'calendar' | 'timeline' | 'roster' | 'alluniv'
-      showExtra: false,
+      tlFilter: 'upcoming', // 'upcoming' | 'all' | 'doc' | 'exam' | 'result'
       univFilter: 'all', // 'all' | 'open' | 'rec' | 'closed'
       selectedDate: TODAY
     };
 
+    function pinKey(univName) {
+      return `pin_univ_${univName}`;
+    }
+
+    function isUnivPinned(univName) {
+      return localStorage.getItem(pinKey(univName)) === '1';
+    }
+
     function visibleEvents() {
       return EVENTS.filter(ev => {
-        if (ev.who === 'extra' && !state.showExtra) return false;
+        if (ev.who === 'extra') {
+          if (ev.pinUnivs) return ev.pinUnivs.some(u => isUnivPinned(u));
+          return ev.pinUniv ? isUnivPinned(ev.pinUniv) : false;
+        }
         if (state.person === 'chan') {
-          return ev.who === 'chan' || ev.who === 'both' || (ev.who === 'extra' && state.showExtra);
+          return ev.who === 'chan' || ev.who === 'both';
         }
         if (state.person === 'bin') {
-          return ev.who === 'bin' || ev.who === 'both' || (ev.who === 'extra' && state.showExtra);
+          return ev.who === 'bin' || ev.who === 'both';
         }
         return true;
       });
@@ -1731,12 +1969,13 @@
 
     function pillClass(ev) {
       if (ev.who === 'extra') return 'extra';
+      if (ev.type === 'result') return 'result';
       if (ev.type === 'deadline' || ev.type === 'doc') return 'deadline';
       return ev.who; // chan | bin | both
     }
 
     function tagLabel(ev) {
-      if (ev.who === 'extra') return '추가 후보';
+      if (ev.who === 'extra') return '관심 후보';
       if (ev.who === 'both') return '현찬·현빈 공통';
       if (ev.who === 'chan') return '현찬';
       return '현빈';
@@ -1748,6 +1987,13 @@
         return ev.checks.every((_, idx) => localStorage.getItem(checkKey(ev.id, idx)) === '1');
       }
       return false;
+    }
+
+    function isLinkedResultPassed(ev) {
+      if (!ev.linkedResultId) return false;
+      const resEv = EVENTS.find(e => e.id === ev.linkedResultId);
+      if (!resEv || !resEv.checks) return false;
+      return resEv.checks.some((_, idx) => localStorage.getItem(checkKey(resEv.id, idx)) === '1');
     }
 
     function renderMonth(containerId, year, monthZeroBased) {
@@ -1785,11 +2031,11 @@
         dayEvents.forEach(ev => {
           const pill = document.createElement('div');
           const done = isEventDone(ev);
-          const icon = done ? '✓' : (ev.type === 'exam' ? '✏️' : ev.type === 'doc' ? '📄' : '⏰');
+          const icon = done ? '✓' : (ev.type === 'exam' ? '✏️' : ev.type === 'doc' ? '📄' : ev.type === 'result' ? '📢' : '⏰');
           let dotsHtml = '<span class="pill-dots">';
           if (ev.who === 'chan' || ev.who === 'both') dotsHtml += '<span class="p-dot chan" title="현찬"></span>';
           if (ev.who === 'bin' || ev.who === 'both') dotsHtml += '<span class="p-dot bin" title="현빈"></span>';
-          if (ev.who === 'extra') dotsHtml += '<span class="p-dot extra" title="추가 후보"></span>';
+          if (ev.who === 'extra') dotsHtml += '<span class="p-dot extra" title="관심 후보"></span>';
           dotsHtml += '</span>';
 
           pill.className = `pill ${pillClass(ev)} ${ev.type === 'exam' ? 'is-exam' : ''} ${done ? 'is-done' : ''}`;
@@ -1811,21 +2057,36 @@
       return `chk_${evId}_${idx}`;
     }
 
+    function mapQueryFromLocation(loc) {
+      if (!loc) return '';
+      return loc.replace(/\s*\([^)]*\)/g, '').split('/')[0].trim();
+    }
+
     function createEventCard(ev) {
+      const done = isEventDone(ev);
+      const linkedPass = isLinkedResultPassed(ev);
       const card = document.createElement('div');
       card.className = 'tl-item';
-      if (ev.type === 'deadline') card.classList.add('is-deadline');
+      if (ev.type === 'deadline' || ev.type === 'doc') card.classList.add('is-deadline');
+      if (ev.type === 'result') card.classList.add('is-result');
       if (ev.who === 'extra') card.classList.add('is-extra');
+      if (done) card.classList.add('is-done');
+      if (ev.date < TODAY) card.classList.add('is-past');
+      if (linkedPass && !done) card.classList.add('is-linked-pass');
 
       const dObj = new Date(ev.date + 'T00:00:00+09:00');
       const dowNames = ['일', '월', '화', '수', '목', '금', '토'];
       const mmdd = `${ev.date.slice(5, 7)}/${ev.date.slice(8, 10)} (${dowNames[dObj.getDay()]})`;
       const dday = ddayLabel(ev.date);
 
+      const effectiveChecks = (ev.type === 'exam' && ev.who !== 'extra')
+        ? ['수험표 출력', '신분증·필기구 챙김']
+        : (ev.checks || []);
+
       let checksHtml = '';
-      if (ev.checks && ev.checks.length > 0) {
+      if (effectiveChecks.length > 0) {
         checksHtml = '<div class="check-row">';
-        ev.checks.forEach((label, idx) => {
+        effectiveChecks.forEach((label, idx) => {
           const k = checkKey(ev.id, idx);
           const isChecked = localStorage.getItem(k) === '1';
           checksHtml += `
@@ -1843,11 +2104,41 @@
         ? '<span class="tag deadline">⏰ 원서 마감</span>'
         : ev.type === 'doc'
         ? '<span class="tag deadline">📄 서류 마감</span>'
+        : ev.type === 'result'
+        ? '<span class="tag result">📢 1차 발표</span>'
         : '<span class="tag exam">✏️ 시험</span>';
+
+      const doneTag = done ? '<span class="tag done">✓ 완료</span>' : '';
+      const passTag = (linkedPass && !done) ? '<span class="tag result">🎯 1차 합격 → 제출 필요</span>' : '';
+
+      let docMetaHtml = '';
+      if (ev.docMeta) {
+        docMetaHtml = `
+          <div class="tl-meta">
+            <span class="doc-badge">📅 발급 ${ev.docMeta.issuedAfter}</span>
+            <span class="doc-badge">📎 ${ev.docMeta.format}</span>
+          </div>
+        `;
+      }
+
+      let mapHtml = '';
+      if (ev.location) {
+        const q = encodeURIComponent(mapQueryFromLocation(ev.location));
+        mapHtml = `
+          <a class="meta-link" href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">🗺️ 네이버지도</a>
+          <a class="meta-link" href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">📍 카카오맵</a>
+        `;
+      }
+
+      const prepNote = (ev.type === 'exam' && ev.who !== 'extra')
+        ? '<div class="tl-note" style="margin-top:4px;">🎒 준비물: 수험표 · 실물 신분증 · 검정 볼펜/컴싸(고사장 안내 확인)</div>'
+        : '';
+
       const metaHtml = `
         <div class="tl-meta">
           <span class="meta-chip">🕒 ${ev.time}</span>
           ${ev.location ? `<span class="meta-chip">📍 ${ev.location}</span>` : ''}
+          ${mapHtml}
         </div>
       `;
 
@@ -1861,11 +2152,15 @@
           <div class="tl-top">
             <span class="tl-univ">${ev.univ}</span>
             ${typeTag}
+            ${doneTag}
+            ${passTag}
             <span class="tag ${whoClass}">${tagLabel(ev)}</span>
           </div>
           <div class="tl-major">${ev.major}</div>
+          ${docMetaHtml}
           ${metaHtml}
           <div class="tl-note">${ev.note}</div>
+          ${prepNote}
           ${checksHtml}
         </div>
       `;
@@ -1881,8 +2176,7 @@
             localStorage.removeItem(k);
             lbl.classList.remove('checked');
           }
-          renderMonth('cal-2026-12', 2026, 11);
-          renderMonth('cal-2027-01', 2027, 0);
+          render();
         });
       });
 
@@ -1908,7 +2202,21 @@
     function renderTimeline() {
       const el = document.getElementById('fullTimeline');
       el.innerHTML = '';
-      const evs = visibleEvents().slice().sort((a, b) => a.date.localeCompare(b.date));
+      let evs = visibleEvents().slice().sort((a, b) => a.date.localeCompare(b.date));
+      const f = state.tlFilter;
+      if (f === 'upcoming') {
+        evs = evs.filter(e => e.date >= TODAY);
+      } else if (f === 'doc') {
+        evs = evs.filter(e => e.type === 'doc' && e.date >= TODAY);
+      } else if (f === 'exam') {
+        evs = evs.filter(e => e.type === 'exam' && e.date >= TODAY);
+      } else if (f === 'result') {
+        evs = evs.filter(e => e.type === 'result' && e.date >= TODAY);
+      }
+      if (evs.length === 0) {
+        el.innerHTML = '<div class="empty-msg">해당 조건의 일정이 없습니다.</div>';
+        return;
+      }
       evs.forEach(ev => el.appendChild(createEventCard(ev)));
     }
 
@@ -1940,14 +2248,14 @@
           { univ: '한국항공대', major: 'AI융합대학', date: '12/12 시험', status: '접수·결제 완료', badge: 'done' },
           { univ: '국민대', major: '지능형반도체융합전자전공', date: '12/20 시험', status: '접수·결제 완료', badge: 'done' },
           { univ: '건국대', major: '건축학전공', date: '12/24 14:00', status: '접수·결제 완료', badge: 'done' },
-          { univ: '경희대 국제', major: '컴퓨터공학부 인공지능학과', date: '12/25 15:00', status: '결제 완료 (12/11 17시 서류)', badge: 'done' },
+          { univ: '경희대 국제', major: '컴퓨터공학부 인공지능학과', date: '12/25 15:00', status: '결제·서류 완료', badge: 'done' },
           { univ: '가천대', major: '인공지능학과', date: '12/28 시험', status: '접수·결제 완료', badge: 'done' },
           { univ: '홍익대 서울', major: '기계·시스템디자인공학과', date: '12/31 시험', status: '접수·결제 완료', badge: 'done' },
-          { univ: '숭실대', major: '기계공학부', date: '01/05 10:00', status: '결제 완료 (서류 확인 중)', badge: 'done' },
+          { univ: '숭실대', major: '기계공학부', date: '01/05 10:00', status: '결제 완료 (1/8 합격 시 서류)', badge: 'done' },
           { univ: '한양대 서울', major: '컴퓨터소프트웨어학부', date: '01/09 14:10', status: '접수·결제 완료', badge: 'done' },
           { univ: '중앙대 서울', major: '소프트웨어학부', date: '01/10 14:00', status: '접수·결제 완료', badge: 'done' },
           { univ: '동국대 서울', major: '학과 미정 (12/21~23 접수)', date: '01/10 10:00', status: '희망 예정', badge: 'plan' },
-          { univ: '아주대', major: '기계공학부', date: '01/11 오전', status: '결제 완료 (서류 확인 중)', badge: 'done' }
+          { univ: '아주대', major: '기계공학부', date: '01/11 오전', status: '결제·서류 완료', badge: 'done' }
         ]
       },
       extra: [
@@ -1993,26 +2301,29 @@
         grid.appendChild(card);
       });
 
-      if (state.showExtra) {
+      const pinnedExtras = ['세종대', '성균관대', '서강대', '광운대', '명지대 자연'].filter(u => isUnivPinned(u));
+      if (pinnedExtras.length > 0) {
         const extraCard = document.createElement('div');
         extraCard.className = 'roster-card';
         extraCard.style.gridColumn = '1 / -1';
-        const rowsHtml = ROSTERS.extra.map(it => `
-          <div class="roster-row">
-            <div class="roster-left">
-              <div class="roster-univ">${it.univ}</div>
-              <div class="roster-major">${it.major}</div>
+        const rowsHtml = ROSTERS.extra
+          .filter(it => pinnedExtras.includes(it.univ))
+          .map(it => `
+            <div class="roster-row">
+              <div class="roster-left">
+                <div class="roster-univ">${it.univ}</div>
+                <div class="roster-major">${it.major}</div>
+              </div>
+              <div class="roster-right">
+                <span class="roster-date">${it.date}</span>
+                <span class="status-badge ${it.badge}">${it.status}</span>
+              </div>
             </div>
-            <div class="roster-right">
-              <span class="roster-date">${it.date}</span>
-              <span class="status-badge ${it.badge}">${it.status}</span>
-            </div>
-          </div>
-        `).join('');
+          `).join('');
         extraCard.innerHTML = `
           <div class="roster-head">
-            <div class="roster-title"><span class="dot" style="background:var(--extra)"></span>1월 추가 추천 학교</div>
-            <div class="roster-sub">일정 겹침 없는 선택지</div>
+            <div class="roster-title"><span class="dot" style="background:var(--extra)"></span>관심 후보 (캘린더 핀)</div>
+            <div class="roster-sub">전체 대학 탭에서 추가·해제 가능</div>
           </div>
           <div class="roster-list">${rowsHtml}</div>
         `;
@@ -2098,7 +2409,7 @@
         rec: 'warn',
         recText: '조건부',
         overlap: '01/08 인하대(15시) 동시일',
-        advice: '현재 토익 점수는 900점대 대비 환산 ~15점 불리. 컴공(동일계 가산 없음)보다 인하대가 유리할 수 있음.'
+        advice: '토익 740~760은 900점대 대비 환산 ~15점 불리. 컴공(동일계 가산 없음)보다 인하대가 유리할 수 있음.'
       },
       {
         name: '서강대',
@@ -2150,7 +2461,7 @@
         rec: 'warn',
         recText: '비추천',
         overlap: '',
-        advice: '토익 100% 전형은 950점대 이상이 합격권이라 현재 토익 점수로는 불리.'
+        advice: '토익 100% 전형은 950점대 이상이 합격권이라 토익 740~760으로는 불리.'
       },
       // 접수 마감 (13곳)
       {
@@ -2352,6 +2663,11 @@
         else if (u.rec === 'warn') recBadge = `<span class="univ-tag warn">${u.recText}</span>`;
 
         const overlapBadge = u.overlap ? `<span class="univ-tag warn">⚠️ ${u.overlap}</span>` : '';
+        const pinnable = ['세종대', '성균관대', '서강대', '광운대', '명지대 자연'].includes(u.name);
+        const pinned = pinnable && isUnivPinned(u.name);
+        const pinBtn = pinnable
+          ? `<button class="pin-btn ${pinned ? 'pinned' : ''}" type="button" data-pin="${u.name}">${pinned ? '📌 캘린더에 표시 중 (해제)' : '📌 캘린더에 후보 표시'}</button>`
+          : '';
 
         return `
           <div class="univ-card ${u.status === 'closed' ? 'is-closed' : ''}">
@@ -2372,6 +2688,7 @@
             </div>
             <div class="univ-exam-type">${u.method}</div>
             <div class="univ-advice">${u.advice}</div>
+            ${pinBtn}
           </div>
         `;
       }
@@ -2389,17 +2706,71 @@
         html = '<div class="empty-msg">해당 조건의 대학이 없습니다.</div>';
       }
       container.innerHTML = html;
+
+      container.querySelectorAll('.pin-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const u = btn.dataset.pin;
+          const k = pinKey(u);
+          if (localStorage.getItem(k) === '1') localStorage.removeItem(k);
+          else localStorage.setItem(k, '1');
+          render();
+        });
+      });
     }
 
-    function updateUrgentBadge() {
+    let urgentTargetDate = TODAY;
+
+    function updateUrgentBanner() {
+      const subEl = document.getElementById('headerSubtitle');
+      if (subEl) {
+        subEl.textContent = `${TODAY.replace(/-/g, '.')} 기준 · 원서·서류·필기·발표 타임라인`;
+      }
+
       const badge = document.getElementById('urgentBadge');
-      if (!badge) return;
-      const upcoming = EVENTS.map(e => e.date).filter(d => d >= TODAY).sort()[0];
-      if (!upcoming) {
-        badge.textContent = '일정 종료';
+      const textEl = document.getElementById('urgentText');
+      if (!badge || !textEl) return;
+
+      const upcoming = visibleEvents()
+        .filter(e => e.date >= TODAY && !isEventDone(e) && e.who !== 'extra')
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      if (upcoming.length === 0) {
+        badge.textContent = '완료';
+        textEl.innerHTML = '<strong>남은 미완료 일정이 없습니다!</strong>';
+        urgentTargetDate = TODAY;
         return;
       }
-      badge.textContent = ddayLabel(upcoming);
+
+      const nextDate = upcoming[0].date;
+      urgentTargetDate = nextDate;
+      badge.textContent = ddayLabel(nextDate);
+
+      const sameDay = upcoming.filter(e => e.date === nextDate);
+      const dObj = new Date(nextDate + 'T00:00:00+09:00');
+      const dowNames = ['일', '월', '화', '수', '목', '금', '토'];
+      const dateStr = `${Number(nextDate.slice(5, 7))}/${Number(nextDate.slice(8, 10))}(${dowNames[dObj.getDay()]})`;
+      const summary = sameDay.map(e => `${e.univ}(${e.time})`).join(' · ');
+
+      const nextExam = upcoming.find(e => e.type === 'exam');
+      const examHint = nextExam && nextExam.date !== nextDate
+        ? ` · 다음 시험 ${Number(nextExam.date.slice(5, 7))}/${Number(nextExam.date.slice(8, 10))} ${nextExam.short}`
+        : '';
+
+      textEl.innerHTML = `<strong>가장 임박 (${dateStr}):</strong> ${summary}${examHint}`;
+    }
+
+    function updateSummaryChips() {
+      const el = document.getElementById('summaryChips');
+      if (!el) return;
+      const evs = visibleEvents().filter(e => e.date >= TODAY && !isEventDone(e) && e.who !== 'extra');
+      const docCnt = evs.filter(e => e.type === 'doc').length;
+      const examCnt = evs.filter(e => e.type === 'exam').length;
+      const resCnt = evs.filter(e => e.type === 'result').length;
+      el.innerHTML = `
+        <span class="sum-pill">📄 서류 ${docCnt}</span>
+        <span class="sum-pill">✏️ 시험 ${examCnt}</span>
+        <span class="sum-pill">📢 발표 ${resCnt}</span>
+      `;
     }
 
     function render() {
@@ -2414,7 +2785,8 @@
       document.getElementById('timelineView').classList.toggle('hidden', state.view !== 'timeline');
       document.getElementById('rosterView').classList.toggle('hidden', state.view !== 'roster');
       document.getElementById('allUnivView').classList.toggle('hidden', state.view !== 'alluniv');
-      updateUrgentBadge();
+      updateUrgentBanner();
+      updateSummaryChips();
     }
 
     // Event bindings
@@ -2436,11 +2808,19 @@
       });
     });
 
-    document.getElementById('toggleExtra').addEventListener('click', (e) => {
-      state.showExtra = !state.showExtra;
-      e.currentTarget.classList.toggle('on', state.showExtra);
-      e.currentTarget.setAttribute('aria-pressed', String(state.showExtra));
+    document.getElementById('urgentBanner').addEventListener('click', () => {
+      state.selectedDate = urgentTargetDate;
       render();
+      document.getElementById('detailModal').classList.remove('hidden');
+    });
+
+    document.querySelectorAll('#tlChips .univ-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tlChips .univ-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.tlFilter = btn.dataset.tfilter;
+        renderTimeline();
+      });
     });
 
     document.getElementById('closeModal').addEventListener('click', () => {
