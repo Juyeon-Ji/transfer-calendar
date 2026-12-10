@@ -5,11 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>현찬·현빈 2027 편입 캘린더</title>
-  <meta name="description" content="2027학년도 편입 원서 마감·필기시험 일정 캘린더" />
-  <meta property="og:title" content="현찬·현빈 2027 편입 캘린더" />
-  <meta property="og:description" content="원서 마감 · 필기시험 타임라인 한눈에 보기" />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#f7f8fa" />
   <style>
     :root {
       --bg: #f7f8fa;
@@ -183,7 +178,7 @@
 
     .view-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       background: var(--surface-2);
       padding: 3px;
       border-radius: 11px;
@@ -194,9 +189,10 @@
     .view-tabs .seg-btn {
       width: 100%;
       text-align: center;
-      padding: 8px 6px;
-      font-size: 13px;
+      padding: 8px 4px;
+      font-size: 12px;
       border-radius: 8px;
+      white-space: nowrap;
     }
 
     .filter-bar {
@@ -288,6 +284,7 @@
 
     .switch-btn.on .switch-thumb {
       transform: translateX(13px);
+    }
     }
 
     /* Summary Cards */
@@ -905,6 +902,142 @@
       justify-content: center;
     }
 
+    /* All Universities Tab */
+    .univ-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .univ-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .univ-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .univ-chip.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+
+    .univ-note {
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    .univ-section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-2);
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .univ-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .univ-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .univ-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .univ-card.is-closed {
+      opacity: 0.78;
+    }
+
+    .univ-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .univ-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .univ-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .univ-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+
+    .univ-tag.open { background: var(--urgent-bg); color: var(--urgent); border-color: var(--urgent-border); }
+    .univ-tag.soon { background: var(--chan-bg); color: var(--chan); border-color: var(--chan-border); }
+    .univ-tag.closed { background: var(--extra-bg); color: var(--extra); border-color: var(--extra-border); }
+    .univ-tag.rec { background: var(--done-bg); color: var(--done); border-color: var(--done-border); }
+    .univ-tag.warn { background: var(--urgent-bg); color: var(--urgent); border-color: var(--urgent-border); }
+    .univ-tag.chan { background: var(--chan-bg); color: var(--chan); border-color: var(--chan-border); }
+    .univ-tag.bin { background: var(--bin-bg); color: var(--bin); border-color: var(--bin-border); }
+    .univ-tag.both { background: var(--done-bg); color: var(--done); border-color: var(--done-border); }
+
+    .univ-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    .univ-exam-type {
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .univ-advice {
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.45;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -939,6 +1072,7 @@
         <button class="seg-btn active" data-view="calendar">📅 캘린더</button>
         <button class="seg-btn" data-view="timeline">⏱️ 타임라인</button>
         <button class="seg-btn" data-view="roster">🎓 대학·학과</button>
+        <button class="seg-btn" data-view="alluniv">🏫 전체 대학</button>
       </div>
       <div class="filter-bar">
         <div class="segmented" id="personFilter">
@@ -1002,6 +1136,20 @@
       </div>
       <div class="roster-grid" id="rosterGrid"></div>
     </div>
+
+    <!-- All Universities View -->
+    <div id="allUnivView" class="hidden">
+      <div class="univ-toolbar">
+        <div class="univ-chips" id="univChips">
+          <button class="univ-chip active" data-ufilter="all">전체</button>
+          <button class="univ-chip" data-ufilter="open">접수 중·예정</button>
+          <button class="univ-chip" data-ufilter="rec">미지원 추천</button>
+          <button class="univ-chip" data-ufilter="closed">접수 마감</button>
+        </div>
+        <div class="univ-note">2027 이공계 일반편입 · 이공계 일반편입 기준</div>
+      </div>
+      <div id="allUnivContent"></div>
+    </div>
   </div>
 
   <!-- Date Detail Bottom Sheet / Modal -->
@@ -1017,7 +1165,6 @@
   </div>
 
   <script>
-    // 실제 오늘(한국 시간) 기준으로 '오늘' 표시와 D-day가 자동 갱신됩니다.
     const TODAY = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
     // Events data
@@ -1554,8 +1701,9 @@
 
     let state = {
       person: 'all', // 'all' | 'chan' | 'bin'
-      view: 'calendar', // 'calendar' | 'timeline'
+      view: 'calendar', // 'calendar' | 'timeline' | 'roster' | 'alluniv'
       showExtra: false,
+      univFilter: 'all', // 'all' | 'open' | 'rec' | 'closed'
       selectedDate: TODAY
     };
 
@@ -1872,6 +2020,377 @@
       }
     }
 
+    const ALL_UNIVERSITIES = [
+      // 접수 중·예정 (10곳)
+      {
+        name: '인하대',
+        status: 'open',
+        statusText: '12/11 18시 마감',
+        apply: '12/07 ~ 12/11 18:00',
+        examDate: '01/08(금) 15:00',
+        method: '수학+영어(70%) + 전적대(30%)',
+        applied: 'none',
+        rec: 'rec',
+        recText: '추천',
+        overlap: '',
+        advice: '현찬 검토 중. 전적대 전공 무관·반도체시스템(10)·공대 계열(12) TO 넉넉. 1/8 서울과기대와 겹침.'
+      },
+      {
+        name: '아주대',
+        status: 'open',
+        statusText: '12/12 18시 마감',
+        apply: '12/09 ~ 12/12 18:00',
+        examDate: '01/11(월) 오전',
+        method: '영어+수학 일괄 100%',
+        applied: 'both',
+        rec: 'rec',
+        recText: '추천',
+        overlap: '',
+        advice: '둘 다 지원 완료. 토익·전적대 미반영 필기 100% + 1/11 단독 일정. (12/15 18시 서류 필수)'
+      },
+      {
+        name: '세종대',
+        status: 'soon',
+        statusText: '12/14~17 접수',
+        apply: '12/14 ~ 12/17 17:00',
+        examDate: '01/02(토) 09:00',
+        method: '자연 수학 100% (오답 감점)',
+        applied: 'none',
+        rec: 'rec',
+        recText: '추천',
+        overlap: '01/02 성균관대(13시) 동시일',
+        advice: '토익 부담 없이 수학 승부. 09시 시험이라 13시 성균관대와 오전·오후 분리되지만 체력 고려해 택1 권장.'
+      },
+      {
+        name: '광운대',
+        status: 'soon',
+        statusText: '12/14~17 접수',
+        apply: '12/14 ~ 12/17 17:00',
+        examDate: '01/13(수)',
+        method: '영어 50% + 수학 50% (15배수 서류)',
+        applied: 'none',
+        rec: 'rec',
+        recText: '추천',
+        overlap: '',
+        advice: '1/13 단독 일정이라 다른 시험과 안 겹침. 전자·정보통신·반도체 공학 계열 안정~적정 카드로 적합.'
+      },
+      {
+        name: '명지대 자연(용인)',
+        status: 'soon',
+        statusText: '12/14~17 접수',
+        apply: '12/14 ~ 12/17 17:00',
+        examDate: '01/14(목) 서울캠',
+        method: '영어 40% + 수학 60% 일괄 100%',
+        applied: 'none',
+        rec: 'rec',
+        recText: '안정권 추천',
+        overlap: '',
+        advice: '전적대 성적 미반영·1/14 단독 일정. 반도체(11)·기계(13)·전자/전기(11) TO 많음. 67학점 이상 필요.'
+      },
+      {
+        name: '서울과기대',
+        status: 'soon',
+        statusText: '12/14~17 접수',
+        apply: '12/14 ~ 12/17 17:00',
+        examDate: '01/08(금) 10:00',
+        method: '대학수학 100 + 공인영어 100 (+동일계 20) → 면접',
+        applied: 'none',
+        rec: 'warn',
+        recText: '조건부',
+        overlap: '01/08 인하대(15시) 동시일',
+        advice: '현재 토익 점수는 900점대 대비 환산 ~15점 불리. 컴공(동일계 가산 없음)보다 인하대가 유리할 수 있음.'
+      },
+      {
+        name: '서강대',
+        status: 'soon',
+        statusText: '12/15~17 접수',
+        apply: '12/15 ~ 12/17 17:00',
+        examDate: '01/09(토) 10:00',
+        method: '영어 30 + 수학 20 (90%) + 전적대(10%)',
+        applied: 'none',
+        rec: 'warn',
+        recText: '1/9 한양대 겹침',
+        overlap: '01/09 한양대(14:10) 겹침',
+        advice: '둘 다 1/9 한양대 이미 접수 완료. 서강대(10~12시) 후 한양대(13:30 입실) 이동이 빠듯해 비권장.'
+      },
+      {
+        name: '성균관대',
+        status: 'soon',
+        statusText: '12/16~18 예정',
+        apply: '12/16 ~ 12/18 (예정)',
+        examDate: '01/02(토) 13:00',
+        method: '1차 영어 50+수학 50 → 2차 서류·면접',
+        applied: 'none',
+        rec: 'none',
+        recText: '상향 도전',
+        overlap: '01/02 세종대(09시) 동시일',
+        advice: '상향 목표로 영수 통합 고득점 필요. 세종대 대신 최상위권 도전을 원할 때 선택.'
+      },
+      {
+        name: '동국대 서울',
+        status: 'soon',
+        statusText: '12/21~23 접수',
+        apply: '12/21 ~ 12/23',
+        examDate: '01/10(일) 10:00',
+        method: '1차 영어 40+수학 60 → 2차 전적대 30%',
+        applied: 'bin-plan',
+        rec: 'warn',
+        recText: '1/10 중앙대 겹침',
+        overlap: '01/10 중앙대(13시 입실) 겹침',
+        advice: '현빈 희망 예정이나 둘 다 1/10 중앙대 접수 완료. 충무로→흑석동 70~80분 이동으로 지각 위험 커 중앙대 집중 권장.'
+      },
+      {
+        name: '상명대 서울',
+        status: 'soon',
+        statusText: '12월 중순 접수',
+        apply: '12월 중순',
+        examDate: '필기 없음',
+        method: '공인영어(토익) 100%',
+        applied: 'none',
+        rec: 'warn',
+        recText: '비추천',
+        overlap: '',
+        advice: '토익 100% 전형은 950점대 이상이 합격권이라 현재 토익 점수로는 불리.'
+      },
+      // 접수 마감 (13곳)
+      {
+        name: '한국항공대',
+        status: 'closed',
+        statusText: '마감',
+        apply: '12/01 ~ 12/04 마감',
+        examDate: '12/12(토) 10:00',
+        method: '수학(이공계) · 전원 서류(1/8~19)',
+        applied: 'both',
+        rec: 'none',
+        recText: '지원 완료',
+        overlap: '',
+        advice: '모레(12/12) 첫 시험! 09:30 입실.'
+      },
+      {
+        name: '연세대 서울',
+        status: 'closed',
+        statusText: '마감',
+        apply: '12/01 ~ 12/03 마감',
+        examDate: '12/19(토) 10:00',
+        method: '수학/물리/화학(모집단위별) + 서류',
+        applied: 'none',
+        rec: 'none',
+        recText: '마감',
+        overlap: '12/19 고려대 겹침',
+        advice: '원서접수 마감.'
+      },
+      {
+        name: '고려대 서울',
+        status: 'closed',
+        statusText: '마감',
+        apply: '12/01 ~ 12/03 마감',
+        examDate: '12/19(토)',
+        method: '수학·정보 또는 전공필기 + 서류',
+        applied: 'none',
+        rec: 'none',
+        recText: '마감',
+        overlap: '12/19 연세대 겹침',
+        advice: '원서접수 마감.'
+      },
+      {
+        name: '국민대',
+        status: 'closed',
+        statusText: '마감',
+        apply: '12/01 ~ 12/03 마감',
+        examDate: '12/20(일)',
+        method: '영어+수학 → 2차 서류(1/8~13)',
+        applied: 'both',
+        rec: 'none',
+        recText: '지원 완료',
+        overlap: '',
+        advice: '둘 다 지원 완료 (현찬 미래모빌리티 · 현빈 지능형반도체).'
+      },
+      {
+        name: '건국대 서울',
+        status: 'closed',
+        statusText: '마감',
+        apply: '12/01 ~ 12/03 마감',
+        examDate: '12/24(목) 14:00',
+        method: '수학+영어 → 2차 서류(1/5~7)',
+        applied: 'both',
+        rec: 'none',
+        recText: '지원 완료',
+        overlap: '',
+        advice: '둘 다 지원 완료 (현찬 기계·로봇·자동차 · 현빈 건축학).'
+      },
+      {
+        name: '경희대 국제',
+        status: 'closed',
+        statusText: '오늘 마감',
+        apply: '12/08 ~ 12/10 17:00 마감',
+        examDate: '12/25(금) 15:00',
+        method: '수학 90% + 토익 10%',
+        applied: 'both',
+        rec: 'none',
+        recText: '지원 완료',
+        overlap: '',
+        advice: '둘 다 지원 완료 (내일 12/11 17시 서류 마감: 현빈 완료·현찬 확인 필요).'
+      },
+      {
+        name: '단국대 죽전',
+        status: 'closed',
+        statusText: '오늘 마감',
+        apply: '12/07 ~ 12/10 17:00 마감',
+        examDate: '12/26(토)',
+        method: '1차 수학 100% → 2차 전적대 10%',
+        applied: 'chan',
+        rec: 'none',
+        recText: '현찬 완료',
+        overlap: '',
+        advice: '현찬 지원 완료 (컴퓨터공학과).'
+      },
+      {
+        name: '가천대',
+        status: 'closed',
+        statusText: '마감',
+        apply: '12/02 ~ 12/04 마감',
+        examDate: '12/28(월)',
+        method: '영어+수학 · 전원 서류(~1/22)',
+        applied: 'both',
+        rec: 'none',
+        recText: '지원 완료',
+        overlap: '',
+        advice: '둘 다 지원 완료 (현찬 스마트팩토리 · 현빈 인공지능).'
+      },
+      {
+        name: '홍익대 서울',
+        status: 'closed',
+        statusText: '마감',
+        apply: '12/07 ~ 12/09 17:00 마감',
+        examDate: '12/31(목)',
+        method: '영어 25+수학 15 → 2차 전적대 25%',
+        applied: 'both',
+        rec: 'none',
+        recText: '지원 완료',
+        overlap: '',
+        advice: '둘 다 지원 완료 (현찬 산업·데이터 · 현빈 기계·시스템디자인).'
+      },
+      {
+        name: '숭실대',
+        status: 'closed',
+        statusText: '오늘 마감',
+        apply: '12/07 ~ 12/10 18:00 마감',
+        examDate: '01/05(화) 10:00',
+        method: '영어 25+수학 25 → 2차 전적대 10%',
+        applied: 'both',
+        rec: 'none',
+        recText: '지원 완료',
+        overlap: '',
+        advice: '둘 다 지원 완료 (현찬 컴퓨터 · 현빈 기계).'
+      },
+      {
+        name: '서울시립대',
+        status: 'closed',
+        statusText: '오늘 마감',
+        apply: '12/08 ~ 12/10 17:00 마감',
+        examDate: '01/06(수)',
+        method: '1차 토익 100% → 2차 수학',
+        applied: 'none',
+        rec: 'none',
+        recText: '마감',
+        overlap: '',
+        advice: '원서접수 마감 (1차 토익 100% 전형).'
+      },
+      {
+        name: '한양대 서울',
+        status: 'closed',
+        statusText: '오늘 마감',
+        apply: '12/08 ~ 12/10 17:00 마감',
+        examDate: '01/09(토) 14:10',
+        method: '1차 수학 100% (토익 600↑) → 2차 서류',
+        applied: 'both',
+        rec: 'none',
+        recText: '지원 완료',
+        overlap: '01/09 서강대 겹침',
+        advice: '둘 다 컴퓨터소프트웨어학부 지원 완료.'
+      },
+      {
+        name: '중앙대 서울',
+        status: 'closed',
+        statusText: '오늘 마감',
+        apply: '12/08 ~ 12/10 18:00 마감',
+        examDate: '01/10(일) 14:00',
+        method: '1차 수학(나) 100% → 2차 서류 40%',
+        applied: 'both',
+        rec: 'none',
+        recText: '지원 완료',
+        overlap: '01/10 동국대 겹침',
+        advice: '둘 다 소프트웨어학부 지원 완료 (13:00 입실 엄수).'
+      }
+    ];
+
+    function renderAllUniv() {
+      const container = document.getElementById('allUnivContent');
+      if (!container) return;
+
+      const f = state.univFilter;
+      const filtered = ALL_UNIVERSITIES.filter(u => {
+        if (f === 'open') return u.status === 'open' || u.status === 'soon';
+        if (f === 'rec') return (u.status === 'open' || u.status === 'soon') && u.rec === 'rec' && u.applied !== 'both';
+        if (f === 'closed') return u.status === 'closed';
+        return true;
+      });
+
+      const openList = filtered.filter(u => u.status === 'open' || u.status === 'soon');
+      const closedList = filtered.filter(u => u.status === 'closed');
+
+      function cardHtml(u) {
+        const statusCls = u.status === 'open' ? 'open' : u.status === 'soon' ? 'soon' : 'closed';
+        let appliedBadge = '';
+        if (u.applied === 'both') appliedBadge = '<span class="univ-tag both">현찬·현빈 ✓</span>';
+        else if (u.applied === 'chan') appliedBadge = '<span class="univ-tag chan">현찬 ✓</span>';
+        else if (u.applied === 'bin') appliedBadge = '<span class="univ-tag bin">현빈 ✓</span>';
+        else if (u.applied === 'bin-plan') appliedBadge = '<span class="univ-tag bin">현빈 희망</span>';
+
+        let recBadge = '';
+        if (u.rec === 'rec' && u.applied !== 'both') recBadge = `<span class="univ-tag rec">${u.recText}</span>`;
+        else if (u.rec === 'warn') recBadge = `<span class="univ-tag warn">${u.recText}</span>`;
+
+        const overlapBadge = u.overlap ? `<span class="univ-tag warn">⚠️ ${u.overlap}</span>` : '';
+
+        return `
+          <div class="univ-card ${u.status === 'closed' ? 'is-closed' : ''}">
+            <div class="univ-card-top">
+              <div class="univ-name-row">
+                <span class="univ-name">${u.name}</span>
+                <span class="univ-tag ${statusCls}">${u.statusText}</span>
+              </div>
+              <div class="univ-name-row">
+                ${appliedBadge}
+                ${recBadge}
+              </div>
+            </div>
+            <div class="univ-meta-row">
+              <span>접수 ${u.apply}</span>
+              <span>시험 <strong>${u.examDate}</strong></span>
+              ${overlapBadge}
+            </div>
+            <div class="univ-exam-type">${u.method}</div>
+            <div class="univ-advice">${u.advice}</div>
+          </div>
+        `;
+      }
+
+      let html = '';
+      if (openList.length) {
+        html += `<div class="univ-section-title">🟢 접수 가능·예정 (${openList.length}곳)</div>`;
+        html += `<div class="univ-list">${openList.map(cardHtml).join('')}</div>`;
+      }
+      if (closedList.length) {
+        html += `<div class="univ-section-title">⚪ 원서접수 마감 (${closedList.length}곳)</div>`;
+        html += `<div class="univ-list">${closedList.map(cardHtml).join('')}</div>`;
+      }
+      if (!html) {
+        html = '<div class="empty-msg">해당 조건의 대학이 없습니다.</div>';
+      }
+      container.innerHTML = html;
+    }
+
     function updateUrgentBadge() {
       const badge = document.getElementById('urgentBadge');
       if (!badge) return;
@@ -1889,10 +2408,12 @@
       renderDetail();
       renderTimeline();
       renderRoster();
+      renderAllUniv();
 
       document.getElementById('calendarView').classList.toggle('hidden', state.view !== 'calendar');
       document.getElementById('timelineView').classList.toggle('hidden', state.view !== 'timeline');
       document.getElementById('rosterView').classList.toggle('hidden', state.view !== 'roster');
+      document.getElementById('allUnivView').classList.toggle('hidden', state.view !== 'alluniv');
       updateUrgentBadge();
     }
 
@@ -1928,6 +2449,15 @@
 
     document.getElementById('detailModal').addEventListener('click', () => {
       document.getElementById('detailModal').classList.add('hidden');
+    });
+
+    document.querySelectorAll('#univChips .univ-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#univChips .univ-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.univFilter = btn.dataset.ufilter;
+        renderAllUniv();
+      });
     });
 
     render();
