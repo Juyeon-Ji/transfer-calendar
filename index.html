@@ -929,8 +929,8 @@
     <div class="urgent-banner">
       <span class="urgent-badge" id="urgentBadge">D-3</span>
       <div class="urgent-text">
-        <strong>현찬 5곳·현빈 7곳 모두 원서·결제 완료!</strong>
-        첫 시험은 12/12(토) 10시 한국항공대 · 아주대 서류 마감은 12/15(화) 18시!
+        <strong>현찬 5곳·현빈 9곳 원서·결제 완료!</strong>
+        내일(12/11) 17시 현빈 경희대 서류 마감 · 모레(12/12) 10시 항공대 첫 시험!
       </div>
     </div>
 
@@ -995,9 +995,9 @@
         <div class="sum-card">
           <div class="sum-head">
             <span class="sum-name"><span class="dot" style="background:var(--bin-dot)"></span>현빈</span>
-            <span class="sum-count">7곳 지원</span>
+            <span class="sum-count">9곳 지원</span>
           </div>
-          <div class="sum-meta">항공·국민·건국·가천·홍익 + 숭실(기계)·아주(기계). 12/12 항공대 첫 시험부터 1/11 아주대까지 겹침 없음.</div>
+          <div class="sum-meta">항공·국민·건국·경희(인공지능)·가천·홍익 + 숭실(기계)·중앙(소프트웨어)·아주(기계). 12/12부터 1/11까지 겹침 없음.</div>
         </div>
       </div>
       <div class="roster-grid" id="rosterGrid"></div>
@@ -1047,6 +1047,32 @@
         short: '숭실 마감',
         major: '현빈: 기계공학부 (접수·결제 완료)',
         note: '전형료 결제까지 완료! (1단계 합격 시 서류는 1/8~12 제출)',
+        checks: []
+      },
+      {
+        id: 'dl-khu',
+        date: '2026-12-10',
+        time: '~17:00 마감',
+        type: 'deadline',
+        who: 'bin',
+        done: true,
+        univ: '경희대 원서 마감',
+        short: '경희 마감',
+        major: '현빈: 컴퓨터공학부 인공지능학과 (12/10 11:20 결제 완료)',
+        note: '유웨이어플라이 접수·결제 완료! 서류 제출은 내일(12/11 금) 17:00 마감.',
+        checks: []
+      },
+      {
+        id: 'dl-cau',
+        date: '2026-12-10',
+        time: '~18:00 마감',
+        type: 'deadline',
+        who: 'bin',
+        done: true,
+        univ: '중앙대 원서 마감',
+        short: '중앙 마감',
+        major: '현빈: 소프트웨어학부 (12/10 11:29 결제 완료)',
+        note: '유웨이어플라이 접수·결제 완료! (1단계 합격 시 서류는 1/15~16 업로드)',
         checks: []
       },
       {
@@ -1153,6 +1179,19 @@
         checks: ['수험표·시험장 확인']
       },
       {
+        id: 'ex-khu',
+        date: '2026-12-25',
+        time: '15:00~16:30 (14:00 입실)',
+        location: '경기도 용인시 기흥구 덕영대로 1732 (경희대 국제캠퍼스)',
+        type: 'exam',
+        who: 'bin',
+        univ: '경희대 필답고사',
+        short: '경희 15시',
+        major: '현빈: 컴퓨터공학부 인공지능학과 (국제캠퍼스)',
+        note: '자연계 필답형 수학 100%(30문항 90분) + 토익 10%. 14:00 입실 마감 엄수(12/23 18시 고사장 조회). 수험표·실물 신분증 지참!',
+        checks: ['수험표·시험장 확인']
+      },
+      {
         id: 'ex-gachon',
         date: '2026-12-28',
         time: '필기시험 (시간 수험표 확인)',
@@ -1246,6 +1285,19 @@
         checks: []
       },
       {
+        id: 'ex-cau',
+        date: '2027-01-10',
+        time: '14:00~15:00 (13:00 입실)',
+        location: '서울 동작구 흑석로 84 (중앙대 서울캠퍼스)',
+        type: 'exam',
+        who: 'bin',
+        univ: '중앙대 필기고사',
+        short: '중앙 14시',
+        major: '현빈: 소프트웨어학부 (수학(나) 30문항 60분)',
+        note: '1단계 필기 100%(5배수) → 2단계 필기 60% + 서류 40%. 13:00 입실 마감 엄수(1/5 고사장 안내).',
+        checks: ['수험표·시험장 확인']
+      },
+      {
         id: 'ex-ajou',
         date: '2027-01-11',
         time: '오전 시험',
@@ -1286,6 +1338,18 @@
       },
 
       // Document Submission Deadlines
+      {
+        id: 'doc-khu',
+        date: '2026-12-11',
+        time: '~17:00 서류 마감',
+        type: 'doc',
+        who: 'bin',
+        univ: '경희대 온라인 서류 마감 (현빈·전원)',
+        short: '경희 서류',
+        major: '현빈: 인공지능학과 (유웨이어플라이 원서접수 페이지 업로드)',
+        note: '지원자 전원 필수! 전적대 수료/졸업예정증명서(12/1 이후 발급) + 토익 성적표 업로드. 미제출 시 전형대상 제외(환불 불가).',
+        checks: ['경희대 온라인 서류 업로드 완료']
+      },
       {
         id: 'doc-ajou',
         date: '2026-12-15',
@@ -1333,6 +1397,18 @@
         major: '1/8(금) 14:00 1단계 합격자만 제출 (1/8~13 17시)',
         note: '2027년 1월 이후 발급분 출력 스캔 후 PDF 1개 병합 업로드(기졸업/기수료자 제외).',
         checks: ['1단계 합격 시 PDF 업로드']
+      },
+      {
+        id: 'doc-cau',
+        date: '2027-01-16',
+        time: '~16:00 서류 마감',
+        type: 'doc',
+        who: 'bin',
+        univ: '중앙대 서류·학계서 마감 (1단계 합격자)',
+        short: '중앙 서류',
+        major: '1/15(금) 1단계 합격자만 제출 (1/15~16 16시 온라인)',
+        note: '학업계획서 온라인 입력(문항당 800자 3문항) + 성적증명서·학력증명서 PDF 합본(50MB 이내) 업로드.',
+        checks: ['1단계 합격 시 PDF·학계서 제출']
       },
       {
         id: 'doc-kau',
@@ -1590,15 +1666,17 @@
       },
       bin: {
         name: '현빈',
-        meta: '7곳 결제 완료',
+        meta: '9곳 결제 완료',
         color: 'var(--bin)',
         items: [
           { univ: '한국항공대', major: 'AI융합대학', date: '12/12 시험', status: '접수·결제 완료', badge: 'done' },
           { univ: '국민대', major: '지능형반도체융합전자전공', date: '12/20 시험', status: '접수·결제 완료', badge: 'done' },
           { univ: '건국대', major: '건축학전공', date: '12/24 14:00', status: '접수·결제 완료', badge: 'done' },
+          { univ: '경희대 국제', major: '컴퓨터공학부 인공지능학과', date: '12/25 15:00', status: '결제 완료 (12/11 17시 서류)', badge: 'done' },
           { univ: '가천대', major: '인공지능학과', date: '12/28 시험', status: '접수·결제 완료', badge: 'done' },
           { univ: '홍익대 서울', major: '기계·시스템디자인공학과', date: '12/31 시험', status: '접수·결제 완료', badge: 'done' },
           { univ: '숭실대', major: '기계공학부', date: '01/05 10:00', status: '결제 완료 (서류 확인 중)', badge: 'done' },
+          { univ: '중앙대 서울', major: '소프트웨어학부', date: '01/10 14:00', status: '접수·결제 완료', badge: 'done' },
           { univ: '아주대', major: '기계공학부', date: '01/11 오전', status: '결제 완료 (서류 확인 중)', badge: 'done' }
         ]
       },
