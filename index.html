@@ -1241,6 +1241,12 @@
           <button class="seg-btn" data-person="bin"><span class="dot" style="background:var(--bin-dot)"></span>현빈</button>
         </div>
         <div class="summary-chips" id="summaryChips"></div>
+        <div class="summary-chips hidden" id="univChips">
+          <button class="sum-pill active" data-ufilter="open">접수</button>
+          <button class="sum-pill" data-ufilter="unapplied">미지원</button>
+          <button class="sum-pill" data-ufilter="applied">지원</button>
+          <button class="sum-pill" data-ufilter="all">전체</button>
+        </div>
       </div>
     </div>
 
@@ -1280,14 +1286,6 @@
 
     <!-- All Universities View -->
     <div id="allUnivView" class="hidden">
-      <div class="univ-toolbar">
-        <div class="univ-chips" id="univChips">
-          <button class="univ-chip active" data-ufilter="open">접수 중</button>
-          <button class="univ-chip" data-ufilter="unapplied">미지원</button>
-          <button class="univ-chip" data-ufilter="applied">지원</button>
-          <button class="univ-chip" data-ufilter="all">전체</button>
-        </div>
-      </div>
       <div id="allUnivContent"></div>
     </div>
   </div>
@@ -2695,6 +2693,10 @@
     function updateUnivChipsCount() {
       const chipsEl = document.getElementById('univChips');
       if (!chipsEl) return;
+      const show = state.view === 'alluniv';
+      chipsEl.classList.toggle('hidden', !show);
+      if (!show) return;
+
       const counts = {
         open: ALL_UNIVERSITIES.filter(u => u.status === 'open' || u.status === 'soon').length,
         unapplied: ALL_UNIVERSITIES.filter(u => isUnappliedOpen(u)).length,
@@ -2702,14 +2704,14 @@
         all: ALL_UNIVERSITIES.length
       };
       const labels = {
-        open: '접수 중',
+        open: '접수',
         unapplied: '미지원',
         applied: '지원',
         all: '전체'
       };
-      chipsEl.querySelectorAll('.univ-chip').forEach(btn => {
+      chipsEl.querySelectorAll('.sum-pill').forEach(btn => {
         const key = btn.dataset.ufilter;
-        if (labels[key]) btn.textContent = `${labels[key]} ${counts[key]}`;
+        if (labels[key]) btn.textContent = `${labels[key]}${counts[key]}`;
       });
     }
 
@@ -2900,6 +2902,7 @@
       document.getElementById('allUnivView').classList.toggle('hidden', state.view !== 'alluniv');
       updateUrgentBanner();
       updateSummaryChips();
+      updateUnivChipsCount();
     }
 
     // Event bindings
@@ -2935,9 +2938,9 @@
       document.getElementById('detailModal').classList.add('hidden');
     });
 
-    document.querySelectorAll('#univChips .univ-chip').forEach(btn => {
+    document.querySelectorAll('#univChips .sum-pill').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#univChips .univ-chip').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#univChips .sum-pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         state.univFilter = btn.dataset.ufilter;
         renderAllUniv();
