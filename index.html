@@ -1283,8 +1283,8 @@
       <div class="univ-toolbar">
         <div class="univ-chips" id="univChips">
           <button class="univ-chip active" data-ufilter="open">접수 중</button>
-          <button class="univ-chip" data-ufilter="rec">추천</button>
-          <button class="univ-chip" data-ufilter="applied">지원 완료</button>
+          <button class="univ-chip" data-ufilter="unapplied">미지원</button>
+          <button class="univ-chip" data-ufilter="applied">지원</button>
           <button class="univ-chip" data-ufilter="all">전체</button>
         </div>
       </div>
@@ -2679,36 +2679,84 @@
       }
     ];
 
+    function isAppliedByPerson(u) {
+      if (state.person === 'chan') return u.applied === 'both' || u.applied === 'chan';
+      if (state.person === 'bin') return u.applied === 'both' || u.applied === 'bin';
+      return u.applied === 'both' || u.applied === 'chan' || u.applied === 'bin';
+    }
+
+    function isUnappliedOpen(u) {
+      if (u.status !== 'open' && u.status !== 'soon') return false;
+      if (state.person === 'chan') return u.applied !== 'both' && u.applied !== 'chan';
+      if (state.person === 'bin') return u.applied !== 'both' && u.applied !== 'bin';
+      return u.applied !== 'both';
+    }
+
+    function updateUnivChipsCount() {
+      const chipsEl = document.getElementById('univChips');
+      if (!chipsEl) return;
+      const counts = {
+        open: ALL_UNIVERSITIES.filter(u => u.status === 'open' || u.status === 'soon').length,
+        unapplied: ALL_UNIVERSITIES.filter(u => isUnappliedOpen(u)).length,
+        applied: ALL_UNIVERSITIES.filter(u => isAppliedByPerson(u)).length,
+        all: ALL_UNIVERSITIES.length
+      };
+      const labels = {
+        open: '접수 중',
+        unapplied: '미지원',
+        applied: '지원',
+        all: '전체'
+      };
+      chipsEl.querySelectorAll('.univ-chip').forEach(btn => {
+        const key = btn.dataset.ufilter;
+        if (labels[key]) btn.textContent = `${labels[key]} ${counts[key]}`;
+      });
+    }
+
     function renderAllUniv() {
       const container = document.getElementById('allUnivContent');
       if (!container) return;
 
+      updateUnivChipsCount();
+
       const f = state.univFilter;
       const filtered = ALL_UNIVERSITIES.filter(u => {
         if (f === 'open') return u.status === 'open' || u.status === 'soon';
-        if (f === 'rec') return (u.status === 'open' || u.status === 'soon') && u.rec === 'rec' && u.applied !== 'both';
-        if (f === 'applied') {
-          if (state.person === 'chan') return u.applied === 'both' || u.applied === 'chan';
-          if (state.person === 'bin') return u.applied === 'both' || u.applied === 'bin';
-          return u.applied === 'both' || u.applied === 'chan' || u.applied === 'bin';
-        }
+        if (f === 'unapplied') return isUnappliedOpen(u);
+        if (f === 'applied') return isAppliedByPerson(u);
         return true;
       });
 
-      const openList = filtered.filter(u => u.status === 'open' || u.status === 'soon');
+      const recRank = (u) => {
+        if (isAppliedByPerson(u)) return 1;
+        if (u.rec === 'rec') return 0;
+        if (u.rec === 'warn') return 3;
+        return 2;
+      };
+
+      const openList = filtered
+        .filter(u => u.status === 'open' || u.status === 'soon')
+        .sort((a, b) => recRank(a) - recRank(b));
       const closedList = filtered.filter(u => u.status === 'closed');
 
       function cardHtml(u) {
         const statusCls = u.status === 'open' ? 'open' : u.status === 'soon' ? 'soon' : 'closed';
         let appliedBadge = '';
-        if (u.applied === 'both') appliedBadge = '<span class="univ-tag both">현찬·현빈 ✓</span>';
-        else if (u.applied === 'chan') appliedBadge = '<span class="univ-tag chan">현찬 ✓</span>';
-        else if (u.applied === 'bin') appliedBadge = '<span class="univ-tag bin">현빈 ✓</span>';
-        else if (u.applied === 'bin-plan') appliedBadge = '<span class="univ-tag bin">현빈 희망</span>';
+        if (state.person === 'chan') {
+          if (u.applied === 'both' || u.applied === 'chan') appliedBadge = '<span class="univ-tag chan">현찬 ✓</span>';
+        } else if (state.person === 'bin') {
+          if (u.applied === 'both' || u.applied === 'bin') appliedBadge = '<span class="univ-tag bin">현빈 ✓</span>';
+          else if (u.applied === 'bin-plan') appliedBadge = '<span class="univ-tag bin">현빈 희망</span>';
+        } else {
+          if (u.applied === 'both') appliedBadge = '<span class="univ-tag both">현찬·현빈 ✓</span>';
+          else if (u.applied === 'chan') appliedBadge = '<span class="univ-tag chan">현찬 ✓</span>';
+          else if (u.applied === 'bin') appliedBadge = '<span class="univ-tag bin">현빈 ✓</span>';
+          else if (u.applied === 'bin-plan') appliedBadge = '<span class="univ-tag bin">현빈 희망</span>';
+        }
 
         let recBadge = '';
-        if (u.rec === 'rec' && u.applied !== 'both') recBadge = `<span class="univ-tag rec">${u.recText}</span>`;
-        else if (u.rec === 'warn') recBadge = `<span class="univ-tag warn">${u.recText}</span>`;
+        if (u.rec === 'rec' && !isAppliedByPerson(u)) recBadge = `<span class="univ-tag rec">${u.recText}</span>`;
+        else if (u.rec === 'warn' && !isAppliedByPerson(u)) recBadge = `<span class="univ-tag warn">${u.recText}</span>`;
 
         const overlapBadge = u.overlap ? `<span class="univ-tag warn">⚠️ ${u.overlap}</span>` : '';
         const pinnable = ['세종대', '성균관대', '서강대', '광운대', '명지대 자연'].includes(u.name);
