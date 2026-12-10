@@ -100,49 +100,46 @@
     .header {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 4px;
+      margin-bottom: 7px;
     }
 
     .title-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
 
     h1 {
       margin: 0;
-      font-size: 18px;
+      font-size: 16.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      font-size: 11.5px;
-      color: var(--text-2);
-      margin-top: 1px;
+      white-space: nowrap;
     }
 
     .legend {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 11px;
+      gap: 6px;
+      flex-wrap: nowrap;
+      font-size: 10.5px;
       color: var(--text-2);
       align-items: center;
+      flex-shrink: 0;
     }
 
     .dot-label {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      white-space: nowrap;
     }
 
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       display: inline-block;
     }
@@ -151,26 +148,30 @@
     .urgent-banner {
       background: var(--urgent-bg);
       border: 1px solid var(--urgent-border);
-      border-radius: 10px;
-      padding: 8px 11px;
+      border-radius: 9px;
+      padding: 6px 9px;
       display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      line-height: 1.4;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+      font-size: 11.5px;
+      line-height: 1.35;
     }
 
     .urgent-badge {
       background: var(--urgent);
       color: #fff;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 5px;
       white-space: nowrap;
-      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .urgent-text {
+      min-width: 0;
     }
 
     .urgent-text strong { color: var(--urgent); }
@@ -179,8 +180,8 @@
     .controls {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 5px;
+      margin-bottom: 8px;
     }
 
     .view-tabs {
@@ -343,7 +344,7 @@
     .calendars-wrap {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 10px;
     }
 
     @media (min-width: 780px) {
@@ -356,15 +357,15 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 11px;
       box-shadow: var(--shadow);
       min-width: 0;
     }
 
     .cal-month {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
-      margin: 0 0 10px;
+      margin: 0 0 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -489,16 +490,16 @@
 
     @media (max-width: 600px) {
       body {
-        padding: 12px 10px calc(28px + env(safe-area-inset-bottom));
+        padding: 8px 10px calc(24px + env(safe-area-inset-bottom));
       }
       .cal-card {
-        padding: 12px 8px;
+        padding: 9px 7px;
       }
       .weekdays, .days {
         gap: 2.5px;
       }
       .day-cell {
-        min-height: 58px;
+        min-height: 50px;
         padding: 3px 2.5px;
         border-radius: 7px;
       }
@@ -739,18 +740,18 @@
     .timeline {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 7px;
     }
 
     .tl-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 13px 14px;
+      padding: 10px 11px;
       box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: 78px 1fr;
-      gap: 12px;
+      grid-template-columns: 74px 1fr;
+      gap: 10px;
       align-items: start;
     }
 
@@ -1120,7 +1121,7 @@
     .univ-list {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 8px;
+      gap: 6px;
     }
 
     @media (min-width: 720px) {
@@ -1133,11 +1134,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 14px;
+      padding: 9px 11px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .univ-card.is-closed {
@@ -1212,16 +1213,11 @@
   <div class="app">
     <div class="header">
       <div class="title-row">
-        <div>
-          <h1>현찬·현빈 2027 편입 캘린더</h1>
-          <div class="subtitle" id="headerSubtitle">2027 편입 원서·서류·필기·발표 타임라인</div>
-        </div>
+        <h1>현찬·현빈 2027 편입</h1>
         <div class="legend">
-          <span class="dot-label"><span class="dot" style="background:var(--both-dot)"></span>둘 다</span>
+          <span class="dot-label"><span class="dot" style="background:var(--both-dot)"></span>둘다</span>
           <span class="dot-label"><span class="dot" style="background:var(--chan-dot)"></span>현찬</span>
           <span class="dot-label"><span class="dot" style="background:var(--bin-dot)"></span>현빈</span>
-          <span class="dot-label"><span class="dot" style="background:var(--urgent)"></span>마감</span>
-          <span class="dot-label"><span class="dot" style="background:var(--result)"></span>발표</span>
           <span class="dot-label"><span class="dot" style="background:var(--done)"></span>완료</span>
         </div>
       </div>
@@ -1274,10 +1270,6 @@
           </div>
           <div class="days" id="cal-2027-01"></div>
         </div>
-      </div>
-
-      <div style="margin-top:8px; font-size:11.5px; color:var(--text-3); text-align:center;">
-        날짜를 누르면 시간·위치 상세가 바로 열립니다
       </div>
     </div>
 
@@ -2798,19 +2790,12 @@
         `;
       }
 
-      let html = '';
-      if (openList.length) {
-        html += `<div class="univ-section-title">🟢 접수 가능·예정 (${openList.length}곳)</div>`;
-        html += `<div class="univ-list">${openList.map(cardHtml).join('')}</div>`;
+      const combined = [...openList, ...closedList];
+      if (combined.length === 0) {
+        container.innerHTML = '<div class="empty-msg">해당 조건의 대학이 없습니다.</div>';
+        return;
       }
-      if (closedList.length) {
-        html += `<div class="univ-section-title">⚪ 원서접수 마감 (${closedList.length}곳)</div>`;
-        html += `<div class="univ-list">${closedList.map(cardHtml).join('')}</div>`;
-      }
-      if (!html) {
-        html = '<div class="empty-msg">해당 조건의 대학이 없습니다.</div>';
-      }
-      container.innerHTML = html;
+      container.innerHTML = `<div class="univ-list">${combined.map(cardHtml).join('')}</div>`;
 
       container.querySelectorAll('.pin-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2826,11 +2811,6 @@
     let urgentTargetDate = TODAY;
 
     function updateUrgentBanner() {
-      const subEl = document.getElementById('headerSubtitle');
-      if (subEl) {
-        subEl.textContent = `${TODAY.replace(/-/g, '.')} 기준 · 원서·서류·필기·발표 타임라인`;
-      }
-
       const badge = document.getElementById('urgentBadge');
       const textEl = document.getElementById('urgentText');
       if (!badge || !textEl) return;
@@ -2854,14 +2834,14 @@
       const dObj = new Date(nextDate + 'T00:00:00+09:00');
       const dowNames = ['일', '월', '화', '수', '목', '금', '토'];
       const dateStr = `${Number(nextDate.slice(5, 7))}/${Number(nextDate.slice(8, 10))}(${dowNames[dObj.getDay()]})`;
-      const summary = sameDay.map(e => `${e.univ}(${e.time})`).join(' · ');
+      const summary = sameDay.map(e => e.short).join(' · ');
 
       const nextExam = upcoming.find(e => e.type === 'exam');
       const examHint = nextExam && nextExam.date !== nextDate
         ? ` · 다음 시험 ${Number(nextExam.date.slice(5, 7))}/${Number(nextExam.date.slice(8, 10))} ${nextExam.short}`
         : '';
 
-      textEl.innerHTML = `<strong>가장 임박 (${dateStr}):</strong> ${summary}${examHint}`;
+      textEl.innerHTML = `<strong>${dateStr}</strong> ${summary}${examHint}`;
     }
 
     function updateSummaryChips() {
