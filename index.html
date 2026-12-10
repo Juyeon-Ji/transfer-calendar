@@ -2,8 +2,8 @@
 <html lang="ko" data-wide>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>현찬·현빈 2027 편입 캘린더</title>
   <style>
     :root {
@@ -1351,6 +1351,42 @@
     </div>
   </div>
 
+  <!-- Guide Modal (static links for mini-app compatibility) -->
+  <div class="modal-backdrop hidden" id="guideModal">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-grabber"></div>
+      <div class="modal-head">
+        <div class="modal-title" id="guideTitle">모집요강 바로가기</div>
+        <button class="modal-close" id="closeGuideModal" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="map-links-box" id="guideLinksBox" style="margin-top:0;padding-top:0;border-top:0;">
+        <div class="map-link-row hidden" data-guide="인하대"><span class="map-link-name">인하대 입학처 편입학</span><a class="meta-link" href="https://admission.inha.ac.kr/admission/transfer/guide.do">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="아주대"><span class="map-link-name">아주대 2027 편입학 요강</span><a class="meta-link" href="https://www.iajou.ac.kr/notice/view.php?bn=79047">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="세종대"><span class="map-link-name">세종대 2027 편입학 요강</span><a class="meta-link" href="https://ipsi.sejong.ac.kr/ipsi/assistant/notice.do?articleNo=2801&mode=view">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="광운대"><span class="map-link-name">광운대 입학처 편입학</span><a class="meta-link" href="https://iphak.kw.ac.kr/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="명지대 자연(용인)"><span class="map-link-name">명지대 2027 편입학 요강</span><a class="meta-link" href="https://iphak.mju.ac.kr/pages/?b=B_1_1&cate=%ED%8E%B8%EC%9E%85%ED%95%99">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="서울과기대"><span class="map-link-name">서울과기대 입학처 편입학</span><a class="meta-link" href="https://admission.seoultech.ac.kr/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="서강대"><span class="map-link-name">서강대 입학처 편입학</span><a class="meta-link" href="https://admission.sogang.ac.kr/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="성균관대"><span class="map-link-name">성균관대 입학처 편입학</span><a class="meta-link" href="https://admission.skku.edu/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="동국대 서울"><span class="map-link-name">동국대 입학처 편입학</span><a class="meta-link" href="https://ipsi.dongguk.edu/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="상명대 서울"><span class="map-link-name">상명대 입학처 편입학</span><a class="meta-link" href="https://admission.smu.ac.kr/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="한국항공대"><span class="map-link-name">한국항공대 입학처 편입학</span><a class="meta-link" href="https://ibhak.kau.ac.kr/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="연세대 서울"><span class="map-link-name">연세대 입학처 편입학</span><a class="meta-link" href="https://admission.yonsei.ac.kr/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="고려대 서울"><span class="map-link-name">고려대 입학처 편입학</span><a class="meta-link" href="https://oku.korea.ac.kr/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="국민대"><span class="map-link-name">국민대 입학처 편입학</span><a class="meta-link" href="https://admission.kookmin.ac.kr/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="건국대 서울"><span class="map-link-name">건국대 2027 편입학 요강</span><a class="meta-link" href="https://admission.konkuk.ac.kr/admission/37899/subview.do">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="경희대 국제"><span class="map-link-name">경희대 2027 편입학 요강(PDF)</span><a class="meta-link" href="https://iphak.khu.ac.kr/file/download.do?ofn=2027%ED%95%99%EB%85%84%EB%8F%84+%EA%B2%BD%ED%9D%AC%EB%8C%80%ED%95%99%EA%B5%90+%ED%8E%B8%EC%9E%85%ED%95%99+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_fv.pdf&sfn=20261203060555319_2027%ED%95%99%EB%85%84%EB%8F%84+%EA%B2%BD%ED%9D%AC%EB%8C%80%ED%95%99%EA%B5%90+%ED%8E%B8%EC%9E%85%ED%95%99+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_fv.pdf">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="단국대 죽전"><span class="map-link-name">단국대 2027 편입학 요강</span><a class="meta-link" href="https://ipsi.dankook.ac.kr/jukjeon/doumi/mojip.html?bbsid=juk_paper&ctg_cd=05">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="가천대"><span class="map-link-name">가천대 입학처 편입학</span><a class="meta-link" href="https://admission.gachon.ac.kr/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="홍익대 서울"><span class="map-link-name">홍익대 2027 편입학 요강</span><a class="meta-link" href="https://www.hongik.ac.kr/kr/admission/recruitment-transfer.do?articleNo=160942&mode=view">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="숭실대"><span class="map-link-name">숭실대 2027 편입학 요강</span><a class="meta-link" href="https://admission.ssu.ac.kr/mojip/req.asp?flag=3&page_no=1_4_2">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="서울시립대"><span class="map-link-name">서울시립대 입학처 편입학</span><a class="meta-link" href="https://admission.uos.ac.kr/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="한양대 서울"><span class="map-link-name">한양대 2027 편입학 요강</span><a class="meta-link" href="https://go.hanyang.ac.kr/web/mojib/mojib.do?m_type=PYEONIP&m_year=2027">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="중앙대 서울"><span class="map-link-name">중앙대 입학처 편입학</span><a class="meta-link" href="https://admission.cau.ac.kr/">📄 모집요강 열기</a></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Date Detail Bottom Sheet / Modal -->
   <div class="modal-backdrop hidden" id="detailModal">
     <div class="modal-sheet" onclick="event.stopPropagation()">
@@ -2516,10 +2552,10 @@
         examDate: '01/11(월) 오전',
         method: '영어+수학 일괄 100%',
         applied: 'both',
-        chanMajor: '미래모빌리티학과',
+        chanMajor: '미래모빌리티공학과 (일반 8명)',
         chanStatus: '서류 ~12/15 18시',
         chanStatCls: 'pending',
-        binMajor: '기계공학부',
+        binMajor: '기계공학과 (일반 4명)',
         binStatus: '접수·서류 완료',
         rec: 'rec',
         recText: '추천',
@@ -2642,9 +2678,9 @@
         examDate: '12/12(토) 10:00',
         method: '수학(이공계) · 전원 서류(1/8~19)',
         applied: 'both',
-        chanMajor: 'AI융합대학',
+        chanMajor: 'AI융합대학 (일반 22명)',
         chanStatus: '접수·결제 완료',
-        binMajor: 'AI융합대학',
+        binMajor: 'AI융합대학 (일반 22명)',
         binStatus: '접수·결제 완료',
         rec: 'none',
         recText: '지원 완료',
@@ -2685,9 +2721,9 @@
         examDate: '12/20(일)',
         method: '영어+수학 → 2차 서류(1/8~13)',
         applied: 'both',
-        chanMajor: '미래모빌리티학과(6명)',
+        chanMajor: '미래모빌리티학과 (일반 6명)',
         chanStatus: '접수·결제 완료',
-        binMajor: '지능형반도체융합전자',
+        binMajor: '지능형반도체융합전자 (일반 11명)',
         binStatus: '접수·결제 완료',
         rec: 'none',
         recText: '지원 완료',
@@ -2702,9 +2738,9 @@
         examDate: '12/24(목) 14:00',
         method: '수학+영어 → 2차 서류(1/5~7)',
         applied: 'both',
-        chanMajor: '기계·로봇·자동차(25명)',
+        chanMajor: '기계·로봇·자동차 (일반 25명)',
         chanStatus: '접수·결제 완료',
-        binMajor: '건축학전공',
+        binMajor: '건축학전공 (일반 4명)',
         binStatus: '접수·결제 완료',
         rec: 'none',
         recText: '지원 완료',
@@ -2719,10 +2755,10 @@
         examDate: '12/25(금) 15:00',
         method: '수학 90% + 토익 10%',
         applied: 'both',
-        chanMajor: '소프트웨어융합학과',
+        chanMajor: '소프트웨어융합학과 (일반 5명)',
         chanStatus: '서류 ~12/11 17시',
         chanStatCls: 'pending',
-        binMajor: '컴퓨터공학부 인공지능학과',
+        binMajor: '컴퓨터공학부 인공지능학과 (일반 5명)',
         binStatus: '결제·서류 완료',
         rec: 'none',
         recText: '지원 완료',
@@ -2737,7 +2773,7 @@
         examDate: '12/26(토)',
         method: '1차 수학 100% → 2차 전적대 10%',
         applied: 'chan',
-        chanMajor: '컴퓨터공학과',
+        chanMajor: '컴퓨터공학과 (일반 10명)',
         chanStatus: '접수 완료',
         rec: 'none',
         recText: '현찬 완료',
@@ -2752,9 +2788,9 @@
         examDate: '12/28(월)',
         method: '영어+수학 · 전원 서류(~1/22)',
         applied: 'both',
-        chanMajor: '스마트팩토리전공(12명)',
+        chanMajor: '스마트팩토리전공 (일반 12명)',
         chanStatus: '접수·결제 완료',
-        binMajor: '인공지능학과',
+        binMajor: '인공지능학과 (일반 26명)',
         binStatus: '접수·결제 완료',
         rec: 'none',
         recText: '지원 완료',
@@ -2769,9 +2805,9 @@
         examDate: '12/31(목)',
         method: '영어 25+수학 15 → 2차 전적대 25%',
         applied: 'both',
-        chanMajor: '산업·데이터공학과(15명)',
+        chanMajor: '산업·데이터공학과 (일반 15명)',
         chanStatus: '접수·결제 완료',
-        binMajor: '기계·시스템디자인',
+        binMajor: '기계·시스템디자인 (일반 5명)',
         binStatus: '접수·결제 완료',
         rec: 'none',
         recText: '지원 완료',
@@ -2786,9 +2822,9 @@
         examDate: '01/05(화) 10:00',
         method: '영어 25+수학 25 → 2차 전적대 10%',
         applied: 'both',
-        chanMajor: '컴퓨터학부',
+        chanMajor: '컴퓨터학부 (일반 11명)',
         chanStatus: '접수 완료',
-        binMajor: '기계공학부',
+        binMajor: '기계공학부 (일반 10명)',
         binStatus: '결제 완료',
         rec: 'none',
         recText: '지원 완료',
@@ -2816,9 +2852,9 @@
         examDate: '01/09(토) 14:10',
         method: '1차 수학 100% (토익 600↑) → 2차 서류',
         applied: 'both',
-        chanMajor: '컴퓨터소프트웨어학부',
+        chanMajor: '컴퓨터소프트웨어학부 (일반 22명)',
         chanStatus: '접수 완료',
-        binMajor: '컴퓨터소프트웨어학부',
+        binMajor: '컴퓨터소프트웨어학부 (일반 22명)',
         binStatus: '접수·결제 완료',
         rec: 'none',
         recText: '지원 완료',
@@ -2833,9 +2869,9 @@
         examDate: '01/10(일) 14:00',
         method: '1차 수학(나) 100% → 2차 서류 40%',
         applied: 'both',
-        chanMajor: '소프트웨어학부',
+        chanMajor: '소프트웨어학부 (일반 26명)',
         chanStatus: '접수 완료',
-        binMajor: '소프트웨어학부',
+        binMajor: '소프트웨어학부 (일반 26명)',
         binStatus: '접수·결제 완료',
         rec: 'none',
         recText: '지원 완료',
@@ -2968,7 +3004,10 @@
             </div>
             <div class="univ-exam-type">${u.method}</div>
             <div class="univ-advice">${u.advice}</div>
-            ${pinBtn}
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
+              ${pinBtn}
+              <button class="pin-btn guide-open-btn" type="button" data-guide="${u.name}">📄 모집요강</button>
+            </div>
           </div>
         `;
       }
@@ -2980,13 +3019,27 @@
       }
       container.innerHTML = `<div class="univ-list">${combined.map(cardHtml).join('')}</div>`;
 
-      container.querySelectorAll('.pin-btn').forEach(btn => {
+      container.querySelectorAll('.pin-btn[data-pin]').forEach(btn => {
         btn.addEventListener('click', () => {
           const u = btn.dataset.pin;
           const k = pinKey(u);
           if (localStorage.getItem(k) === '1') localStorage.removeItem(k);
           else localStorage.setItem(k, '1');
           render();
+        });
+      });
+
+      container.querySelectorAll('.guide-open-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const name = btn.dataset.guide;
+          const modal = document.getElementById('guideModal');
+          const title = document.getElementById('guideTitle');
+          if (!modal) return;
+          if (title) title.textContent = `${name} 모집요강`;
+          modal.querySelectorAll('.map-link-row').forEach(row => {
+            row.classList.toggle('hidden', row.dataset.guide !== name);
+          });
+          modal.classList.remove('hidden');
         });
       });
     }
@@ -3104,6 +3157,14 @@
 
     document.getElementById('detailModal').addEventListener('click', () => {
       document.getElementById('detailModal').classList.add('hidden');
+    });
+
+    document.getElementById('closeGuideModal').addEventListener('click', () => {
+      document.getElementById('guideModal').classList.add('hidden');
+    });
+
+    document.getElementById('guideModal').addEventListener('click', () => {
+      document.getElementById('guideModal').classList.add('hidden');
     });
 
     document.querySelectorAll('#univChips .sum-pill').forEach(btn => {
