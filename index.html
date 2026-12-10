@@ -2,8 +2,8 @@
 <html lang="ko" data-wide>
 <head>
   <meta charset="UTF-8" />
-  <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>현찬·현빈 2027 편입 캘린더</title>
   <style>
     :root {
@@ -1118,10 +1118,36 @@
       gap: 6px;
     }
 
+    .univ-list-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      padding: 0 2px;
+      font-size: 11px;
+      color: var(--text-3);
+    }
+
+    .univ-expand-all-btn {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+
+    .univ-expand-all-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
     .univ-list {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 6px;
+      gap: 5px;
     }
 
     @media (min-width: 720px) {
@@ -1134,45 +1160,129 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 9px 11px;
+      padding: 8px 10px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 0;
     }
 
     .univ-card.is-closed {
-      opacity: 0.78;
+      opacity: 0.9;
+    }
+
+    .univ-card-summary {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      user-select: none;
     }
 
     .univ-card-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
     }
 
     .univ-name-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      min-width: 0;
       flex-wrap: wrap;
     }
 
+    .univ-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--text-3);
+    }
+    .univ-dot.red { background: var(--urgent); }
+    .univ-dot.green { background: var(--done); }
+    .univ-dot.blue { background: var(--bin); }
+
     .univ-name {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text);
+      white-space: nowrap;
+    }
+
+    .univ-exam-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+
+    .univ-right-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .univ-chevron {
+      font-size: 11px;
+      color: var(--text-3);
+      transition: transform 0.15s ease;
+      margin-left: 2px;
+    }
+
+    .univ-card.is-expanded .univ-chevron {
+      transform: rotate(180deg);
+    }
+
+    .univ-summary-sub {
+      font-size: 11.5px;
+      color: var(--text-2);
+      padding-left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .univ-summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .univ-summary-line > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .univ-card-detail {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .univ-card.is-expanded .univ-card-detail {
+      display: flex;
     }
 
     .univ-tag {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 2px 7px;
+      padding: 1.5px 6px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text-2);
+      white-space: nowrap;
     }
 
     .univ-tag.open { background: var(--urgent-bg); color: var(--urgent); border-color: var(--urgent-border); }
@@ -1187,23 +1297,21 @@
     .univ-meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
+      gap: 8px;
+      font-size: 11.5px;
       color: var(--text-2);
     }
 
     .univ-exam-type {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text);
       font-weight: 500;
     }
 
     .univ-advice {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-2);
       line-height: 1.45;
-      padding-top: 4px;
-      border-top: 1px dashed var(--border);
     }
 
     .univ-majors {
@@ -1282,12 +1390,6 @@
     <div class="header">
       <div class="title-row">
         <h1>현찬·현빈 2027 편입</h1>
-        <div class="legend">
-          <span class="dot-label"><span class="dot" style="background:var(--both-dot)"></span>둘다</span>
-          <span class="dot-label"><span class="dot" style="background:var(--chan-dot)"></span>현찬</span>
-          <span class="dot-label"><span class="dot" style="background:var(--bin-dot)"></span>현빈</span>
-          <span class="dot-label"><span class="dot" style="background:var(--done)"></span>완료</span>
-        </div>
       </div>
     </div>
 
@@ -2093,6 +2195,8 @@
       typeFilter: 'all', // 'all' | 'doc' | 'exam' | 'result'
       showPast: false,
       univFilter: 'applied', // 'applied' | 'open' | 'unapplied' | 'all'
+      expandedUnivs: new Set(),
+      univExpandAll: false,
       selectedDate: TODAY
     };
 
@@ -2993,6 +3097,39 @@
       });
     }
 
+    function parseExamSortKey(examDate) {
+      if (!examDate) return 20279999;
+      const m = examDate.match(/(\d{2})\/(\d{2})/);
+      if (!m) return 20279999;
+      const mm = parseInt(m[1], 10);
+      const dd = parseInt(m[2], 10);
+      const yyyy = mm === 12 ? 2026 : 2027;
+      return yyyy * 10000 + mm * 100 + dd;
+    }
+
+    function getUnivDotClass(u) {
+      if (state.person === 'chan') {
+        if (u.chanStatCls === 'pending') return 'red';
+        if (u.chanStatus && u.chanStatus.includes('완료')) return 'green';
+        if (u.applied === 'both' || u.applied === 'chan') return 'blue';
+      } else if (state.person === 'bin') {
+        if (u.binStatCls === 'pending') return 'red';
+        if (u.binStatus && u.binStatus.includes('완료')) return 'green';
+        if (u.applied === 'both' || u.applied === 'bin') return 'blue';
+        if (u.applied === 'bin-plan') return 'blue';
+      } else {
+        if (u.chanStatCls === 'pending' || u.binStatCls === 'pending') return 'red';
+        if ((u.applied === 'both' || u.applied === 'chan' || u.applied === 'bin') &&
+            (!u.chanStatus || u.chanStatus.includes('완료')) &&
+            (!u.binStatus || u.binStatus.includes('완료'))) {
+          if (u.chanStatus?.includes('완료') || u.binStatus?.includes('완료')) return 'green';
+        }
+        if (u.status === 'open' || u.rec === 'rec') return 'green';
+        if (u.rec === 'warn') return 'red';
+      }
+      return '';
+    }
+
     function renderAllUniv() {
       const container = document.getElementById('allUnivContent');
       if (!container) return;
@@ -3014,29 +3151,53 @@
         return 2;
       };
 
-      const openList = filtered
-        .filter(u => u.status === 'open' || u.status === 'soon')
-        .sort((a, b) => recRank(a) - recRank(b));
-      const closedList = filtered.filter(u => u.status === 'closed');
+      let combined;
+      if (f === 'applied') {
+        combined = [...filtered].sort((a, b) => parseExamSortKey(a.examDate) - parseExamSortKey(b.examDate));
+      } else {
+        const openList = filtered
+          .filter(u => u.status === 'open' || u.status === 'soon')
+          .sort((a, b) => recRank(a) - recRank(b) || parseExamSortKey(a.examDate) - parseExamSortKey(b.examDate));
+        const closedList = filtered
+          .filter(u => u.status === 'closed')
+          .sort((a, b) => parseExamSortKey(a.examDate) - parseExamSortKey(b.examDate));
+        combined = [...openList, ...closedList];
+      }
+
+      if (combined.length === 0) {
+        container.innerHTML = '<div class="empty-msg">해당 조건의 대학이 없습니다.</div>';
+        return;
+      }
 
       function cardHtml(u) {
         const statusCls = u.status === 'open' ? 'open' : u.status === 'soon' ? 'soon' : 'closed';
-        let appliedBadge = '';
-        if (state.person === 'chan') {
-          if (u.applied === 'both' || u.applied === 'chan') appliedBadge = '<span class="univ-tag chan">현찬 ✓</span>';
-        } else if (state.person === 'bin') {
-          if (u.applied === 'both' || u.applied === 'bin') appliedBadge = '<span class="univ-tag bin">현빈 ✓</span>';
-          else if (u.applied === 'bin-plan') appliedBadge = '<span class="univ-tag bin">현빈 희망</span>';
-        } else {
-          if (u.applied === 'both') appliedBadge = '<span class="univ-tag both">현찬·현빈 ✓</span>';
-          else if (u.applied === 'chan') appliedBadge = '<span class="univ-tag chan">현찬 ✓</span>';
-          else if (u.applied === 'bin') appliedBadge = '<span class="univ-tag bin">현빈 ✓</span>';
-          else if (u.applied === 'bin-plan') appliedBadge = '<span class="univ-tag bin">현빈 희망</span>';
-        }
+        const dotCls = getUnivDotClass(u);
+        const isExpanded = state.univExpandAll || state.expandedUnivs.has(u.name);
 
-        let recBadge = '';
-        if (u.rec === 'rec' && !isAppliedByPerson(u)) recBadge = `<span class="univ-tag rec">${u.recText}</span>`;
-        else if (u.rec === 'warn' && !isAppliedByPerson(u)) recBadge = `<span class="univ-tag warn">${u.recText}</span>`;
+        let rightBadge = '';
+        if (state.person === 'chan') {
+          if (u.chanStatus) {
+            const cls = u.chanStatCls === 'pending' ? 'warn' : (u.chanStatus.includes('완료') ? 'rec' : 'chan');
+            rightBadge = `<span class="univ-tag ${cls}">${u.chanStatus}</span>`;
+          } else {
+            rightBadge = `<span class="univ-tag ${statusCls}">${u.statusText}</span>`;
+          }
+        } else if (state.person === 'bin') {
+          if (u.binStatus) {
+            const cls = u.binStatCls === 'pending' ? 'warn' : (u.binStatus.includes('완료') ? 'rec' : 'bin');
+            rightBadge = `<span class="univ-tag ${cls}">${u.binStatus}</span>`;
+          } else {
+            rightBadge = `<span class="univ-tag ${statusCls}">${u.statusText}</span>`;
+          }
+        } else {
+          if (u.applied === 'both') rightBadge = '<span class="univ-tag both">찬·빈 ✓</span>';
+          else if (u.applied === 'chan') rightBadge = '<span class="univ-tag chan">현찬 ✓</span>';
+          else if (u.applied === 'bin') rightBadge = '<span class="univ-tag bin">현빈 ✓</span>';
+          else if (u.applied === 'bin-plan') rightBadge = '<span class="univ-tag bin">현빈 희망</span>';
+          else if (u.rec === 'rec') rightBadge = `<span class="univ-tag rec">${u.recText}</span>`;
+          else if (u.rec === 'warn') rightBadge = `<span class="univ-tag warn">${u.recText}</span>`;
+          else rightBadge = `<span class="univ-tag ${statusCls}">${u.statusText}</span>`;
+        }
 
         const overlapBadge = u.overlap ? `<span class="univ-tag warn">⚠️ ${u.overlap}</span>` : '';
         const pinnable = ['세종대', '성균관대', '서강대', '광운대', '명지대 자연'].includes(u.name);
@@ -3045,57 +3206,105 @@
           ? `<button class="pin-btn ${pinned ? 'pinned' : ''}" type="button" data-pin="${u.name}">${pinned ? '📌 캘린더에 표시 중 (해제)' : '📌 캘린더에 후보 표시'}</button>`
           : '';
 
-        let majorsHtml = '';
+        let subHtml = '';
         const showChan = (state.person === 'all' || state.person === 'chan') && u.chanMajor;
         const showBin = (state.person === 'all' || state.person === 'bin') && u.binMajor;
         if (showChan || showBin) {
-          majorsHtml = '<div class="univ-majors">';
-          if (showChan) {
-            majorsHtml += `<div class="univ-major-line"><span><span class="univ-major-who chan">현찬</span>${u.chanMajor}</span><span class="univ-major-stat ${u.chanStatCls || ''}">${u.chanStatus || '완료'}</span></div>`;
+          subHtml = '<div class="univ-summary-sub">';
+          if (showChan && state.person === 'chan') {
+            subHtml += `<div class="univ-summary-line"><span>${u.chanMajor}</span></div>`;
+          } else if (showBin && state.person === 'bin') {
+            subHtml += `<div class="univ-summary-line"><span>${u.binMajor}</span></div>`;
+          } else {
+            if (showChan) {
+              subHtml += `<div class="univ-summary-line"><span><span class="univ-major-who chan">찬</span>${u.chanMajor}</span><span class="univ-major-stat ${u.chanStatCls || ''}">${u.chanStatus || '완료'}</span></div>`;
+            }
+            if (showBin) {
+              subHtml += `<div class="univ-summary-line"><span><span class="univ-major-who bin">빈</span>${u.binMajor}</span><span class="univ-major-stat ${u.binStatCls || ''}">${u.binStatus || '완료'}</span></div>`;
+            }
           }
-          if (showBin) {
-            majorsHtml += `<div class="univ-major-line"><span><span class="univ-major-who bin">현빈</span>${u.binMajor}</span><span class="univ-major-stat ${u.binStatCls || ''}">${u.binStatus || '완료'}</span></div>`;
-          }
-          majorsHtml += '</div>';
+          subHtml += '</div>';
+        } else {
+          subHtml = `<div class="univ-summary-sub"><div class="univ-summary-line"><span>접수 ${u.apply} · ${u.method}</span></div></div>`;
         }
 
         return `
-          <div class="univ-card ${u.status === 'closed' ? 'is-closed' : ''}">
-            <div class="univ-card-top">
-              <div class="univ-name-row">
-                <span class="univ-name">${u.name}</span>
-                <span class="univ-tag ${statusCls}">${u.statusText}</span>
+          <div class="univ-card ${u.status === 'closed' ? 'is-closed' : ''} ${isExpanded ? 'is-expanded' : ''}" data-univ="${u.name}">
+            <div class="univ-card-summary" role="button" tabindex="0">
+              <div class="univ-card-top">
+                <div class="univ-name-row">
+                  <span class="univ-dot ${dotCls}"></span>
+                  <span class="univ-name">${u.name}</span>
+                  <span class="univ-exam-chip">${u.examDate}</span>
+                </div>
+                <div class="univ-right-row">
+                  ${rightBadge}
+                  <span class="univ-chevron">▾</span>
+                </div>
               </div>
-              <div class="univ-name-row">
-                ${appliedBadge}
-                ${recBadge}
+              ${subHtml}
+            </div>
+            <div class="univ-card-detail">
+              <div class="univ-meta-row">
+                <span>접수 ${u.apply}</span>
+                <span>시험 <strong>${u.examDate}</strong></span>
+                ${overlapBadge}
               </div>
-            </div>
-            ${majorsHtml}
-            <div class="univ-meta-row">
-              <span>접수 ${u.apply}</span>
-              <span>시험 <strong>${u.examDate}</strong></span>
-              ${overlapBadge}
-            </div>
-            <div class="univ-exam-type">${u.method}</div>
-            <div class="univ-advice">${u.advice}</div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
-              ${pinBtn}
-              <button class="pin-btn guide-open-btn" type="button" data-guide="${u.name}">📄 모집요강</button>
+              <div class="univ-exam-type">${u.method}</div>
+              <div class="univ-advice">${u.advice}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
+                ${pinBtn}
+                <button class="pin-btn guide-open-btn" type="button" data-guide="${u.name}">📄 모집요강</button>
+              </div>
             </div>
           </div>
         `;
       }
 
-      const combined = [...openList, ...closedList];
-      if (combined.length === 0) {
-        container.innerHTML = '<div class="empty-msg">해당 조건의 대학이 없습니다.</div>';
-        return;
+      const sortHint = f === 'applied' ? `${combined.length}곳 · 시험일순` : `${combined.length}곳`;
+      const allOpen = state.univExpandAll || combined.every(u => state.expandedUnivs.has(u.name));
+      container.innerHTML = `
+        <div class="univ-list-bar">
+          <span>${sortHint}</span>
+          <button class="univ-expand-all-btn" type="button" id="toggleAllUnivBtn">${allOpen ? '모두 접기' : '모두 펼치기'}</button>
+        </div>
+        <div class="univ-list">${combined.map(cardHtml).join('')}</div>
+      `;
+
+      const toggleAllBtn = document.getElementById('toggleAllUnivBtn');
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', () => {
+          const next = !allOpen;
+          state.univExpandAll = next;
+          if (!next) state.expandedUnivs.clear();
+          else combined.forEach(u => state.expandedUnivs.add(u.name));
+          renderAllUniv();
+        });
       }
-      container.innerHTML = `<div class="univ-list">${combined.map(cardHtml).join('')}</div>`;
+
+      container.querySelectorAll('.univ-card-summary').forEach(sumEl => {
+        sumEl.addEventListener('click', () => {
+          const card = sumEl.closest('.univ-card');
+          if (!card) return;
+          const name = card.dataset.univ;
+          const willExpand = !card.classList.contains('is-expanded');
+          card.classList.toggle('is-expanded', willExpand);
+          if (willExpand) state.expandedUnivs.add(name);
+          else {
+            state.univExpandAll = false;
+            state.expandedUnivs.delete(name);
+          }
+          const btn = document.getElementById('toggleAllUnivBtn');
+          if (btn) {
+            const nowAll = combined.every(u => state.expandedUnivs.has(u.name));
+            btn.textContent = nowAll ? '모두 접기' : '모두 펼치기';
+          }
+        });
+      });
 
       container.querySelectorAll('.pin-btn[data-pin]').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
           const u = btn.dataset.pin;
           const k = pinKey(u);
           if (localStorage.getItem(k) === '1') localStorage.removeItem(k);
@@ -3105,7 +3314,8 @@
       });
 
       container.querySelectorAll('.guide-open-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
           const name = btn.dataset.guide;
           const modal = document.getElementById('guideModal');
           const title = document.getElementById('guideTitle');
