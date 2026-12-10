@@ -1243,6 +1243,37 @@
     .univ-major-stat.pending { color: var(--urgent); }
     .univ-major-stat.plan { color: var(--bin); }
 
+    .map-links-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .map-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      background: var(--surface-2);
+      padding: 6px 9px;
+      border-radius: 8px;
+    }
+
+    .map-link-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .map-link-btns {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1329,6 +1360,25 @@
         <button class="modal-close" id="closeModal" type="button" aria-label="닫기">✕</button>
       </div>
       <div class="timeline" id="detailList"></div>
+      <div class="map-links-box hidden" id="modalMapLinks">
+        <div class="map-link-row hidden" data-map-ev="ex-kau"><span class="map-link-name">한국항공대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%ED%95%AD%EA%B3%B5%EB%8C%80%ED%95%99%EB%A1%9C%2076">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%ED%95%AD%EA%B3%B5%EB%8C%80%ED%95%99%EB%A1%9C%2076">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-kookmin"><span class="map-link-name">국민대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%A0%95%EB%A6%89%EB%A1%9C%2077">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%A0%95%EB%A6%89%EB%A1%9C%2077">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-konkuk"><span class="map-link-name">건국대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20120">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20120">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-khu"><span class="map-link-name">경희대 국제캠</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EB%8D%95%EC%98%81%EB%8C%80%EB%A1%9C%201732">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EB%8D%95%EC%98%81%EB%8C%80%EB%A1%9C%201732">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-dankook"><span class="map-link-name">단국대 죽전</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%EC%A3%BD%EC%A0%84%EB%A1%9C%20152">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%EC%A3%BD%EC%A0%84%EB%A1%9C%20152">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-gachon"><span class="map-link-name">가천대 글로벌캠</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%88%98%EC%A0%95%EA%B5%AC%20%EC%84%B1%EB%82%A8%EB%8C%80%EB%A1%9C%201342">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%88%98%EC%A0%95%EA%B5%AC%20%EC%84%B1%EB%82%A8%EB%8C%80%EB%A1%9C%201342">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-hongik"><span class="map-link-name">홍익대 서울</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2094">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2094">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-sejong-skku"><span class="map-link-name">세종대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20209">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20209">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-soongsil"><span class="map-link-name">숭실대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%EC%83%81%EB%8F%84%EB%A1%9C%20369">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%EC%83%81%EB%8F%84%EB%A1%9C%20369">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-inha"><span class="map-link-name">인하대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC%20%EC%9D%B8%ED%95%98%EB%A1%9C%20100">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%9D%B8%EC%B2%9C%20%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC%20%EC%9D%B8%ED%95%98%EB%A1%9C%20100">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-sogang"><span class="map-link-name">서강대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%B0%B1%EB%B2%94%EB%A1%9C%2035">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%B0%B1%EB%B2%94%EB%A1%9C%2035">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-hanyang"><span class="map-link-name">한양대 서울</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%99%95%EC%8B%AD%EB%A6%AC%EB%A1%9C%20222">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%99%95%EC%8B%AD%EB%A6%AC%EB%A1%9C%20222">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-dongguk"><span class="map-link-name">동국대 서울</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%ED%95%84%EB%8F%99%EB%A1%9C1%EA%B8%B8%2030">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%ED%95%84%EB%8F%99%EB%A1%9C1%EA%B8%B8%2030">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-cau"><span class="map-link-name">중앙대 서울</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%ED%9D%91%EC%84%9D%EB%A1%9C%2084">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%ED%9D%91%EC%84%9D%EB%A1%9C%2084">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-ajou"><span class="map-link-name">아주대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EC%9B%94%EB%93%9C%EC%BB%B5%EB%A1%9C%20206">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EC%9B%94%EB%93%9C%EC%BB%B5%EB%A1%9C%20206">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-kwangwoon"><span class="map-link-name">광운대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%85%B8%EC%9B%90%EA%B5%AC%20%EA%B4%91%EC%9A%B4%EB%A1%9C%2020">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EB%85%B8%EC%9B%90%EA%B5%AC%20%EA%B4%91%EC%9A%B4%EB%A1%9C%2020">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-myongji"><span class="map-link-name">명지대 인문캠</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EA%B1%B0%EB%B6%81%EA%B3%A8%EB%A1%9C%2034">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EA%B1%B0%EB%B6%81%EA%B3%A8%EB%A1%9C%2034">📍 카카오맵</a></span></div>
+      </div>
     </div>
   </div>
 
@@ -1877,7 +1927,7 @@
         short: '건국 서류',
         major: '1/5(화) 14:00 1단계 합격자만 제출 (1/5~7 17시)',
         note: '온라인 PDF 업로드 + 2단계 전형료 납부 + 학업계획서 입력. 우편·방문 불가.',
-        checks: ['1단계 합격 시 PDF·학계서 제출']
+        checks: ['현찬 서류·학계서(1차 시)', '현빈 서류·학계서(1차 시)']
       },
       {
         id: 'doc-hongik-ssu',
@@ -1891,7 +1941,7 @@
         short: '홍익·숭실 서류',
         major: '홍익: 1/7 1단계 대상자(1/8~12 등기우편) / 숭실: 1/8 1단계 합격자(~18시 온라인)',
         note: '홍익대는 1/12 소인 등기우편만 인정(방문·택배 불가). 숭실대는 12/9 이후 발급분만 인정.',
-        checks: ['홍익 등기우편 발송(1단계 시)', '숭실 온라인 업로드(1단계 시)']
+        checks: ['현찬 서류(1차 시)', '현빈 서류(1차 시)']
       },
       {
         id: 'doc-dankook',
@@ -1905,7 +1955,7 @@
         short: '단국 서류',
         major: '현찬: 1/8(금) 18:00 1단계 합격자만 제출 (1/11~12 18시 온라인)',
         note: '단계별전형 1단계 합격자 온라인 업로드 완료 기준.',
-        checks: ['1단계 합격 시 온라인 업로드']
+        checks: ['현찬 온라인 업로드(1차 시)']
       },
       {
         id: 'doc-kookmin',
@@ -1919,7 +1969,7 @@
         short: '국민 서류',
         major: '1/8(금) 14:00 1단계 합격자만 제출 (1/8~13 17시)',
         note: '2027년 1월 이후 발급분 출력 스캔 후 PDF 1개 병합 업로드(기졸업/기수료자 제외).',
-        checks: ['1단계 합격 시 PDF 업로드']
+        checks: ['현찬 PDF(1차 시)', '현빈 PDF(1차 시)']
       },
       {
         id: 'doc-hanyang',
@@ -1933,7 +1983,7 @@
         short: '한양 서류',
         major: '1/13(수) 1단계 합격자만 제출 (1/13~15 17시 온라인)',
         note: '학력·성적증명서+토익 성적표 PDF 1개 업로드 + 학업계획서 입력.',
-        checks: ['1단계 합격 시 PDF·학계서 제출']
+        checks: ['현찬 PDF·학계서(1차 시)', '현빈 PDF·학계서(1차 시)']
       },
       {
         id: 'doc-cau',
@@ -1947,7 +1997,7 @@
         short: '중앙 서류',
         major: '1/15(금) 1단계 합격자만 제출 (1/15~16 16시 온라인)',
         note: '학업계획서 온라인 입력(문항당 800자 3문항) + 성적증명서·학력증명서 PDF 합본(50MB 이내) 업로드.',
-        checks: ['1단계 합격 시 PDF·학계서 제출']
+        checks: ['현찬 PDF·학계서(1차 시)', '현빈 PDF·학계서(1차 시)']
       },
       {
         id: 'doc-kau',
@@ -1960,7 +2010,7 @@
         short: '항공 서류',
         major: '1/8(금) ~ 1/19(화) 16:00 원서접수 시스템 업로드',
         note: 'PDF 스캔 후 ZIP(50MB 이내) 업로드. 미제출 시 지원자격 미달 불합격.',
-        checks: ['온라인 ZIP 서류 업로드 완료']
+        checks: ['현찬 ZIP 업로드', '현빈 ZIP 업로드']
       },
       {
         id: 'doc-gachon',
@@ -1973,7 +2023,7 @@
         short: '가천 서류',
         major: '12/2(수) ~ 1/22(금) 13:00 원서접수 사이트 업로드',
         note: '저용량 PDF 1개로 합본 업로드(방문·우편 불가). 13시 마감이니 오전 중 완료 권장!',
-        checks: ['PDF 합본 업로드 완료']
+        checks: ['현찬 PDF 업로드', '현빈 PDF 업로드']
       }
     ];
 
@@ -2040,10 +2090,29 @@
       return '현빈';
     }
 
+    function getEventChecks(ev) {
+      if (ev.type === 'exam' && ev.who !== 'extra') {
+        if (ev.who === 'both') return ['현찬 준비 완료', '현빈 준비 완료'];
+        if (ev.who === 'chan') return ['현찬 준비 완료'];
+        return ['현빈 준비 완료'];
+      }
+      return ev.checks || [];
+    }
+
+    function isCheckVisibleForPerson(label) {
+      if (state.person === 'chan' && label.startsWith('현빈')) return false;
+      if (state.person === 'bin' && label.startsWith('현찬')) return false;
+      return true;
+    }
+
     function isEventDone(ev) {
       if (ev.done) return true;
-      if (ev.checks && ev.checks.length > 0) {
-        return ev.checks.every((_, idx) => localStorage.getItem(checkKey(ev.id, idx)) === '1');
+      const checks = getEventChecks(ev);
+      const relevant = checks
+        .map((label, idx) => ({ label, idx }))
+        .filter(it => isCheckVisibleForPerson(it.label));
+      if (relevant.length > 0) {
+        return relevant.every(it => localStorage.getItem(checkKey(ev.id, it.idx)) === '1');
       }
       return false;
     }
@@ -2121,7 +2190,7 @@
       return loc.replace(/\s*\([^)]*\)/g, '').split('/')[0].trim();
     }
 
-    function createEventCard(ev) {
+    function createEventCard(ev, opts = {}) {
       const done = isEventDone(ev);
       const linkedPass = isLinkedResultPassed(ev);
       const card = document.createElement('div');
@@ -2138,24 +2207,27 @@
       const mmdd = `${ev.date.slice(5, 7)}/${ev.date.slice(8, 10)} (${dowNames[dObj.getDay()]})`;
       const dday = ddayLabel(ev.date);
 
-      const effectiveChecks = (ev.type === 'exam' && ev.who !== 'extra')
-        ? ['수험표 출력', '신분증·필기구 챙김']
-        : (ev.checks || []);
+      const effectiveChecks = getEventChecks(ev);
 
       let checksHtml = '';
       if (effectiveChecks.length > 0) {
-        checksHtml = '<div class="check-row">';
-        effectiveChecks.forEach((label, idx) => {
-          const k = checkKey(ev.id, idx);
-          const isChecked = localStorage.getItem(k) === '1';
-          checksHtml += `
-            <label class="chk-label ${isChecked ? 'checked' : ''}" data-key="${k}">
-              <input type="checkbox" ${isChecked ? 'checked' : ''} />
-              <span>${label}</span>
-            </label>
-          `;
-        });
-        checksHtml += '</div>';
+        const visibleChecks = effectiveChecks
+          .map((label, idx) => ({ label, idx }))
+          .filter(it => isCheckVisibleForPerson(it.label));
+        if (visibleChecks.length > 0) {
+          checksHtml = '<div class="check-row">';
+          visibleChecks.forEach(({ label, idx }) => {
+            const k = checkKey(ev.id, idx);
+            const isChecked = localStorage.getItem(k) === '1';
+            checksHtml += `
+              <label class="chk-label ${isChecked ? 'checked' : ''}" data-key="${k}">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} />
+                <span>${label}</span>
+              </label>
+            `;
+          });
+          checksHtml += '</div>';
+        }
       }
 
       const whoClass = ev.who === 'extra' ? 'extra' : ev.who;
@@ -2181,12 +2253,8 @@
       }
 
       let mapHtml = '';
-      if (ev.location) {
-        const q = encodeURIComponent(mapQueryFromLocation(ev.location));
-        mapHtml = `
-          <a class="meta-link" href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">🗺️ 네이버지도</a>
-          <a class="meta-link" href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">📍 카카오맵</a>
-        `;
+      if (ev.location && !opts.inModal) {
+        mapHtml = `<button type="button" class="meta-link open-map-btn" style="border:1px solid var(--chan-border);cursor:pointer;">🗺️ 지도 보기</button>`;
       }
 
       const prepNote = (ev.type === 'exam' && ev.who !== 'extra')
@@ -2224,6 +2292,15 @@
         </div>
       `;
 
+      const mapBtn = card.querySelector('.open-map-btn');
+      if (mapBtn) {
+        mapBtn.addEventListener('click', () => {
+          state.selectedDate = ev.date;
+          renderDetail();
+          document.getElementById('detailModal').classList.remove('hidden');
+        });
+      }
+
       card.querySelectorAll('.chk-label input').forEach(inp => {
         inp.addEventListener('change', (e) => {
           const lbl = e.target.closest('.chk-label');
@@ -2245,6 +2322,7 @@
     function renderDetail() {
       const titleEl = document.getElementById('detailTitle');
       const listEl = document.getElementById('detailList');
+      const mapBox = document.getElementById('modalMapLinks');
       const dObj = new Date(state.selectedDate + 'T00:00:00+09:00');
       const dowNames = ['일', '월', '화', '수', '목', '금', '토'];
       titleEl.textContent = `${state.selectedDate} (${dowNames[dObj.getDay()]}) 일정`;
@@ -2253,9 +2331,21 @@
       listEl.innerHTML = '';
       if (evs.length === 0) {
         listEl.innerHTML = '<div class="empty-msg">이 날짜에는 등록된 편입 마감/시험 일정이 없습니다.</div>';
+        if (mapBox) mapBox.classList.add('hidden');
         return;
       }
-      evs.forEach(ev => listEl.appendChild(createEventCard(ev)));
+      evs.forEach(ev => listEl.appendChild(createEventCard(ev, { inModal: true })));
+
+      if (mapBox) {
+        const activeIds = new Set(evs.map(e => e.id));
+        let anyVisible = false;
+        mapBox.querySelectorAll('.map-link-row').forEach(row => {
+          const show = activeIds.has(row.dataset.mapEv);
+          row.classList.toggle('hidden', !show);
+          if (show) anyVisible = true;
+        });
+        mapBox.classList.toggle('hidden', !anyVisible);
+      }
     }
 
     function renderTimeline() {
