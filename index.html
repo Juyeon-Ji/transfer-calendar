@@ -740,18 +740,18 @@
     .timeline {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 5px;
     }
 
     .tl-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 10px 11px;
+      padding: 8px 10px;
       box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: 74px 1fr;
-      gap: 10px;
+      grid-template-columns: 64px 1fr;
+      gap: 8px;
       align-items: start;
     }
 
@@ -769,24 +769,26 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      padding-top: 1px;
     }
 
     .tl-day {
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 700;
+      line-height: 1.2;
     }
 
     .tl-time {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-2);
     }
 
     .tl-dday {
       display: inline-block;
-      margin-top: 3px;
-      font-size: 10.5px;
+      margin-top: 2px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 5px;
       background: var(--surface-2);
       color: var(--text-2);
@@ -802,25 +804,58 @@
       min-width: 0;
     }
 
+    .tl-summary {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tl-item.in-modal .tl-summary {
+      cursor: default;
+    }
+
+    .tl-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
     .tl-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
+      gap: 4px;
+      min-width: 0;
     }
 
     .tl-univ {
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tl-chevron {
+      font-size: 11px;
+      color: var(--text-3);
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .tl-item.is-expanded .tl-chevron {
+      transform: rotate(180deg);
+    }
+
+    .tl-item.in-modal .tl-chevron {
+      display: none;
     }
 
     .tag {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 2px 7px;
+      padding: 1.5px 5.5px;
       border-radius: 6px;
       border: 1px solid transparent;
+      white-space: nowrap;
     }
 
     .tag.chan { background: var(--chan-bg); color: var(--chan); border-color: var(--chan-border); }
@@ -830,16 +865,38 @@
     .tag.extra { background: var(--extra-bg); color: var(--extra); border-color: var(--extra-border); }
 
     .tl-major {
-      font-size: 13px;
+      font-size: 11.5px;
+      color: var(--text-2);
+      margin-top: 2px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tl-item.is-expanded .tl-major,
+    .tl-item.in-modal .tl-major {
+      white-space: normal;
       color: var(--text);
       margin-bottom: 4px;
-      font-weight: 500;
+    }
+
+    .tl-detail {
+      display: none;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .tl-item.is-expanded .tl-detail,
+    .tl-item.in-modal .tl-detail {
+      display: block;
     }
 
     .tl-note {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-2);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .check-row {
@@ -1629,8 +1686,8 @@
         who: 'chan',
         univ: '인하대 원서 마감',
         short: '인하 마감',
-        major: '현찬 추가 계획 (추천: 반도체시스템 10·공과계열 12)',
-        note: '모레 18:00 마감! 2단계 전적대 30% 반영(점수 차 최대 3점 수준).',
+        major: '현찬 추가 검토 후보 (반도체시스템 10·공과계열 12)',
+        note: '오늘(12/11) 18:00 마감. 2단계 전적대 30% 반영(점수 차 최대 3점 수준).',
         checks: ['현찬 접수 완료']
       },
       {
@@ -1830,8 +1887,8 @@
         who: 'chan',
         univ: '인하대 필기시험',
         short: '인하 15시',
-        major: '현찬 추가 계획 (반도체시스템 10명·공과계열 12명 추천)',
-        note: '오후 3시 시험. 원서 마감 12/11(목) 18:00.',
+        major: '현찬 추가 검토 후보 (반도체시스템 10·공과계열 12)',
+        note: '오후 3시 시험. 원서 마감 12/11(금) 18:00.',
         checks: ['수험표·시험장 확인']
       },
       {
@@ -2190,6 +2247,8 @@
       univFilter: 'applied', // 'applied' | 'open' | 'unapplied' | 'all'
       expandedUnivs: new Set(),
       univExpandAll: false,
+      expandedTimeline: new Set(),
+      tlExpandAll: false,
       selectedDate: TODAY
     };
 
@@ -2374,13 +2433,17 @@
       const done = isEventDone(ev);
       const linkedPass = isLinkedResultPassed(ev);
       const card = document.createElement('div');
+      const isExpanded = !opts.inModal && (state.tlExpandAll || state.expandedTimeline.has(ev.id));
       card.className = 'tl-item';
+      if (opts.inModal) card.classList.add('in-modal');
+      if (isExpanded) card.classList.add('is-expanded');
       if (ev.type === 'deadline' || ev.type === 'doc') card.classList.add('is-deadline');
       if (ev.type === 'result') card.classList.add('is-result');
       if (ev.who === 'extra') card.classList.add('is-extra');
       if (done) card.classList.add('is-done');
       if (ev.date < TODAY) card.classList.add('is-past');
       if (linkedPass && !done) card.classList.add('is-linked-pass');
+      card.dataset.evId = ev.id;
 
       const dObj = new Date(ev.date + 'T00:00:00+09:00');
       const dowNames = ['일', '월', '화', '수', '목', '금', '토'];
@@ -2464,26 +2527,53 @@
       card.innerHTML = `
         <div class="tl-date">
           <div class="tl-day">${mmdd}</div>
-          <div class="tl-time">${ev.time}</div>
           <span class="tl-dday ${dday === 'D-Day' ? 'today' : ''}">${dday}</span>
         </div>
         <div class="tl-body">
-          <div class="tl-top">
-            <span class="tl-univ">${ev.univ}</span>
-            ${typeTag}
-            ${doneTag}
-            ${passTag}
-            <span class="tag ${whoClass}">${tagLabel(ev)}</span>
+          <div class="tl-summary">
+            <div class="tl-top-row">
+              <div class="tl-top">
+                <span class="tl-univ">${ev.univ}</span>
+                ${typeTag}
+                ${doneTag}
+                ${passTag}
+                <span class="tag ${whoClass}">${tagLabel(ev)}</span>
+              </div>
+              <span class="tl-chevron">▾</span>
+            </div>
+            <div class="tl-major">${ev.major}${ev.time ? ` · ${ev.time}` : ''}</div>
           </div>
-          <div class="tl-major">${ev.major}</div>
-          ${docMetaHtml}
-          ${examMetaHtml}
-          ${metaHtml}
-          <div class="tl-note">${ev.note}</div>
-          ${prepNote}
-          ${checksHtml}
+          <div class="tl-detail">
+            ${docMetaHtml}
+            ${examMetaHtml}
+            ${metaHtml}
+            <div class="tl-note">${ev.note}</div>
+            ${prepNote}
+            ${checksHtml}
+          </div>
         </div>
       `;
+
+      if (!opts.inModal) {
+        const sumEl = card.querySelector('.tl-summary');
+        if (sumEl) {
+          sumEl.addEventListener('click', () => {
+            const willExpand = !card.classList.contains('is-expanded');
+            card.classList.toggle('is-expanded', willExpand);
+            if (willExpand) state.expandedTimeline.add(ev.id);
+            else {
+              state.tlExpandAll = false;
+              state.expandedTimeline.delete(ev.id);
+            }
+            const toggleBtn = document.getElementById('toggleAllTlBtn');
+            if (toggleBtn) {
+              const allCards = Array.from(document.querySelectorAll('#fullTimeline .tl-item'));
+              const nowAll = allCards.length > 0 && allCards.every(c => c.classList.contains('is-expanded'));
+              toggleBtn.textContent = nowAll ? '모두 접기' : '모두 펼치기';
+            }
+          });
+        }
+      }
 
       const pastBtn = card.querySelector('.open-past-btn');
       if (pastBtn) {
@@ -2571,11 +2661,27 @@
       if (upcoming.length === 0) {
         el.innerHTML = '<div class="empty-msg">예정된 일정이 없습니다.</div>';
       } else {
+        const displayed = state.showPast ? [...upcoming, ...past] : upcoming;
+        const allOpen = state.tlExpandAll || displayed.every(ev => state.expandedTimeline.has(ev.id));
+        const bar = document.createElement('div');
+        bar.className = 'univ-list-bar';
+        bar.innerHTML = `
+          <span>예정 ${upcoming.length}건 · 날짜순</span>
+          <button class="univ-expand-all-btn" type="button" id="toggleAllTlBtn">${allOpen ? '모두 접기' : '모두 펼치기'}</button>
+        `;
+        el.appendChild(bar);
+        bar.querySelector('#toggleAllTlBtn').addEventListener('click', () => {
+          const next = !allOpen;
+          state.tlExpandAll = next;
+          if (!next) state.expandedTimeline.clear();
+          else displayed.forEach(ev => state.expandedTimeline.add(ev.id));
+          renderTimeline();
+        });
         upcoming.forEach(ev => el.appendChild(createEventCard(ev)));
       }
 
       if (past.length > 0) {
-        if (state.showPast) {
+        if (state.showPast && upcoming.length > 0) {
           past.forEach(ev => el.appendChild(createEventCard(ev)));
         }
         const btn = document.createElement('button');
