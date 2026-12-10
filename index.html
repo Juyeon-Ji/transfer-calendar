@@ -740,7 +740,31 @@
     .timeline {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 8px;
+    }
+
+    .tl-date-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tl-date-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 2px 1px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tl-date-header .tl-day {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tl-date-header .tl-dday {
+      margin-top: 0;
     }
 
     .tl-item {
@@ -749,10 +773,7 @@
       border-radius: var(--radius);
       padding: 8px 10px;
       box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 64px 1fr;
-      gap: 8px;
-      align-items: start;
+      display: block;
     }
 
     .tl-item.is-deadline {
@@ -2525,10 +2546,6 @@
       `;
 
       card.innerHTML = `
-        <div class="tl-date">
-          <div class="tl-day">${mmdd}</div>
-          <span class="tl-dday ${dday === 'D-Day' ? 'today' : ''}">${dday}</span>
-        </div>
         <div class="tl-body">
           <div class="tl-summary">
             <div class="tl-top-row">
@@ -2650,23 +2667,48 @@
       const el = document.getElementById('fullTimeline');
       el.innerHTML = '';
       const sorted = visibleEvents().slice().sort((a, b) => a.date.localeCompare(b.date));
-      const upcoming = sorted.filter(e => e.date >= TODAY);
-      const past = sorted.filter(e => e.date < TODAY);
+      const upcoming = sorted.filter(e => e.date >= TODAY && !isEventDone(e));
+      const archived = sorted.filter(e => e.date < TODAY || isEventDone(e));
 
-      if (upcoming.length === 0 && past.length === 0) {
+      if (upcoming.length === 0 && archived.length === 0) {
         el.innerHTML = '<div class="empty-msg">해당 조건의 일정이 없습니다.</div>';
         return;
       }
 
+      const dowNames = ['일', '월', '화', '수', '목', '금', '토'];
+      function appendDateGrouped(events) {
+        let currentDate = null;
+        let groupEl = null;
+        events.forEach(ev => {
+          if (ev.date !== currentDate) {
+            currentDate = ev.date;
+            groupEl = document.createElement('div');
+            groupEl.className = 'tl-date-group';
+            const dObj = new Date(ev.date + 'T00:00:00+09:00');
+            const mmdd = `${ev.date.slice(5, 7)}/${ev.date.slice(8, 10)} (${dowNames[dObj.getDay()]})`;
+            const dday = ddayLabel(ev.date);
+            const header = document.createElement('div');
+            header.className = 'tl-date-header';
+            header.innerHTML = `
+              <span class="tl-day">${mmdd}</span>
+              <span class="tl-dday ${dday === 'D-Day' ? 'today' : ''}">${dday}</span>
+            `;
+            groupEl.appendChild(header);
+            el.appendChild(groupEl);
+          }
+          groupEl.appendChild(createEventCard(ev));
+        });
+      }
+
       if (upcoming.length === 0) {
-        el.innerHTML = '<div class="empty-msg">예정된 일정이 없습니다.</div>';
+        el.innerHTML = '<div class="empty-msg">남은 미완료 일정이 없습니다!</div>';
       } else {
-        const displayed = state.showPast ? [...upcoming, ...past] : upcoming;
+        const displayed = state.showPast ? [...upcoming, ...archived] : upcoming;
         const allOpen = state.tlExpandAll || displayed.every(ev => state.expandedTimeline.has(ev.id));
         const bar = document.createElement('div');
         bar.className = 'univ-list-bar';
         bar.innerHTML = `
-          <span>예정 ${upcoming.length}건 · 날짜순</span>
+          <span>남은 할 일 ${upcoming.length}건 · 날짜순</span>
           <button class="univ-expand-all-btn" type="button" id="toggleAllTlBtn">${allOpen ? '모두 접기' : '모두 펼치기'}</button>
         `;
         el.appendChild(bar);
@@ -2677,17 +2719,17 @@
           else displayed.forEach(ev => state.expandedTimeline.add(ev.id));
           renderTimeline();
         });
-        upcoming.forEach(ev => el.appendChild(createEventCard(ev)));
+        appendDateGrouped(upcoming);
       }
 
-      if (past.length > 0) {
-        if (state.showPast && upcoming.length > 0) {
-          past.forEach(ev => el.appendChild(createEventCard(ev)));
+      if (archived.length > 0) {
+        if (state.showPast) {
+          appendDateGrouped(archived);
         }
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'past-toggle-btn';
-        btn.textContent = state.showPast ? `지난 일정 ${past.length}건 접기 ▴` : `지난 일정 ${past.length}건 보기 ▾`;
+        btn.textContent = state.showPast ? `지난·완료 일정 ${archived.length}건 접기 ▴` : `지난·완료 일정 ${archived.length}건 보기 ▾`;
         btn.addEventListener('click', () => {
           state.showPast = !state.showPast;
           renderTimeline();
