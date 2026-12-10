@@ -675,6 +675,21 @@
       margin-bottom: 12px;
     }
 
+    .past-toggle-btn {
+      width: 100%;
+      margin-top: 4px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
     .pin-btn {
       margin-top: 4px;
       align-self: flex-start;
@@ -1043,25 +1058,35 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .univ-chips {
       display: flex;
       gap: 6px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      width: 100%;
+    }
+
+    .univ-chips::-webkit-scrollbar {
+      display: none;
     }
 
     .univ-chip {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-2);
+      font-family: inherit;
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .univ-chip.active {
@@ -1245,12 +1270,6 @@
 
     <!-- Timeline View -->
     <div id="timelineView" class="hidden">
-      <div class="tl-toolbar">
-        <div class="univ-chips" id="tlChips">
-          <button class="univ-chip active" data-tfilter="upcoming">예정만</button>
-          <button class="univ-chip" data-tfilter="all">지난 일정 포함</button>
-        </div>
-      </div>
       <div class="timeline" id="fullTimeline"></div>
     </div>
 
@@ -1279,12 +1298,11 @@
     <div id="allUnivView" class="hidden">
       <div class="univ-toolbar">
         <div class="univ-chips" id="univChips">
-          <button class="univ-chip active" data-ufilter="all">전체</button>
-          <button class="univ-chip" data-ufilter="open">접수 중·예정</button>
-          <button class="univ-chip" data-ufilter="rec">미지원 추천</button>
-          <button class="univ-chip" data-ufilter="closed">접수 마감</button>
+          <button class="univ-chip active" data-ufilter="open">접수 중</button>
+          <button class="univ-chip" data-ufilter="rec">추천</button>
+          <button class="univ-chip" data-ufilter="applied">지원 완료</button>
+          <button class="univ-chip" data-ufilter="all">전체</button>
         </div>
-        <div class="univ-note">2027 이공계 일반편입</div>
       </div>
       <div id="allUnivContent"></div>
     </div>
@@ -1951,8 +1969,8 @@
       person: 'all', // 'all' | 'chan' | 'bin'
       view: 'calendar', // 'calendar' | 'timeline' | 'roster' | 'alluniv'
       typeFilter: 'all', // 'all' | 'doc' | 'exam' | 'result'
-      tlFilter: 'upcoming', // 'upcoming' | 'all'
-      univFilter: 'all', // 'all' | 'open' | 'rec' | 'closed'
+      showPast: false,
+      univFilter: 'open', // 'open' | 'rec' | 'applied' | 'all'
       selectedDate: TODAY
     };
 
@@ -2231,15 +2249,35 @@
     function renderTimeline() {
       const el = document.getElementById('fullTimeline');
       el.innerHTML = '';
-      let evs = visibleEvents().slice().sort((a, b) => a.date.localeCompare(b.date));
-      if (state.tlFilter === 'upcoming') {
-        evs = evs.filter(e => e.date >= TODAY);
-      }
-      if (evs.length === 0) {
+      const sorted = visibleEvents().slice().sort((a, b) => a.date.localeCompare(b.date));
+      const upcoming = sorted.filter(e => e.date >= TODAY);
+      const past = sorted.filter(e => e.date < TODAY);
+
+      if (upcoming.length === 0 && past.length === 0) {
         el.innerHTML = '<div class="empty-msg">해당 조건의 일정이 없습니다.</div>';
         return;
       }
-      evs.forEach(ev => el.appendChild(createEventCard(ev)));
+
+      if (upcoming.length === 0) {
+        el.innerHTML = '<div class="empty-msg">예정된 일정이 없습니다.</div>';
+      } else {
+        upcoming.forEach(ev => el.appendChild(createEventCard(ev)));
+      }
+
+      if (past.length > 0) {
+        if (state.showPast) {
+          past.forEach(ev => el.appendChild(createEventCard(ev)));
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'past-toggle-btn';
+        btn.textContent = state.showPast ? `지난 일정 ${past.length}건 접기 ▴` : `지난 일정 ${past.length}건 보기 ▾`;
+        btn.addEventListener('click', () => {
+          state.showPast = !state.showPast;
+          renderTimeline();
+        });
+        el.appendChild(btn);
+      }
     }
 
     const ROSTERS = {
@@ -2665,7 +2703,11 @@
       const filtered = ALL_UNIVERSITIES.filter(u => {
         if (f === 'open') return u.status === 'open' || u.status === 'soon';
         if (f === 'rec') return (u.status === 'open' || u.status === 'soon') && u.rec === 'rec' && u.applied !== 'both';
-        if (f === 'closed') return u.status === 'closed';
+        if (f === 'applied') {
+          if (state.person === 'chan') return u.applied === 'both' || u.applied === 'chan';
+          if (state.person === 'bin') return u.applied === 'both' || u.applied === 'bin';
+          return u.applied === 'both' || u.applied === 'chan' || u.applied === 'bin';
+        }
         return true;
       });
 
@@ -2851,15 +2893,6 @@
       state.selectedDate = urgentTargetDate;
       render();
       document.getElementById('detailModal').classList.remove('hidden');
-    });
-
-    document.querySelectorAll('#tlChips .univ-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#tlChips .univ-chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.tlFilter = btn.dataset.tfilter;
-        renderTimeline();
-      });
     });
 
     document.getElementById('closeModal').addEventListener('click', () => {
