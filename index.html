@@ -215,6 +215,7 @@
       padding: 3px;
       border-radius: 10px;
       border: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .seg-btn {
@@ -232,6 +233,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
+      white-space: nowrap;
     }
 
     .seg-btn.active {
@@ -627,19 +629,40 @@
     .summary-chips {
       display: flex;
       gap: 6px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      min-width: 0;
+    }
+
+    .summary-chips::-webkit-scrollbar {
+      display: none;
     }
 
     .sum-pill {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-2);
-      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 4px 8px;
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .sum-pill.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
     }
 
     .tl-toolbar {
@@ -1225,9 +1248,6 @@
         <div class="univ-chips" id="tlChips">
           <button class="univ-chip active" data-tfilter="upcoming">예정만</button>
           <button class="univ-chip" data-tfilter="all">지난 일정 포함</button>
-          <button class="univ-chip" data-tfilter="doc">📄 서류</button>
-          <button class="univ-chip" data-tfilter="exam">✏️ 시험</button>
-          <button class="univ-chip" data-tfilter="result">📢 발표</button>
         </div>
       </div>
       <div class="timeline" id="fullTimeline"></div>
@@ -1929,7 +1949,8 @@
     let state = {
       person: 'all', // 'all' | 'chan' | 'bin'
       view: 'calendar', // 'calendar' | 'timeline' | 'roster' | 'alluniv'
-      tlFilter: 'upcoming', // 'upcoming' | 'all' | 'doc' | 'exam' | 'result'
+      typeFilter: 'all', // 'all' | 'doc' | 'exam' | 'result'
+      tlFilter: 'upcoming', // 'upcoming' | 'all'
       univFilter: 'all', // 'all' | 'open' | 'rec' | 'closed'
       selectedDate: TODAY
     };
@@ -1942,7 +1963,7 @@
       return localStorage.getItem(pinKey(univName)) === '1';
     }
 
-    function visibleEvents() {
+    function personFilteredEvents() {
       return EVENTS.filter(ev => {
         if (ev.who === 'extra') {
           if (ev.pinUnivs) return ev.pinUnivs.some(u => isUnivPinned(u));
@@ -1955,6 +1976,13 @@
           return ev.who === 'bin' || ev.who === 'both';
         }
         return true;
+      });
+    }
+
+    function visibleEvents() {
+      return personFilteredEvents().filter(ev => {
+        if (state.typeFilter === 'all') return true;
+        return ev.type === state.typeFilter;
       });
     }
 
@@ -2203,15 +2231,8 @@
       const el = document.getElementById('fullTimeline');
       el.innerHTML = '';
       let evs = visibleEvents().slice().sort((a, b) => a.date.localeCompare(b.date));
-      const f = state.tlFilter;
-      if (f === 'upcoming') {
+      if (state.tlFilter === 'upcoming') {
         evs = evs.filter(e => e.date >= TODAY);
-      } else if (f === 'doc') {
-        evs = evs.filter(e => e.type === 'doc' && e.date >= TODAY);
-      } else if (f === 'exam') {
-        evs = evs.filter(e => e.type === 'exam' && e.date >= TODAY);
-      } else if (f === 'result') {
-        evs = evs.filter(e => e.type === 'result' && e.date >= TODAY);
       }
       if (evs.length === 0) {
         el.innerHTML = '<div class="empty-msg">해당 조건의 일정이 없습니다.</div>';
@@ -2730,7 +2751,7 @@
       const textEl = document.getElementById('urgentText');
       if (!badge || !textEl) return;
 
-      const upcoming = visibleEvents()
+      const upcoming = personFilteredEvents()
         .filter(e => e.date >= TODAY && !isEventDone(e) && e.who !== 'extra')
         .sort((a, b) => a.date.localeCompare(b.date));
 
@@ -2762,15 +2783,32 @@
     function updateSummaryChips() {
       const el = document.getElementById('summaryChips');
       if (!el) return;
-      const evs = visibleEvents().filter(e => e.date >= TODAY && !isEventDone(e) && e.who !== 'extra');
+      const show = state.view === 'calendar' || state.view === 'timeline';
+      el.classList.toggle('hidden', !show);
+      if (!show) return;
+
+      const evs = personFilteredEvents().filter(e => e.date >= TODAY && !isEventDone(e) && e.who !== 'extra');
       const docCnt = evs.filter(e => e.type === 'doc').length;
       const examCnt = evs.filter(e => e.type === 'exam').length;
       const resCnt = evs.filter(e => e.type === 'result').length;
-      el.innerHTML = `
-        <span class="sum-pill">📄 서류 ${docCnt}</span>
-        <span class="sum-pill">✏️ 시험 ${examCnt}</span>
-        <span class="sum-pill">📢 발표 ${resCnt}</span>
-      `;
+
+      const items = [
+        { key: 'all', label: '전체' },
+        { key: 'doc', label: `📄 서류 ${docCnt}` },
+        { key: 'exam', label: `✏️ 시험 ${examCnt}` },
+        { key: 'result', label: `📢 발표 ${resCnt}` }
+      ];
+
+      el.innerHTML = items.map(it =>
+        `<button type="button" class="sum-pill ${state.typeFilter === it.key ? 'active' : ''}" data-type="${it.key}">${it.label}</button>`
+      ).join('');
+
+      el.querySelectorAll('.sum-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.typeFilter = btn.dataset.type;
+          render();
+        });
+      });
     }
 
     function render() {
