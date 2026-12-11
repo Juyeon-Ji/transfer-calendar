@@ -1003,6 +1003,53 @@
       font-weight: 700;
     }
 
+    .tl-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin: 4px 0 6px;
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.45;
+    }
+
+    .tl-info-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .tl-info-warn {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+      width: fit-content;
+    }
+
+    .tl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tl-actions .meta-link {
+      background: var(--chan-bg);
+      border: 1px solid var(--chan-border);
+      color: var(--chan);
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .empty-msg {
       color: var(--text-3);
       font-size: 13px;
@@ -2614,28 +2661,24 @@
       const doneTag = done ? '<span class="tag done">✓ 완료</span>' : '';
       const passTag = (linkedPass && !done) ? '<span class="tag result">🎯 1차 합격 → 제출 필요</span>' : '';
 
-      let docMetaHtml = '';
+      const infoRows = [];
+      infoRows.push(`<div class="tl-info-row"><span>🕒</span><span>${ev.time}</span></div>`);
       if (ev.docMeta) {
-        docMetaHtml = `
-          <div class="tl-meta">
-            <span class="doc-badge">📅 발급 ${ev.docMeta.issuedAfter}</span>
-            <span class="doc-badge">📎 ${ev.docMeta.format}</span>
-            ${ev.docMeta.where ? `<span class="doc-badge">📮 ${ev.docMeta.where}</span>` : ''}
-            ${ev.docMeta.essay ? `<span class="doc-badge" style="background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border);">✍️ ${ev.docMeta.essay}</span>` : ''}
-          </div>
-        `;
+        infoRows.push(`<div class="tl-info-row"><span>📅</span><span>발급 ${ev.docMeta.issuedAfter} · 📎 ${ev.docMeta.format}</span></div>`);
+        if (ev.docMeta.where) {
+          infoRows.push(`<div class="tl-info-row"><span>📮</span><span>${ev.docMeta.where}</span></div>`);
+        }
+        if (ev.docMeta.essay) {
+          infoRows.push(`<div class="tl-info-warn">✍️ ${ev.docMeta.essay}</div>`);
+        }
       }
 
       const examInfo = EXAM_META[ev.id];
-      let examMetaHtml = '';
       if (examInfo) {
-        examMetaHtml = `
-          <div class="tl-meta">
-            <span class="doc-badge">📝 ${examInfo.format}</span>
-            ${examInfo.hasPast ? `<button type="button" class="meta-link open-past-btn" data-past-ev="${ev.id}" style="border:1px solid var(--chan-border);cursor:pointer;">📚 기출 3개년</button>` : ''}
-          </div>
-        `;
+        infoRows.push(`<div class="tl-info-row"><span>📝</span><span>${examInfo.format}</span></div>`);
       }
+
+      const infoHtml = `<div class="tl-info-list">${infoRows.join('')}</div>`;
 
       const prepNote = (ev.type === 'exam' && ev.who !== 'extra')
         ? '<div class="tl-note" style="margin-top:4px;">🎒 준비물: 수험표 · 실물 신분증 · 검정 볼펜/컴싸(고사장 안내 확인)</div>'
@@ -2679,17 +2722,19 @@
       }
 
       const guideKeys = getGuideKeysForEvent(ev);
-      const guideBtnHtml = guideKeys.length > 0
-        ? `<button type="button" class="meta-link open-guide-btn" style="border:1px solid var(--chan-border);cursor:pointer;">📄 ${ev.type === 'doc' ? '요강·제출처' : '모집요강 원본'}</button>`
+      const actionBtns = [];
+      if (ev.location) {
+        actionBtns.push(`<button type="button" class="meta-link open-map-btn" data-map-ev="${ev.id}" style="text-align:left;">📍 ${ev.location} ↗</button>`);
+      }
+      if (examInfo && examInfo.hasPast) {
+        actionBtns.push(`<button type="button" class="meta-link open-past-btn" data-past-ev="${ev.id}">📚 기출 3개년 ↗</button>`);
+      }
+      if (guideKeys.length > 0) {
+        actionBtns.push(`<button type="button" class="meta-link open-guide-btn">📄 ${ev.type === 'doc' ? '요강·제출처' : '모집요강 원본'} ↗</button>`);
+      }
+      const actionsHtml = actionBtns.length > 0
+        ? `<div class="tl-actions">${actionBtns.join('')}</div>`
         : '';
-
-      const metaHtml = `
-        <div class="tl-meta">
-          <span class="meta-chip">🕒 ${ev.time}</span>
-          ${ev.location ? `<button type="button" class="meta-link open-map-btn" data-map-ev="${ev.id}" style="border:1px solid var(--chan-border);cursor:pointer;text-align:left;">📍 ${ev.location} ↗</button>` : ''}
-          ${guideBtnHtml}
-        </div>
-      `;
 
       card.innerHTML = `
         <div class="tl-body">
@@ -2707,11 +2752,10 @@
             <div class="tl-major">${ev.major}${ev.time ? ` · ${ev.time}` : ''}</div>
           </div>
           <div class="tl-detail">
-            ${docMetaHtml}
-            ${examMetaHtml}
-            ${metaHtml}
+            ${infoHtml}
             <div class="tl-note">${ev.note}</div>
             ${prepNote}
+            ${actionsHtml}
             ${checksHtml}
           </div>
         </div>
