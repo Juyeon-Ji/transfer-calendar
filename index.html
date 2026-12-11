@@ -3578,8 +3578,17 @@
           }
           subHtml += '</div>';
         } else {
-          subHtml = `<div class="univ-summary-sub"><div class="univ-summary-line"><span>접수 ${u.apply} · ${u.method}</span></div></div>`;
+          subHtml = `<div class="univ-summary-sub"><div class="univ-summary-line"><span>접수 ${u.apply}${u.overlap ? ` · ⚠️ ${u.overlap}` : ''}</span></div></div>`;
         }
+
+        const detailMetaParts = [];
+        if (showChan || showBin) {
+          detailMetaParts.push(`<span>접수 ${u.apply}</span>`);
+          if (overlapBadge) detailMetaParts.push(overlapBadge);
+        }
+        const detailMetaHtml = detailMetaParts.length > 0
+          ? `<div class="univ-meta-row">${detailMetaParts.join('')}</div>`
+          : '';
 
         return `
           <div class="univ-card ${u.status === 'closed' ? 'is-closed' : ''} ${isExpanded ? 'is-expanded' : ''}" data-univ="${u.name}">
@@ -3598,11 +3607,7 @@
               ${subHtml}
             </div>
             <div class="univ-card-detail">
-              <div class="univ-meta-row">
-                <span>접수 ${u.apply}</span>
-                <span>시험 <strong>${u.examDate}</strong></span>
-                ${overlapBadge}
-              </div>
+              ${detailMetaHtml}
               <div class="univ-exam-type">${u.method}</div>
               <div class="univ-advice">${u.advice}</div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
