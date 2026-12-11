@@ -1610,6 +1610,8 @@
         <div class="map-link-row hidden" data-guide="서울시립대"><span class="map-link-name">서울시립대 입학처 편입학</span><a class="meta-link" href="https://admission.uos.ac.kr/">📄 모집요강 열기</a></div>
         <div class="map-link-row hidden" data-guide="한양대 서울"><span class="map-link-name">한양대 2027 편입학 요강</span><a class="meta-link" href="https://go.hanyang.ac.kr/web/mojib/mojib.do?m_type=PYEONIP&m_year=2027">📄 모집요강 열기</a></div>
         <div class="map-link-row hidden" data-guide="중앙대 서울"><span class="map-link-name">중앙대 입학처 편입학</span><a class="meta-link" href="https://admission.cau.ac.kr/">📄 모집요강 열기</a></div>
+        <div class="map-link-row hidden" data-guide="유웨이어플라이"><span class="map-link-name">유웨이어플라이 (원서·서류 제출)</span><a class="meta-link" href="https://www.uwayapply.com/">🌐 바로가기</a></div>
+        <div class="map-link-row hidden" data-guide="진학어플라이"><span class="map-link-name">진학어플라이 (원서·서류 제출)</span><a class="meta-link" href="https://www.jinhakapply.com/">🌐 바로가기</a></div>
       </div>
     </div>
   </div>
@@ -2639,10 +2641,53 @@
         ? '<div class="tl-note" style="margin-top:4px;">🎒 준비물: 수험표 · 실물 신분증 · 검정 볼펜/컴싸(고사장 안내 확인)</div>'
         : '';
 
+      function getGuideKeysForEvent(ev) {
+        const keys = [];
+        const text = `${ev.univ || ''} ${ev.major || ''}`;
+        const mapList = [
+          ['경희대', '경희대 국제'],
+          ['아주대', '아주대'],
+          ['건국대', '건국대 서울'],
+          ['홍익대', '홍익대 서울'],
+          ['숭실대', '숭실대'],
+          ['단국대', '단국대 죽전'],
+          ['국민대', '국민대'],
+          ['한양대', '한양대 서울'],
+          ['중앙대', '중앙대 서울'],
+          ['항공대', '한국항공대'],
+          ['가천대', '가천대'],
+          ['인하대', '인하대'],
+          ['세종대', '세종대'],
+          ['광운대', '광운대'],
+          ['명지대', '명지대 자연(용인)'],
+          ['서강대', '서강대'],
+          ['성균관대', '성균관대'],
+          ['동국대', '동국대 서울']
+        ];
+        mapList.forEach(([kw, gKey]) => {
+          if (text.includes(kw) && !keys.includes(gKey)) keys.push(gKey);
+        });
+        const whereText = `${ev.docMeta?.where || ''} ${ev.major || ''} ${ev.note || ''}`;
+        if (whereText.includes('유웨이')) keys.push('유웨이어플라이');
+        if (whereText.includes('진학')) keys.push('진학어플라이');
+        if (ev.type === 'doc' && !keys.includes('유웨이어플라이') && !keys.includes('진학어플라이')) {
+          if (whereText.includes('원서접수')) {
+            keys.push('유웨이어플라이', '진학어플라이');
+          }
+        }
+        return keys;
+      }
+
+      const guideKeys = getGuideKeysForEvent(ev);
+      const guideBtnHtml = guideKeys.length > 0
+        ? `<button type="button" class="meta-link open-guide-btn" style="border:1px solid var(--chan-border);cursor:pointer;">📄 ${ev.type === 'doc' ? '요강·제출처' : '모집요강 원본'}</button>`
+        : '';
+
       const metaHtml = `
         <div class="tl-meta">
           <span class="meta-chip">🕒 ${ev.time}</span>
           ${ev.location ? `<button type="button" class="meta-link open-map-btn" data-map-ev="${ev.id}" style="border:1px solid var(--chan-border);cursor:pointer;text-align:left;">📍 ${ev.location} ↗</button>` : ''}
+          ${guideBtnHtml}
         </div>
       `;
 
@@ -2724,6 +2769,21 @@
           openPastModalFor(btn.dataset.pastEv, btn.dataset.year);
         });
       });
+
+      const guideBtn = card.querySelector('.open-guide-btn');
+      if (guideBtn) {
+        guideBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const modal = document.getElementById('guideModal');
+          const title = document.getElementById('guideTitle');
+          if (!modal) return;
+          if (title) title.textContent = `${ev.short} · 원본 / 제출처`;
+          modal.querySelectorAll('.map-link-row').forEach(row => {
+            row.classList.toggle('hidden', !guideKeys.includes(row.dataset.guide));
+          });
+          modal.classList.remove('hidden');
+        });
+      }
 
       const mapBtn = card.querySelector('.open-map-btn');
       if (mapBtn) {
