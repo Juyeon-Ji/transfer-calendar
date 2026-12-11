@@ -2970,11 +2970,11 @@
     function renderTimeline() {
       const el = document.getElementById('fullTimeline');
       el.innerHTML = '';
-      const sorted = visibleEvents().slice().sort((a, b) => a.date.localeCompare(b.date));
-      const upcoming = sorted.filter(e => e.date >= TODAY && !isEventDone(e));
+      const sorted = visibleEvents().slice().sort((a, b) => a.date.localeCompare(b.date) || (Number(isEventDone(a)) - Number(isEventDone(b))));
+      const upcoming = sorted.filter(e => e.date === TODAY || (e.date > TODAY && !isEventDone(e)));
       const archived = sorted
-        .filter(e => e.date < TODAY || isEventDone(e))
-        .sort((a, b) => (Number(isEventDone(a)) - Number(isEventDone(b))) || a.date.localeCompare(b.date));
+        .filter(e => e.date < TODAY || (e.date > TODAY && isEventDone(e)))
+        .sort((a, b) => a.date.localeCompare(b.date) || (Number(isEventDone(a)) - Number(isEventDone(b))));
 
       if (upcoming.length === 0 && archived.length === 0) {
         el.innerHTML = '<div class="empty-msg">해당 조건의 일정이 없습니다.</div>';
@@ -3014,7 +3014,7 @@
         const bar = document.createElement('div');
         bar.className = 'univ-list-bar';
         bar.innerHTML = `
-          <span>남은 할 일 ${upcoming.length}건 · 날짜순</span>
+          <span>오늘·남은 할 일 ${upcoming.length}건 · 날짜순</span>
           <button class="univ-expand-all-btn" type="button" id="toggleAllTlBtn">${allOpen ? '모두 접기' : '모두 펼치기'}</button>
         `;
         el.appendChild(bar);
@@ -3046,7 +3046,7 @@
 
     const ROSTERS = {
       chan: {
-        name: '지찬',
+        name: '찬',
         meta: '11곳 지원 완료 (+인하 검토)',
         color: 'var(--chan)',
         items: [
@@ -3065,7 +3065,7 @@
         ]
       },
       bin: {
-        name: '지빈',
+        name: '빈',
         meta: '10곳 완료 (+동국 희망)',
         color: 'var(--bin)',
         items: [
