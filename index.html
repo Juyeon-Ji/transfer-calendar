@@ -2,8 +2,8 @@
 <html lang="ko" data-wide>
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="robots" content="noindex, nofollow" />
   <title>현찬·현빈 2027 편입 캘린더</title>
   <style>
     :root {
@@ -830,10 +830,6 @@
       user-select: none;
     }
 
-    .tl-item.in-modal .tl-summary {
-      cursor: default;
-    }
-
     .tl-top-row {
       display: flex;
       justify-content: space-between;
@@ -866,10 +862,6 @@
       transform: rotate(180deg);
     }
 
-    .tl-item.in-modal .tl-chevron {
-      display: none;
-    }
-
     .tag {
       font-size: 10.5px;
       font-weight: 600;
@@ -895,8 +887,7 @@
       text-overflow: ellipsis;
     }
 
-    .tl-item.is-expanded .tl-major,
-    .tl-item.in-modal .tl-major {
+    .tl-item.is-expanded .tl-major {
       white-space: normal;
       color: var(--text);
       margin-bottom: 4px;
@@ -909,8 +900,7 @@
       border-top: 1px dashed var(--border);
     }
 
-    .tl-item.is-expanded .tl-detail,
-    .tl-item.in-modal .tl-detail {
+    .tl-item.is-expanded .tl-detail {
       display: block;
     }
 
@@ -2454,7 +2444,9 @@
       const done = isEventDone(ev);
       const linkedPass = isLinkedResultPassed(ev);
       const card = document.createElement('div');
-      const isExpanded = !opts.inModal && (state.tlExpandAll || state.expandedTimeline.has(ev.id));
+      const isExpanded = opts.inModal
+        ? (Boolean(opts.defaultExpanded) || state.expandedTimeline.has(ev.id))
+        : (state.tlExpandAll || state.expandedTimeline.has(ev.id));
       card.className = 'tl-item';
       if (opts.inModal) card.classList.add('in-modal');
       if (isExpanded) card.classList.add('is-expanded');
@@ -2571,25 +2563,24 @@
         </div>
       `;
 
-      if (!opts.inModal) {
-        const sumEl = card.querySelector('.tl-summary');
-        if (sumEl) {
-          sumEl.addEventListener('click', () => {
-            const willExpand = !card.classList.contains('is-expanded');
-            card.classList.toggle('is-expanded', willExpand);
-            if (willExpand) state.expandedTimeline.add(ev.id);
-            else {
-              state.tlExpandAll = false;
-              state.expandedTimeline.delete(ev.id);
-            }
-            const toggleBtn = document.getElementById('toggleAllTlBtn');
-            if (toggleBtn) {
-              const allCards = Array.from(document.querySelectorAll('#fullTimeline .tl-item'));
-              const nowAll = allCards.length > 0 && allCards.every(c => c.classList.contains('is-expanded'));
-              toggleBtn.textContent = nowAll ? '모두 접기' : '모두 펼치기';
-            }
-          });
-        }
+      const sumEl = card.querySelector('.tl-summary');
+      if (sumEl) {
+        sumEl.addEventListener('click', () => {
+          const willExpand = !card.classList.contains('is-expanded');
+          card.classList.toggle('is-expanded', willExpand);
+          if (willExpand) state.expandedTimeline.add(ev.id);
+          else {
+            state.tlExpandAll = false;
+            state.expandedTimeline.delete(ev.id);
+          }
+          const toggleBtn = document.getElementById(opts.inModal ? 'toggleAllModalBtn' : 'toggleAllTlBtn');
+          if (toggleBtn) {
+            const scopeSel = opts.inModal ? '#detailList .tl-item' : '#fullTimeline .tl-item';
+            const allCards = Array.from(document.querySelectorAll(scopeSel));
+            const nowAll = allCards.length > 0 && allCards.every(c => c.classList.contains('is-expanded'));
+            toggleBtn.textContent = nowAll ? '모두 접기' : '모두 펼치기';
+          }
+        });
       }
 
       const pastBtn = card.querySelector('.open-past-btn');
@@ -2611,6 +2602,7 @@
       if (mapBtn) {
         mapBtn.addEventListener('click', () => {
           state.selectedDate = ev.date;
+          state.expandedTimeline.add(ev.id);
           renderDetail();
           document.getElementById('detailModal').classList.remove('hidden');
         });
@@ -2640,7 +2632,9 @@
       const mapBox = document.getElementById('modalMapLinks');
       const dObj = new Date(state.selectedDate + 'T00:00:00+09:00');
       const dowNames = ['일', '월', '화', '수', '목', '금', '토'];
-      titleEl.textContent = `${state.selectedDate} (${dowNames[dObj.getDay()]}) 일정`;
+      const mmdd = `${state.selectedDate.slice(5, 7)}/${state.selectedDate.slice(8, 10)} (${dowNames[dObj.getDay()]})`;
+      const dday = ddayLabel(state.selectedDate);
+      titleEl.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><span>${mmdd} 일정</span><span class="tl-dday ${dday === 'D-Day' ? 'today' : ''}">${dday}</span></span>`;
 
       const evs = visibleEvents().filter(e => e.date === state.selectedDate);
       listEl.innerHTML = '';
@@ -2649,7 +2643,28 @@
         if (mapBox) mapBox.classList.add('hidden');
         return;
       }
-      evs.forEach(ev => listEl.appendChild(createEventCard(ev, { inModal: true })));
+
+      if (evs.length > 1) {
+        const allOpen = evs.every(ev => state.expandedTimeline.has(ev.id));
+        const bar = document.createElement('div');
+        bar.className = 'univ-list-bar';
+        bar.innerHTML = `
+          <span>이 날 일정 ${evs.length}건</span>
+          <button class="univ-expand-all-btn" type="button" id="toggleAllModalBtn">${allOpen ? '모두 접기' : '모두 펼치기'}</button>
+        `;
+        listEl.appendChild(bar);
+        bar.querySelector('#toggleAllModalBtn').addEventListener('click', () => {
+          const next = !evs.every(ev => state.expandedTimeline.has(ev.id));
+          evs.forEach(ev => {
+            if (next) state.expandedTimeline.add(ev.id);
+            else state.expandedTimeline.delete(ev.id);
+          });
+          renderDetail();
+        });
+      }
+
+      const singleDefault = evs.length === 1;
+      evs.forEach(ev => listEl.appendChild(createEventCard(ev, { inModal: true, defaultExpanded: singleDefault })));
 
       if (mapBox) {
         const activeIds = new Set(evs.map(e => e.id));
