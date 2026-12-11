@@ -3797,6 +3797,7 @@
       const resCnt = evs.filter(e => e.type === 'result').length;
 
       const items = [
+        { key: 'all', label: `전체 ${evs.length}` },
         { key: 'doc', label: `📄서류 ${docCnt}` },
         { key: 'exam', label: `✏️시험 ${examCnt}` },
         { key: 'result', label: `📢발표 ${resCnt}` }
@@ -3809,7 +3810,7 @@
       el.querySelectorAll('.sum-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           const clicked = btn.dataset.type;
-          state.typeFilter = state.typeFilter === clicked ? 'all' : clicked;
+          state.typeFilter = clicked === 'all' ? 'all' : (state.typeFilter === clicked ? 'all' : clicked);
           render();
         });
       });
