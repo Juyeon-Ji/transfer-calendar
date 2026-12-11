@@ -2,8 +2,8 @@
 <html lang="ko" data-wide>
 <head>
   <meta charset="UTF-8" />
-  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>현찬·현빈 2027 편입 캘린더</title>
   <style>
     :root {
@@ -1469,6 +1469,38 @@
 
     .univ-card.is-expanded .univ-card-detail {
       display: flex;
+    }
+
+    .fee-summary-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .fee-summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+
+    .fee-summary-amount {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-1);
+    }
+
+    .fee-summary-sub {
+      font-size: 11px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
     }
 
     .univ-tag {
@@ -3014,7 +3046,7 @@
 
     const ROSTERS = {
       chan: {
-        name: '찬',
+        name: '지찬',
         meta: '11곳 지원 완료 (+인하 검토)',
         color: 'var(--chan)',
         items: [
@@ -3033,7 +3065,7 @@
         ]
       },
       bin: {
-        name: '빈',
+        name: '지빈',
         meta: '10곳 완료 (+동국 희망)',
         color: 'var(--bin)',
         items: [
@@ -3132,6 +3164,8 @@
         apply: '12/07 ~ 12/11 18:00',
         examDate: '01/08(금) 15:00',
         method: '수학+영어(70%) + 전적대(30%)',
+        fee: 70000,
+        feeNote: '1차 5만+2차 2만, 탈락 시 2만 환불',
         applied: 'none',
         rec: 'rec',
         recText: '추천',
@@ -3145,6 +3179,7 @@
         apply: '12/09 ~ 12/12 18:00',
         examDate: '01/11(월) 오전',
         method: '영어+수학 일괄 100%',
+        fee: 70000,
         applied: 'both',
         chanMajor: '미래모빌리티공학과 (일반 8명)',
         chanStatus: '서류 ~12/15 18시',
@@ -3163,6 +3198,8 @@
         apply: '12/14 ~ 12/17 17:00',
         examDate: '01/02(토) 09:00',
         method: '자연 수학 100% (오답 감점)',
+        fee: 94500,
+        feeNote: '1단계 탈락 시 2만 환불',
         applied: 'none',
         rec: 'rec',
         recText: '추천',
@@ -3176,6 +3213,7 @@
         apply: '12/14 ~ 12/17 17:00',
         examDate: '01/13(수)',
         method: '영어 50% + 수학 50% (15배수 서류)',
+        fee: 75000,
         applied: 'none',
         rec: 'rec',
         recText: '추천',
@@ -3189,6 +3227,7 @@
         apply: '12/14 ~ 12/17 17:00',
         examDate: '01/14(목) 서울캠',
         method: '영어 40% + 수학 60% 일괄 100%',
+        fee: 85000,
         applied: 'none',
         rec: 'rec',
         recText: '안정권 추천',
@@ -3202,6 +3241,8 @@
         apply: '12/14 ~ 12/17 17:00',
         examDate: '01/08(금) 10:00',
         method: '대학수학 100 + 공인영어 100 (+동일계 20) → 면접',
+        fee: 70000,
+        feeNote: '1단계 탈락 시 2만 환불',
         applied: 'none',
         rec: 'warn',
         recText: '조건부',
@@ -3215,6 +3256,8 @@
         apply: '12/15 ~ 12/17 17:00',
         examDate: '01/09(토) 10:00',
         method: '영어 30 + 수학 20 (90%) + 전적대(10%)',
+        fee: 95000,
+        feeNote: '1단계 탈락 시 2만 환불',
         applied: 'none',
         allowParallel: true,
         rec: 'warn',
@@ -3229,6 +3272,8 @@
         apply: '12/16 ~ 12/18 (예정)',
         examDate: '01/02(토) 13:00',
         method: '1차 영어 50+수학 50 → 2차 서류·면접',
+        fee: 120000,
+        feeNote: '유형1 필답 기준',
         applied: 'none',
         rec: 'none',
         recText: '상향 도전',
@@ -3242,6 +3287,8 @@
         apply: '12/21 ~ 12/23',
         examDate: '01/10(일) 10:00',
         method: '1차 영어 40+수학 60 → 2차 전적대 30%',
+        fee: 60000,
+        feeNote: '1단계 합격 시 2차 +2만',
         applied: 'none',
         allowParallel: true,
         rec: 'warn',
@@ -3256,6 +3303,7 @@
         apply: '12월 중순',
         examDate: '필기 없음',
         method: '공인영어(토익) 100%',
+        fee: 70000,
         applied: 'none',
         rec: 'warn',
         recText: '비추천',
@@ -3270,6 +3318,7 @@
         apply: '12/01 ~ 12/04 마감',
         examDate: '12/12(토) 10:00',
         method: '수학(이공계) · 전원 서류(1/8~19)',
+        fee: 80000,
         applied: 'both',
         chanMajor: 'AI융합대학 (일반 22명)',
         chanStatus: '접수·결제 완료',
@@ -3287,6 +3336,7 @@
         apply: '12/01 ~ 12/03 마감',
         examDate: '12/19(토) 10:00',
         method: '수학/물리/화학(모집단위별) + 서류',
+        fee: 100000,
         applied: 'none',
         rec: 'none',
         recText: '마감',
@@ -3300,6 +3350,7 @@
         apply: '12/01 ~ 12/03 마감',
         examDate: '12/19(토)',
         method: '수학·정보 또는 전공필기 + 서류',
+        fee: 120000,
         applied: 'none',
         rec: 'none',
         recText: '마감',
@@ -3313,6 +3364,8 @@
         apply: '12/01 ~ 12/03 마감',
         examDate: '12/20(일)',
         method: '영어+수학 → 2차 서류(1/8~13)',
+        fee: 70000,
+        feeNote: '1단계 탈락 시 10,500원 환불',
         applied: 'both',
         chanMajor: '미래모빌리티학과 (일반 6명)',
         chanStatus: '접수·결제 완료',
@@ -3330,6 +3383,8 @@
         apply: '12/01 ~ 12/03 마감',
         examDate: '12/24(목) 14:00',
         method: '수학+영어 → 2차 서류(1/5~7)',
+        fee: 70000,
+        feeNote: '1단계 합격 시 2차 +2만',
         applied: 'both',
         chanMajor: '기계·로봇·자동차 (일반 25명)',
         chanStatus: '접수·결제 완료',
@@ -3347,6 +3402,7 @@
         apply: '12/08 ~ 12/10 17:00 마감',
         examDate: '12/25(금) 15:00',
         method: '수학 90% + 토익 10%',
+        fee: 90000,
         applied: 'both',
         chanMajor: '소프트웨어융합학과 (일반 5명)',
         chanStatus: '서류 ~12/11 17시',
@@ -3365,6 +3421,8 @@
         apply: '12/07 ~ 12/10 17:00 마감',
         examDate: '12/26(토)',
         method: '1차 수학 100% → 2차 전적대 10%',
+        fee: 80000,
+        feeNote: '1차 7만+2차 1만, 탈락 시 1만 환불',
         applied: 'chan',
         chanMajor: '컴퓨터공학과 (일반 10명)',
         chanStatus: '접수 완료',
@@ -3380,6 +3438,7 @@
         apply: '12/02 ~ 12/04 마감',
         examDate: '12/28(월)',
         method: '영어+수학 · 전원 서류(~1/22)',
+        fee: 65000,
         applied: 'both',
         chanMajor: '스마트팩토리전공 (일반 12명)',
         chanStatus: '접수·결제 완료',
@@ -3397,6 +3456,8 @@
         apply: '12/07 ~ 12/09 17:00 마감',
         examDate: '12/31(목)',
         method: '영어 25+수학 15 → 2차 전적대 25%',
+        fee: 70000,
+        feeNote: '1단계 탈락 시 2만 환불',
         applied: 'both',
         chanMajor: '산업·데이터공학과 (일반 15명)',
         chanStatus: '접수·결제 완료',
@@ -3414,6 +3475,8 @@
         apply: '12/07 ~ 12/10 18:00 마감',
         examDate: '01/05(화) 10:00',
         method: '영어 25+수학 25 → 2차 전적대 10%',
+        fee: 90000,
+        feeNote: '1단계 탈락 시 2만 환불',
         applied: 'both',
         chanMajor: '컴퓨터학부 (일반 11명)',
         chanStatus: '접수 완료',
@@ -3431,6 +3494,8 @@
         apply: '12/08 ~ 12/10 17:00 마감',
         examDate: '01/06(수)',
         method: '1차 토익 100% → 2차 수학',
+        fee: 80000,
+        feeNote: '1단계 탈락 시 6만 환불',
         applied: 'none',
         rec: 'none',
         recText: '마감',
@@ -3444,6 +3509,8 @@
         apply: '12/08 ~ 12/10 17:00 마감',
         examDate: '01/09(토) 14:10',
         method: '1차 수학 100% (토익 600↑) → 2차 서류',
+        fee: 55000,
+        feeNote: '1단계 합격 시 2차 +4만',
         applied: 'both',
         chanMajor: '컴퓨터소프트웨어학부 (일반 22명)',
         chanStatus: '접수 완료',
@@ -3461,6 +3528,8 @@
         apply: '12/08 ~ 12/10 18:00 마감',
         examDate: '01/10(일) 14:00',
         method: '1차 수학(나) 100% → 2차 서류 40%',
+        fee: 85000,
+        feeNote: '1단계 탈락 시 2만 환불',
         applied: 'both',
         chanMajor: '소프트웨어학부 (일반 26명)',
         chanStatus: '접수 완료',
@@ -3631,12 +3700,13 @@
         let subHtml = '';
         const showChan = (state.person === 'all' || state.person === 'chan') && u.chanMajor;
         const showBin = (state.person === 'all' || state.person === 'bin') && u.binMajor;
+        const feeText = u.fee ? `${u.fee.toLocaleString()}원` : '';
         if (showChan || showBin) {
           subHtml = '<div class="univ-summary-sub">';
           if (showChan && state.person === 'chan') {
-            subHtml += `<div class="univ-summary-line"><span>${u.chanMajor}</span></div>`;
+            subHtml += `<div class="univ-summary-line"><span>${u.chanMajor}</span>${feeText ? `<span style="color:var(--text-3);font-variant-numeric:tabular-nums;">${feeText}</span>` : ''}</div>`;
           } else if (showBin && state.person === 'bin') {
-            subHtml += `<div class="univ-summary-line"><span>${u.binMajor}</span></div>`;
+            subHtml += `<div class="univ-summary-line"><span>${u.binMajor}</span>${feeText ? `<span style="color:var(--text-3);font-variant-numeric:tabular-nums;">${feeText}</span>` : ''}</div>`;
           } else {
             if (showChan) {
               subHtml += `<div class="univ-summary-line"><span><span class="univ-major-who chan">찬</span>${u.chanMajor}</span><span class="univ-major-stat ${u.chanStatCls || ''}">${u.chanStatus || '완료'}</span></div>`;
@@ -3647,12 +3717,17 @@
           }
           subHtml += '</div>';
         } else {
-          subHtml = `<div class="univ-summary-sub"><div class="univ-summary-line"><span>접수 ${u.apply}${u.overlap ? ` · ⚠️ ${u.overlap}` : ''}</span></div></div>`;
+          subHtml = `<div class="univ-summary-sub"><div class="univ-summary-line"><span>접수 ${u.apply}${u.overlap ? ` · ⚠️ ${u.overlap}` : ''}</span>${feeText ? `<span style="color:var(--text-3);font-variant-numeric:tabular-nums;">${feeText}</span>` : ''}</div></div>`;
         }
 
         const detailMetaParts = [];
         if (showChan || showBin) {
           detailMetaParts.push(`<span>접수 ${u.apply}</span>`);
+        }
+        if (feeText) {
+          detailMetaParts.push(`<span>전형료 ${feeText}${u.feeNote ? ` (${u.feeNote})` : ''}</span>`);
+        }
+        if (showChan || showBin) {
           if (overlapBadge) detailMetaParts.push(overlapBadge);
         }
         const detailMetaHtml = detailMetaParts.length > 0
@@ -3721,9 +3796,47 @@
         `;
       }).join('');
 
+      let chanFee = 0, chanCnt = 0, binFee = 0, binCnt = 0;
+      ALL_UNIVERSITIES.forEach(u => {
+        const fee = u.fee || 0;
+        if (u.applied === 'both' || u.applied === 'chan') { chanFee += fee; chanCnt++; }
+        if (u.applied === 'both' || u.applied === 'bin') { binFee += fee; binCnt++; }
+      });
+      const totalFee = chanFee + binFee;
+      let feeBannerHtml = '';
+      if (state.person === 'chan') {
+        feeBannerHtml = `
+          <div class="fee-summary-banner">
+            <div class="fee-summary-top">
+              <span>💸 찬 기지원 ${chanCnt}곳 원서비</span>
+              <span class="fee-summary-amount">${chanFee.toLocaleString()}원</span>
+            </div>
+            <div class="fee-summary-sub">1차 접수 결제 기준 (건국·한양 1단계 합격 시 2차 +60,000원 별도)</div>
+          </div>`;
+      } else if (state.person === 'bin') {
+        feeBannerHtml = `
+          <div class="fee-summary-banner">
+            <div class="fee-summary-top">
+              <span>💸 빈 기지원 ${binCnt}곳 원서비</span>
+              <span class="fee-summary-amount">${binFee.toLocaleString()}원</span>
+            </div>
+            <div class="fee-summary-sub">1차 접수 결제 기준 (건국·한양 1단계 합격 시 2차 +60,000원 별도)</div>
+          </div>`;
+      } else {
+        feeBannerHtml = `
+          <div class="fee-summary-banner">
+            <div class="fee-summary-top">
+              <span>💸 기지원 원서비 합계</span>
+              <span class="fee-summary-amount">${totalFee.toLocaleString()}원</span>
+            </div>
+            <div class="fee-summary-sub">찬 ${chanCnt}곳 ${chanFee.toLocaleString()}원 + 빈 ${binCnt}곳 ${binFee.toLocaleString()}원 (1차 결제 기준)</div>
+          </div>`;
+      }
+
       const sortHint = `${combined.length}곳 · 시험일순`;
       const allOpen = state.univExpandAll || combined.every(u => state.expandedUnivs.has(u.name));
       container.innerHTML = `
+        ${feeBannerHtml}
         <div class="univ-list-bar">
           <span>${sortHint}</span>
           <button class="univ-expand-all-btn" type="button" id="toggleAllUnivBtn">${allOpen ? '모두 접기' : '모두 펼치기'}</button>
