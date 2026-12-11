@@ -1571,8 +1571,9 @@
 <body>
   <div class="app">
     <div class="header">
-      <div class="title-row">
+      <div class="title-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
         <h1>현찬·현빈 2027 편입</h1>
+        <span id="headerToday" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);padding:3px 9px;border-radius:999px;white-space:nowrap;"></span>
       </div>
     </div>
 
@@ -3227,14 +3228,11 @@
         apply: '12/21 ~ 12/23',
         examDate: '01/10(일) 10:00',
         method: '1차 영어 40+수학 60 → 2차 전적대 30%',
-        applied: 'bin-plan',
-        binMajor: '학과 미정 (12/21~23 접수)',
-        binStatus: '희망 예정',
-        binStatCls: 'plan',
+        applied: 'none',
         rec: 'warn',
         recText: '1/10 중앙대 겹침',
         overlap: '01/10 중앙대(13시 입실) 겹침',
-        advice: '현빈 희망 예정이나 둘 다 1/10 중앙대 접수 완료. 충무로→흑석동 70~80분 이동으로 지각 위험 커 중앙대 집중 권장.'
+        advice: '둘 다 1/10 중앙대 접수 완료. 충무로→흑석동 70~80분 이동으로 지각 위험 커 사실상 지원 비권장(중앙대 집중).'
       },
       {
         name: '상명대 서울',
@@ -3265,7 +3263,7 @@
         rec: 'none',
         recText: '지원 완료',
         overlap: '',
-        advice: '모레(12/12) 첫 시험! 09:30 입실.'
+        advice: '내일(12/12) 첫 시험! 09:30 입실.'
       },
       {
         name: '연세대 서울',
@@ -3330,7 +3328,7 @@
       {
         name: '경희대 국제',
         status: 'closed',
-        statusText: '오늘 마감',
+        statusText: '마감',
         apply: '12/08 ~ 12/10 17:00 마감',
         examDate: '12/25(금) 15:00',
         method: '수학 90% + 토익 10%',
@@ -3343,12 +3341,12 @@
         rec: 'none',
         recText: '지원 완료',
         overlap: '',
-        advice: '내일(12/11) 17시 전원 서류 마감(현빈 완료·현찬 필요).'
+        advice: '오늘(12/11) 17시 전원 서류 마감(현빈 완료·현찬 필요).'
       },
       {
         name: '단국대 죽전',
         status: 'closed',
-        statusText: '오늘 마감',
+        statusText: '마감',
         apply: '12/07 ~ 12/10 17:00 마감',
         examDate: '12/26(토)',
         method: '1차 수학 100% → 2차 전적대 10%',
@@ -3397,7 +3395,7 @@
       {
         name: '숭실대',
         status: 'closed',
-        statusText: '오늘 마감',
+        statusText: '마감',
         apply: '12/07 ~ 12/10 18:00 마감',
         examDate: '01/05(화) 10:00',
         method: '영어 25+수학 25 → 2차 전적대 10%',
@@ -3414,7 +3412,7 @@
       {
         name: '서울시립대',
         status: 'closed',
-        statusText: '오늘 마감',
+        statusText: '마감',
         apply: '12/08 ~ 12/10 17:00 마감',
         examDate: '01/06(수)',
         method: '1차 토익 100% → 2차 수학',
@@ -3427,7 +3425,7 @@
       {
         name: '한양대 서울',
         status: 'closed',
-        statusText: '오늘 마감',
+        statusText: '마감',
         apply: '12/08 ~ 12/10 17:00 마감',
         examDate: '01/09(토) 14:10',
         method: '1차 수학 100% (토익 600↑) → 2차 서류',
@@ -3444,7 +3442,7 @@
       {
         name: '중앙대 서울',
         status: 'closed',
-        statusText: '오늘 마감',
+        statusText: '마감',
         apply: '12/08 ~ 12/10 18:00 마감',
         examDate: '01/10(일) 14:00',
         method: '1차 수학(나) 100% → 2차 서류 40%',
@@ -3803,6 +3801,12 @@
     }
 
     function render() {
+      const todayEl = document.getElementById('headerToday');
+      if (todayEl) {
+        const td = new Date(TODAY + 'T00:00:00+09:00');
+        const dows = ['일', '월', '화', '수', '목', '금', '토'];
+        todayEl.textContent = `${TODAY.slice(5, 7)}/${TODAY.slice(8, 10)} (${dows[td.getDay()]})`;
+      }
       renderMonth('cal-2026-12', 2026, 11);
       renderMonth('cal-2027-01', 2027, 0);
       renderDetail();
