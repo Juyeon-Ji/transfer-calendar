@@ -3846,14 +3846,58 @@
       });
     });
 
+    const VIEW_ORDER = ['calendar', 'timeline', 'alluniv'];
+
+    function switchView(nextView) {
+      if (!VIEW_ORDER.includes(nextView) || state.view === nextView) return;
+      state.view = nextView;
+      document.querySelectorAll('#viewSwitch .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === nextView);
+      });
+      render();
+    }
+
     document.querySelectorAll('#viewSwitch .seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#viewSwitch .seg-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.view = btn.dataset.view;
-        render();
+        switchView(btn.dataset.view);
       });
     });
+
+    (function enableTabSwipe() {
+      let startX = 0;
+      let startY = 0;
+      let startTime = 0;
+      let ignore = false;
+
+      document.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) { ignore = true; return; }
+        const modalOpen = document.querySelector('#detailModal:not(.hidden), #guideModal:not(.hidden), #pastModal:not(.hidden), #mapModal:not(.hidden)');
+        if (modalOpen) { ignore = true; return; }
+        if (e.target.closest('.filter-bar, .sum-strip, .segmented, input, textarea, select')) {
+          ignore = true;
+          return;
+        }
+        ignore = false;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        startTime = Date.now();
+      }, { passive: true });
+
+      document.addEventListener('touchend', e => {
+        if (ignore || !e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        const dt = Date.now() - startTime;
+        if (dt > 550) return;
+        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+        const idx = VIEW_ORDER.indexOf(state.view);
+        if (dx < 0 && idx < VIEW_ORDER.length - 1) {
+          switchView(VIEW_ORDER[idx + 1]);
+        } else if (dx > 0 && idx > 0) {
+          switchView(VIEW_ORDER[idx - 1]);
+        }
+      }, { passive: true });
+    })();
 
     document.getElementById('closeModal').addEventListener('click', () => {
       document.getElementById('detailModal').classList.add('hidden');
