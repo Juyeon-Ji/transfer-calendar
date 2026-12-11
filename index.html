@@ -925,9 +925,31 @@
     .check-row {
       margin-top: 8px;
       display: flex;
-      gap: 12px;
+      gap: 8px 10px;
       flex-wrap: wrap;
+      align-items: center;
     }
+
+    .check-group {
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .check-group + .check-group {
+      margin-top: 5px;
+    }
+
+    .check-who {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .check-who.chan { background: var(--chan-bg); color: var(--chan); }
+    .check-who.bin { background: var(--bin-bg); color: var(--bin); }
 
     .chk-label {
       display: inline-flex;
@@ -1557,7 +1579,7 @@
   </div>
 
   <!-- Guide Modal (static links for mini-app compatibility) -->
-  <div class="modal-backdrop hidden" id="guideModal">
+  <div class="modal-backdrop hidden" id="guideModal" style="z-index:200;">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-grabber"></div>
       <div class="modal-head">
@@ -1593,7 +1615,7 @@
   </div>
 
   <!-- Past Exam Modal (static links for mini-app compatibility) -->
-  <div class="modal-backdrop hidden" id="pastModal">
+  <div class="modal-backdrop hidden" id="pastModal" style="z-index:200;">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-grabber"></div>
       <div class="modal-head">
@@ -1612,6 +1634,36 @@
         <div class="map-link-row hidden" data-past-ev="ex-hanyang"><span class="map-link-name">한양대 (올해 수학 100% / 24·25 영+수)</span><span class="map-link-btns"><a class="meta-link" href="https://go.hanyang.ac.kr/web/pds/pds_view.do?bn=20579&m_type=PYEONIP">26년</a><a class="meta-link" href="https://go.hanyang.ac.kr/web/pds/pds_view.do?bn=17932&m_type=PYEONIP">25년</a><a class="meta-link" href="https://go.hanyang.ac.kr/web/pds/pds_view.do?bn=13606&m_type=PYEONIP">24년</a></span></div>
         <div class="map-link-row hidden" data-past-ev="ex-cau"><span class="map-link-name">중앙대 (자연계 수학(나) 100%)</span><span class="map-link-btns"><a class="meta-link" href="https://admission.cau.ac.kr/detail.do?board_seq=3224&categoryid=15&menuurl=N8k61QHZh8h%2BjzuIpvU9og%3D%3D&pageNo=1">26년</a><a class="meta-link" href="https://admission.cau.ac.kr/detail.do?board_seq=3071&categoryid=15&menuurl=N8k61QHZh8h%2BjzuIpvU9og%3D%3D&pageNo=1">25년</a><a class="meta-link" href="https://admission.cau.ac.kr/detail.do?board_seq=2871&categoryid=15&menuurl=N8k61QHZh8h%2BjzuIpvU9og%3D%3D&pageNo=1">24년</a></span></div>
         <div class="map-link-row hidden" data-past-ev="ex-ajou"><span class="map-link-name">아주대 (영어 + 수학)</span><span class="map-link-btns"><a class="meta-link" href="https://www.iajou.ac.kr/pasttest/view.php?bn=78458&m_type=PYEONIP">26년</a><a class="meta-link" href="https://www.iajou.ac.kr/pasttest/view.php?bn=76487&m_type=PYEONIP">25년</a><a class="meta-link" href="https://www.iajou.ac.kr/pasttest/view.php?bn=75179&m_type=PYEONIP">24년</a></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map Modal (static links for mini-app compatibility) -->
+  <div class="modal-backdrop hidden" id="mapModal" style="z-index:200;">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-grabber"></div>
+      <div class="modal-head">
+        <div class="modal-title" id="mapModalTitle">고사장 지도</div>
+        <button class="modal-close" id="closeMapModal" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="map-links-box" id="mapModalBox" style="margin-top:0;padding-top:0;border-top:0;">
+        <div class="map-link-row hidden" data-map-ev="ex-kau"><span class="map-link-name">한국항공대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%ED%95%AD%EA%B3%B5%EB%8C%80%ED%95%99%EB%A1%9C%2076">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%ED%95%AD%EA%B3%B5%EB%8C%80%ED%95%99%EB%A1%9C%2076">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-kookmin"><span class="map-link-name">국민대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%A0%95%EB%A6%89%EB%A1%9C%2077">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%A0%95%EB%A6%89%EB%A1%9C%2077">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-konkuk"><span class="map-link-name">건국대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20120">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20120">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-khu"><span class="map-link-name">경희대 국제캠</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EB%8D%95%EC%98%81%EB%8C%80%EB%A1%9C%201732">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EB%8D%95%EC%98%81%EB%8C%80%EB%A1%9C%201732">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-dankook"><span class="map-link-name">단국대 죽전</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%EC%A3%BD%EC%A0%84%EB%A1%9C%20152">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%EC%A3%BD%EC%A0%84%EB%A1%9C%20152">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-gachon"><span class="map-link-name">가천대 글로벌캠</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%88%98%EC%A0%95%EA%B5%AC%20%EC%84%B1%EB%82%A8%EB%8C%80%EB%A1%9C%201342">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%88%98%EC%A0%95%EA%B5%AC%20%EC%84%B1%EB%82%A8%EB%8C%80%EB%A1%9C%201342">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-hongik"><span class="map-link-name">홍익대 서울</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2094">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2094">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-sejong-skku"><span class="map-link-name">세종대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20209">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20209">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-soongsil"><span class="map-link-name">숭실대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%EC%83%81%EB%8F%84%EB%A1%9C%20369">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%EC%83%81%EB%8F%84%EB%A1%9C%20369">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-inha"><span class="map-link-name">인하대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC%20%EC%9D%B8%ED%95%98%EB%A1%9C%20100">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%9D%B8%EC%B2%9C%20%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC%20%EC%9D%B8%ED%95%98%EB%A1%9C%20100">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-sogang"><span class="map-link-name">서강대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%B0%B1%EB%B2%94%EB%A1%9C%2035">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%B0%B1%EB%B2%94%EB%A1%9C%2035">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-hanyang"><span class="map-link-name">한양대 서울</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%99%95%EC%8B%AD%EB%A6%AC%EB%A1%9C%20222">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%99%95%EC%8B%AD%EB%A6%AC%EB%A1%9C%20222">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-dongguk"><span class="map-link-name">동국대 서울</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%ED%95%84%EB%8F%99%EB%A1%9C1%EA%B8%B8%2030">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%ED%95%84%EB%8F%99%EB%A1%9C1%EA%B8%B8%2030">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-cau"><span class="map-link-name">중앙대 서울</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%ED%9D%91%EC%84%9D%EB%A1%9C%2084">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%ED%9D%91%EC%84%9D%EB%A1%9C%2084">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-ajou"><span class="map-link-name">아주대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EC%9B%94%EB%93%9C%EC%BB%B5%EB%A1%9C%20206">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EC%9B%94%EB%93%9C%EC%BB%B5%EB%A1%9C%20206">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-kwangwoon"><span class="map-link-name">광운대</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%85%B8%EC%9B%90%EA%B5%AC%20%EA%B4%91%EC%9A%B4%EB%A1%9C%2020">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EB%85%B8%EC%9B%90%EA%B5%AC%20%EA%B4%91%EC%9A%B4%EB%A1%9C%2020">📍 카카오맵</a></span></div>
+        <div class="map-link-row hidden" data-map-ev="ex-myongji"><span class="map-link-name">명지대 인문캠</span><span class="map-link-btns"><a class="meta-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EA%B1%B0%EB%B6%81%EA%B3%A8%EB%A1%9C%2034">🗺️ 네이버지도</a><a class="meta-link" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EA%B1%B0%EB%B6%81%EA%B3%A8%EB%A1%9C%2034">📍 카카오맵</a></span></div>
       </div>
     </div>
   </div>
@@ -2048,8 +2100,8 @@
         who: 'both',
         univ: '건국대 1단계 합격자 발표',
         short: '건국 발표',
-        major: '합격 시 1/5~7 17시 온라인 PDF·학계서 제출 + 2단계 전형료 납부',
-        note: '발표 당일부터 바로 서류 제출이 시작됩니다. 합격 여부를 체크하면 서류 일정이 강조됩니다.',
+        major: '합격 시 ~1/7(17시) 서류·학계서·전형료',
+        note: '발표 당일(1/5)부터 1/7 17:00까지 원서접수 사이트에 PDF 서류·학업계획서 제출 및 2단계 전형료 납부. 합격 체크 시 서류 일정이 강조됩니다.',
         checks: ['현찬 1차 합격', '현빈 1차 합격']
       },
       {
@@ -2060,8 +2112,8 @@
         who: 'both',
         univ: '홍익대 1단계 대상자 발표',
         short: '홍익 발표',
-        major: '대상자만 1/8~12 등기우편 소인 마감 (방문·택배 불가)',
-        note: '발표 확인 후 1/12 소인 전까지 우체국 등기 발송이 필요합니다.',
+        major: '합격 시 ~1/12 등기우편 소인 마감',
+        note: '1/8~12 등기우편 발송(방문·택배 불가). 주소: (우 04066) 서울 마포구 와우산로 94 홍문관 1층 입학관리본부.',
         checks: ['현찬 1차 합격', '현빈 1차 합격']
       },
       {
@@ -2072,8 +2124,8 @@
         who: 'both',
         univ: '숭실대 1단계 합격자 발표',
         short: '숭실 발표',
-        major: '합격 시 1/8~12 18시 온라인 서류 제출 (12/9 이후 발급분)',
-        note: '발표 후 1/12 18시까지 온라인 업로드 완료 필요.',
+        major: '합격 시 ~1/12(18시) 온라인 서류',
+        note: '발표 후 1/12 18:00까지 원서접수 사이트 온라인 업로드 완료 필요(12/9 이후 발급분).',
         checks: ['현찬 1차 합격', '현빈 1차 합격']
       },
       {
@@ -2084,8 +2136,8 @@
         who: 'both',
         univ: '국민대 1단계 합격자 발표',
         short: '국민 발표',
-        major: '합격 시 1/8~13 17시 온라인 PDF 1개 병합 업로드',
-        note: '2027년 1월 이후 발급분 출력 스캔 필수(기졸업/기수료자 제외).',
+        major: '합격 시 ~1/13(17시) PDF 업로드',
+        note: '1/8~13 17:00 유웨이어플라이에 PDF 1개 병합 업로드. 2027년 1월 이후 발급분 출력 스캔 필수(기졸업/기수료자 제외).',
         checks: ['현찬 1차 합격', '현빈 1차 합격']
       },
       {
@@ -2096,8 +2148,8 @@
         who: 'chan',
         univ: '단국대 죽전 1단계 합격자 발표',
         short: '단국 발표',
-        major: '현찬: 합격 시 1/11~12 18시 온라인 서류 제출',
-        note: '금요일 18시 발표 → 월·화 이틀 내 온라인 업로드.',
+        major: '현찬 · 합격 시 ~1/12(18시) 온라인 서류',
+        note: '금요일 18시 발표 → 1/11~12 18:00 원서접수 사이트 온라인 업로드.',
         checks: ['현찬 1차 합격']
       },
       {
@@ -2108,8 +2160,8 @@
         who: 'both',
         univ: '한양대 서울 1단계 합격자 발표',
         short: '한양 발표',
-        major: '합격 시 1/13~15 17시 PDF 1개 업로드 + 학업계획서 입력',
-        note: '발표 후 이틀 내 서류 및 학업계획서 제출 완료 필요.',
+        major: '합격 시 ~1/15(17시) 서류·학계서',
+        note: '발표 후 이틀 내(1/13~15 17:00) PDF 1개 업로드 및 학업계획서 입력 완료 필요.',
         checks: ['현찬 1차 합격', '현빈 1차 합격']
       },
       {
@@ -2120,8 +2172,8 @@
         who: 'both',
         univ: '중앙대 1단계 합격자 발표',
         short: '중앙 발표',
-        major: '합격 시 1/15~16 16시 학계서(800자×3) + PDF 합본 업로드',
-        note: '발표 다음 날 16시 마감이라 일정이 매우 빠듯합니다. 미리 초안 준비 권장!',
+        major: '합격 시 ~1/16(16시) 학계서·PDF',
+        note: '발표 다음 날 16:00 마감이라 일정이 매우 빠듯합니다. 유웨이어플라이 학계서(800자×3) + PDF 합본 제출, 미리 초안 준비 권장!',
         checks: ['현찬 1차 합격', '현빈 1차 합격']
       },
 
@@ -2133,7 +2185,7 @@
         type: 'doc',
         who: 'bin',
         done: true,
-        docMeta: { issuedAfter: '12/1 이후', format: 'PDF 온라인' },
+        docMeta: { issuedAfter: '12/1 이후', format: 'PDF 온라인', where: '유웨이어플라이 업로드' },
         univ: '경희대 온라인 서류 (현빈 제출 완료)',
         short: '현빈 경희 서류',
         major: '현빈: 인공지능학과 (유웨이어플라이 업로드 완료)',
@@ -2146,7 +2198,7 @@
         time: '~17:00 서류 마감',
         type: 'doc',
         who: 'chan',
-        docMeta: { issuedAfter: '12/1 이후', format: 'PDF 온라인' },
+        docMeta: { issuedAfter: '12/1 이후', format: 'PDF 온라인', where: '유웨이어플라이(원서접수) 업로드' },
         univ: '경희대 온라인 서류 마감 (현찬)',
         short: '현찬 경희 서류',
         major: '현찬: 소프트웨어융합학과 (유웨이어플라이 업로드)',
@@ -2160,7 +2212,7 @@
         type: 'doc',
         who: 'bin',
         done: true,
-        docMeta: { issuedAfter: '11/9 이후', format: 'ZIP 업로드' },
+        docMeta: { issuedAfter: '11/9 이후', format: 'ZIP 업로드', where: '진학어플라이(원서접수) 업로드' },
         univ: '아주대 서류 제출 (현빈 제출 완료)',
         short: '현빈 아주 서류',
         major: '현빈: 기계공학부 (서류 제출 완료)',
@@ -2173,10 +2225,10 @@
         time: '~18:00 서류 마감',
         type: 'doc',
         who: 'chan',
-        docMeta: { issuedAfter: '11/9 이후', format: 'ZIP(수험번호9자리)' },
+        docMeta: { issuedAfter: '11/9 이후', format: 'ZIP(수험번호9자리)', where: '진학어플라이 업로드' },
         univ: '아주대 서류 제출 마감 (현찬)',
         short: '현찬 아주 서류',
-        major: '현찬: 미래모빌리티학과 (원서접수 사이트 업로드)',
+        major: '현찬: 미래모빌리티학과 (진학어플라이 업로드)',
         note: '11/9 이후 발급 서류 PDF 스캔 → "수험번호9자리.zip" 업로드! 미제출 시 예비번호 없이 불합격(환불 불가).',
         checks: ['현찬 ZIP 업로드 완료', '12/17 도착 확인']
       },
@@ -2187,7 +2239,7 @@
         type: 'doc',
         who: 'both',
         linkedResultId: 'res-konkuk',
-        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF + 학계서', essay: '학계서 2문항 (1,500자 + 800자) · 발표 후 이틀 컷' },
+        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF + 학계서', where: '원서접수 사이트 업로드', essay: '학계서 2문항 (1,500자 + 800자) · 발표 후 이틀 컷' },
         univ: '건국대 서류 제출·학업계획서 마감 (1단계 합격자)',
         short: '건국 서류',
         major: '1/5(화) 14:00 1단계 합격자만 제출 (1/5~7 17시)',
@@ -2201,11 +2253,11 @@
         type: 'doc',
         who: 'both',
         linkedResultId: 'res-hongik',
-        docMeta: { issuedAfter: '숭실 12/9 이후', format: '홍익 등기 / 숭실 온라인' },
+        docMeta: { issuedAfter: '숭실 12/9 이후', format: '홍익 등기 / 숭실 온라인', where: '홍익: 서울 마포구 와우산로 94 홍문관 1층 입학관리본부 · 숭실: 원서접수 사이트' },
         univ: '홍익대(우편)·숭실대(온라인) 서류 마감',
         short: '홍익·숭실 서류',
         major: '홍익: 1/7 1단계 대상자(1/8~12 등기우편) / 숭실: 1/8 1단계 합격자(~18시 온라인)',
-        note: '홍익대는 1/12 소인 등기우편만 인정(방문·택배 불가). 숭실대는 12/9 이후 발급분만 인정.',
+        note: '홍익대 주소: (우 04066) 서울 마포구 와우산로 94 홍익대학교 홍문관 1층 입학관리본부 (각 장 우측 상단 수험번호·성명·모집단위 기재, 1/12 소인 등기만 인정·방문/택배 불가). 숭실대는 원서접수 사이트 업로드(12/9 이후 발급분).',
         checks: ['현찬 서류(1차 시)', '현빈 서류(1차 시)']
       },
       {
@@ -2215,7 +2267,7 @@
         type: 'doc',
         who: 'chan',
         linkedResultId: 'res-dankook',
-        docMeta: { issuedAfter: '1단계 합격자', format: '온라인 업로드' },
+        docMeta: { issuedAfter: '1단계 합격자', format: '온라인 업로드', where: '원서접수 사이트 업로드' },
         univ: '단국대 죽전 서류 마감 (1단계 합격자)',
         short: '단국 서류',
         major: '현찬: 1/8(금) 18:00 1단계 합격자만 제출 (1/11~12 18시 온라인)',
@@ -2229,7 +2281,7 @@
         type: 'doc',
         who: 'both',
         linkedResultId: 'res-kookmin',
-        docMeta: { issuedAfter: '2027.1 이후', format: 'PDF 1개 병합' },
+        docMeta: { issuedAfter: '2027.1 이후', format: 'PDF 1개 병합', where: '유웨이어플라이 업로드' },
         univ: '국민대 서류 제출 마감 (1단계 합격자)',
         short: '국민 서류',
         major: '1/8(금) 14:00 1단계 합격자만 제출 (1/8~13 17시)',
@@ -2243,7 +2295,7 @@
         type: 'doc',
         who: 'both',
         linkedResultId: 'res-hanyang',
-        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF 1개 + 학계서', essay: '학계서 1문항 · 발표 후 이틀 컷 (초안 권장)' },
+        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF 1개 + 학계서', where: '원서접수 사이트 업로드', essay: '학계서 1문항 · 발표 후 이틀 컷 (초안 권장)' },
         univ: '한양대 서류·학계서 마감 (1단계 합격자)',
         short: '한양 서류',
         major: '1/13(수) 1단계 합격자만 제출 (1/13~15 17시 온라인)',
@@ -2257,7 +2309,7 @@
         type: 'doc',
         who: 'both',
         linkedResultId: 'res-cau',
-        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF(50MB) + 학계서', essay: '학계서 3문항 (각 800자) · 발표 다음 날 16시 컷!' },
+        docMeta: { issuedAfter: '1단계 합격자', format: 'PDF(50MB) + 학계서', where: '유웨이어플라이 업로드', essay: '학계서 3문항 (각 800자) · 발표 다음 날 16시 컷!' },
         univ: '중앙대 서류·학계서 마감 (1단계 합격자)',
         short: '중앙 서류',
         major: '1/15(금) 1단계 합격자만 제출 (1/15~16 16시 온라인)',
@@ -2270,7 +2322,7 @@
         time: '~16:00 서류 마감',
         type: 'doc',
         who: 'both',
-        docMeta: { issuedAfter: '전원 제출', format: 'ZIP(50MB)' },
+        docMeta: { issuedAfter: '전원 제출', format: 'ZIP(50MB)', where: '진학어플라이(원서접수) 업로드' },
         univ: '한국항공대 온라인 서류 마감 (전원)',
         short: '항공 서류',
         major: '1/8(금) ~ 1/19(화) 16:00 원서접수 시스템 업로드',
@@ -2283,7 +2335,7 @@
         time: '~13:00 서류 마감',
         type: 'doc',
         who: 'both',
-        docMeta: { issuedAfter: '12/2~ 오픈', format: '저용량 PDF 1개' },
+        docMeta: { issuedAfter: '12/2~ 오픈', format: '저용량 PDF 1개', where: '원서접수 사이트 업로드' },
         univ: '가천대 온라인 서류 마감 (전원)',
         short: '가천 서류',
         major: '12/2(수) ~ 1/22(금) 13:00 원서접수 사이트 업로드',
@@ -2514,24 +2566,35 @@
           .map((label, idx) => ({ label, idx }))
           .filter(it => isCheckVisibleForPerson(it.label));
         if (visibleChecks.length > 0) {
-          checksHtml = '<div class="check-row">';
-          visibleChecks.forEach(({ label, idx }) => {
+          const renderChkItem = ({ label, idx }, stripPrefix) => {
             const k = checkKey(ev.id, idx);
             const isChecked = localStorage.getItem(k) === '1';
+            const displayLabel = stripPrefix ? label.replace(/^(현찬|현빈)\s+/, '') : label;
             const pastMatch = label.match(/기출\s*(26|25|24)$/);
             const linkBtnHtml = pastMatch
               ? `<button type="button" class="chk-link-btn" data-past-ev="${ev.id}" data-year="${pastMatch[1]}" title="${pastMatch[1]}년 기출 링크 열기">↗</button>`
               : '';
-            checksHtml += `
+            return `
               <span class="chk-wrap">
                 <label class="chk-label ${isChecked ? 'checked' : ''}" data-key="${k}">
                   <input type="checkbox" ${isChecked ? 'checked' : ''} />
-                  <span>${label}</span>
+                  <span>${displayLabel}</span>
                 </label>${linkBtnHtml}
               </span>
             `;
-          });
-          checksHtml += '</div>';
+          };
+          const chanList = visibleChecks.filter(it => it.label.startsWith('현찬'));
+          const binList = visibleChecks.filter(it => it.label.startsWith('현빈'));
+          const etcList = visibleChecks.filter(it => !it.label.startsWith('현찬') && !it.label.startsWith('현빈'));
+          if (chanList.length > 0) {
+            checksHtml += `<div class="check-row check-group"><span class="check-who chan">현찬</span>${chanList.map(it => renderChkItem(it, true)).join('')}</div>`;
+          }
+          if (binList.length > 0) {
+            checksHtml += `<div class="check-row check-group"><span class="check-who bin">현빈</span>${binList.map(it => renderChkItem(it, true)).join('')}</div>`;
+          }
+          if (etcList.length > 0) {
+            checksHtml += `<div class="check-row">${etcList.map(it => renderChkItem(it, false)).join('')}</div>`;
+          }
         }
       }
 
@@ -2553,6 +2616,7 @@
           <div class="tl-meta">
             <span class="doc-badge">📅 발급 ${ev.docMeta.issuedAfter}</span>
             <span class="doc-badge">📎 ${ev.docMeta.format}</span>
+            ${ev.docMeta.where ? `<span class="doc-badge">📮 ${ev.docMeta.where}</span>` : ''}
             ${ev.docMeta.essay ? `<span class="doc-badge" style="background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border);">✍️ ${ev.docMeta.essay}</span>` : ''}
           </div>
         `;
@@ -2569,11 +2633,6 @@
         `;
       }
 
-      let mapHtml = '';
-      if (ev.location && !opts.inModal) {
-        mapHtml = `<button type="button" class="meta-link open-map-btn" style="border:1px solid var(--chan-border);cursor:pointer;">🗺️ 지도 보기</button>`;
-      }
-
       const prepNote = (ev.type === 'exam' && ev.who !== 'extra')
         ? '<div class="tl-note" style="margin-top:4px;">🎒 준비물: 수험표 · 실물 신분증 · 검정 볼펜/컴싸(고사장 안내 확인)</div>'
         : '';
@@ -2581,8 +2640,7 @@
       const metaHtml = `
         <div class="tl-meta">
           <span class="meta-chip">🕒 ${ev.time}</span>
-          ${ev.location ? `<span class="meta-chip">📍 ${ev.location}</span>` : ''}
-          ${mapHtml}
+          ${ev.location ? `<button type="button" class="meta-link open-map-btn" data-map-ev="${ev.id}" style="border:1px solid var(--chan-border);cursor:pointer;text-align:left;">📍 ${ev.location} ↗</button>` : ''}
         </div>
       `;
 
@@ -2667,11 +2725,17 @@
 
       const mapBtn = card.querySelector('.open-map-btn');
       if (mapBtn) {
-        mapBtn.addEventListener('click', () => {
-          state.selectedDate = ev.date;
-          state.expandedTimeline.add(ev.id);
-          renderDetail();
-          document.getElementById('detailModal').classList.remove('hidden');
+        mapBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const evId = mapBtn.dataset.mapEv;
+          const modal = document.getElementById('mapModal');
+          const title = document.getElementById('mapModalTitle');
+          if (!modal) return;
+          if (title) title.textContent = `${ev.univ} 지도`;
+          modal.querySelectorAll('.map-link-row').forEach(row => {
+            row.classList.toggle('hidden', row.dataset.mapEv !== evId);
+          });
+          modal.classList.remove('hidden');
         });
       }
 
@@ -3638,6 +3702,14 @@
 
     document.getElementById('pastModal').addEventListener('click', () => {
       document.getElementById('pastModal').classList.add('hidden');
+    });
+
+    document.getElementById('closeMapModal').addEventListener('click', () => {
+      document.getElementById('mapModal').classList.add('hidden');
+    });
+
+    document.getElementById('mapModal').addEventListener('click', () => {
+      document.getElementById('mapModal').classList.add('hidden');
     });
 
     document.querySelectorAll('#univChips .sum-pill').forEach(btn => {
