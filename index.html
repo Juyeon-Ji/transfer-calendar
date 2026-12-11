@@ -744,6 +744,10 @@
       gap: 4px;
     }
 
+    .tl-date-group + .tl-date-group {
+      margin-top: 10px;
+    }
+
     .tl-date-header {
       display: flex;
       align-items: center;
@@ -3691,7 +3695,7 @@
         return `
           <div class="tl-date-group">
             <div class="tl-date-header">
-              <span>📅 ${g.dayKey}</span>
+              <span class="tl-day">📅 ${g.dayKey}</span>
               ${badgeHtml}
             </div>
             <div class="univ-list">${g.items.map(cardHtml).join('')}</div>
