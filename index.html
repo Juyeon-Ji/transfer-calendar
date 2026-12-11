@@ -2499,7 +2499,9 @@
         numRow.innerHTML = `<span>${d}</span>` + (dateStr === TODAY ? '<span class="today-tag">오늘</span>' : '');
         cell.appendChild(numRow);
 
-        const dayEvents = evs.filter(e => e.date === dateStr);
+        const dayEvents = evs
+          .filter(e => e.date === dateStr)
+          .sort((a, b) => Number(isEventDone(a)) - Number(isEventDone(b)));
         dayEvents.forEach(ev => {
           const pill = document.createElement('div');
           const done = isEventDone(ev);
@@ -2767,7 +2769,9 @@
       const dday = ddayLabel(state.selectedDate);
       titleEl.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><span>${mmdd} 일정</span><span class="tl-dday ${dday === 'D-Day' ? 'today' : ''}">${dday}</span></span>`;
 
-      const evs = visibleEvents().filter(e => e.date === state.selectedDate);
+      const evs = visibleEvents()
+        .filter(e => e.date === state.selectedDate)
+        .sort((a, b) => Number(isEventDone(a)) - Number(isEventDone(b)));
       listEl.innerHTML = '';
       if (evs.length === 0) {
         listEl.innerHTML = '<div class="empty-msg">이 날짜에는 등록된 편입 마감/시험 일정이 없습니다.</div>';
@@ -2814,7 +2818,9 @@
       el.innerHTML = '';
       const sorted = visibleEvents().slice().sort((a, b) => a.date.localeCompare(b.date));
       const upcoming = sorted.filter(e => e.date >= TODAY && !isEventDone(e));
-      const archived = sorted.filter(e => e.date < TODAY || isEventDone(e));
+      const archived = sorted
+        .filter(e => e.date < TODAY || isEventDone(e))
+        .sort((a, b) => (Number(isEventDone(a)) - Number(isEventDone(b))) || a.date.localeCompare(b.date));
 
       if (upcoming.length === 0 && archived.length === 0) {
         el.innerHTML = '<div class="empty-msg">해당 조건의 일정이 없습니다.</div>';
