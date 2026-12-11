@@ -3561,7 +3561,11 @@
         if (isAppliedByPerson(u)) {
           const dk = extractExamDayKey(u.examDate);
           if (!appliedByDay[dk]) appliedByDay[dk] = [];
-          appliedByDay[dk].push(u.name.replace(' 서울', '').replace(' 죽전', '').replace(' 국제', ''));
+          const shortName = u.name.replace(' 서울', '').replace(' 죽전', '').replace(' 국제', '');
+          const whoSuffix = state.person === 'all'
+            ? (u.applied === 'both' ? '(찬·빈)' : u.applied === 'chan' ? '(찬)' : '(빈)')
+            : '';
+          appliedByDay[dk].push(`${shortName}${whoSuffix}`);
         }
       });
 
@@ -3675,9 +3679,10 @@
 
       const groupedHtml = groups.map(g => {
         const appliedNames = appliedByDay[g.dayKey] || [];
+        const whoLabel = state.person === 'chan' ? '현찬 기지원' : state.person === 'bin' ? '현빈 기지원' : '기지원';
         let badgeHtml = '';
         if (appliedNames.length > 0 && (f === 'unapplied' || f === 'open')) {
-          badgeHtml = `<span class="univ-tag warn">⚠️ 기지원: ${appliedNames.join('·')}</span>`;
+          badgeHtml = `<span class="univ-tag warn">⚠️ ${whoLabel}: ${appliedNames.join('·')}</span>`;
         } else if (g.items.length >= 2) {
           badgeHtml = `<span class="univ-tag warn">${g.items.length}곳 동시일</span>`;
         } else if (appliedNames.length === 0 && f !== 'applied') {
