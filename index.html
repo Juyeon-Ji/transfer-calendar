@@ -3541,30 +3541,29 @@
         return true;
       });
 
-      const recRank = (u) => {
-        if (isAppliedByPerson(u)) return 1;
-        if (u.rec === 'rec') return 0;
-        if (u.rec === 'warn') return 3;
-        return 2;
-      };
-
-      let combined;
-      if (f === 'applied') {
-        combined = [...filtered].sort((a, b) => parseExamSortKey(a.examDate) - parseExamSortKey(b.examDate));
-      } else {
-        const openList = filtered
-          .filter(u => u.status === 'open' || u.status === 'soon')
-          .sort((a, b) => recRank(a) - recRank(b) || parseExamSortKey(a.examDate) - parseExamSortKey(b.examDate));
-        const closedList = filtered
-          .filter(u => u.status === 'closed')
-          .sort((a, b) => parseExamSortKey(a.examDate) - parseExamSortKey(b.examDate));
-        combined = [...openList, ...closedList];
-      }
+      const combined = [...filtered].sort((a, b) => parseExamSortKey(a.examDate) - parseExamSortKey(b.examDate));
 
       if (combined.length === 0) {
         container.innerHTML = '<div class="empty-msg">해당 조건의 대학이 없습니다.</div>';
         return;
       }
+
+      const extractExamDayKey = (examDate) => {
+        const m = examDate.match(/(\d{2}\/\d{2}\([^)]+\))/);
+        if (m) return m[1];
+        const m2 = examDate.match(/(\d{2}\/\d{2})/);
+        if (m2) return m2[1];
+        return '기타 전형(서류·면접)';
+      };
+
+      const appliedByDay = {};
+      ALL_UNIVERSITIES.forEach(u => {
+        if (isAppliedByPerson(u)) {
+          const dk = extractExamDayKey(u.examDate);
+          if (!appliedByDay[dk]) appliedByDay[dk] = [];
+          appliedByDay[dk].push(u.name.replace(' 서울', '').replace(' 죽전', '').replace(' 국제', ''));
+        }
+      });
 
       function cardHtml(u) {
         const statusCls = u.status === 'open' ? 'open' : u.status === 'soon' ? 'soon' : 'closed';
@@ -3663,14 +3662,46 @@
         `;
       }
 
-      const sortHint = f === 'applied' ? `${combined.length}곳 · 시험일순` : `${combined.length}곳`;
+      const groups = [];
+      const groupMap = {};
+      combined.forEach(u => {
+        const dk = extractExamDayKey(u.examDate);
+        if (!groupMap[dk]) {
+          groupMap[dk] = { dayKey: dk, items: [] };
+          groups.push(groupMap[dk]);
+        }
+        groupMap[dk].items.push(u);
+      });
+
+      const groupedHtml = groups.map(g => {
+        const appliedNames = appliedByDay[g.dayKey] || [];
+        let badgeHtml = '';
+        if (appliedNames.length > 0 && (f === 'unapplied' || f === 'open')) {
+          badgeHtml = `<span class="univ-tag warn">⚠️ 기지원: ${appliedNames.join('·')}</span>`;
+        } else if (g.items.length >= 2) {
+          badgeHtml = `<span class="univ-tag warn">${g.items.length}곳 동시일</span>`;
+        } else if (appliedNames.length === 0 && f !== 'applied') {
+          badgeHtml = `<span class="univ-tag rec">단독일</span>`;
+        }
+        return `
+          <div class="tl-date-group">
+            <div class="tl-date-header">
+              <span>📅 ${g.dayKey}</span>
+              ${badgeHtml}
+            </div>
+            <div class="univ-list">${g.items.map(cardHtml).join('')}</div>
+          </div>
+        `;
+      }).join('');
+
+      const sortHint = `${combined.length}곳 · 시험일순`;
       const allOpen = state.univExpandAll || combined.every(u => state.expandedUnivs.has(u.name));
       container.innerHTML = `
         <div class="univ-list-bar">
           <span>${sortHint}</span>
           <button class="univ-expand-all-btn" type="button" id="toggleAllUnivBtn">${allOpen ? '모두 접기' : '모두 펼치기'}</button>
         </div>
-        <div class="univ-list">${combined.map(cardHtml).join('')}</div>
+        ${groupedHtml}
       `;
 
       const toggleAllBtn = document.getElementById('toggleAllUnivBtn');
