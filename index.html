@@ -771,6 +771,18 @@
       display: block;
     }
 
+    .tl-item.is-chan {
+      border-left: 3px solid var(--chan);
+    }
+
+    .tl-item.is-bin {
+      border-left: 3px solid var(--bin);
+    }
+
+    .tl-item.is-both {
+      border-left: 3px solid var(--both);
+    }
+
     .tl-item.is-deadline {
       border-left: 3px solid var(--urgent);
     }
@@ -2452,6 +2464,7 @@
       if (isExpanded) card.classList.add('is-expanded');
       if (ev.type === 'deadline' || ev.type === 'doc') card.classList.add('is-deadline');
       if (ev.type === 'result') card.classList.add('is-result');
+      if (ev.type === 'exam' && (ev.who === 'chan' || ev.who === 'bin' || ev.who === 'both')) card.classList.add('is-' + ev.who);
       if (ev.who === 'extra') card.classList.add('is-extra');
       if (done) card.classList.add('is-done');
       if (ev.date < TODAY) card.classList.add('is-past');
