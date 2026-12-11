@@ -1888,11 +1888,12 @@
         time: '~18:00 마감',
         type: 'deadline',
         who: 'chan',
-        univ: '인하대 원서 마감',
-        short: '인하 마감',
-        major: '찬 추가 검토 후보 (반도체시스템 10·공과계열 12)',
-        note: '오늘(12/11) 18:00 마감. 2단계 전적대 30% 반영(점수 차 최대 3점 수준).',
-        checks: ['찬 접수 완료']
+        done: true,
+        univ: '인하대 원서 마감 (찬 접수 완료)',
+        short: '찬 인하',
+        major: '찬: 반도체시스템공학과 (접수·결제 완료)',
+        note: '12/11 찬 추가 원서접수·결제 완료! (총 12곳)',
+        checks: []
       },
       {
         id: 'dl-ajou-bin',
@@ -2089,10 +2090,10 @@
         location: '인천 미추홀구 인하로 100 (인하대 용현캠퍼스)',
         type: 'exam',
         who: 'chan',
-        univ: '인하대 필기시험',
+        univ: '인하대 필기시험 (찬)',
         short: '인하 15시',
-        major: '찬 추가 검토 후보 (반도체시스템 10·공과계열 12)',
-        note: '오후 3시 시험. 원서 마감 12/11(금) 18:00.',
+        major: '찬: 반도체시스템공학과 (일반 10명)',
+        note: '오후 3시 시험. 원서접수 완료(12/11).',
         checks: ['수험표·시험장 확인']
       },
       {
@@ -2297,12 +2298,13 @@
         time: '~17:00 서류 마감',
         type: 'doc',
         who: 'chan',
+        done: true,
         docMeta: { issuedAfter: '12/1 이후', format: 'PDF 온라인', where: '유웨이어플라이(원서접수) 업로드' },
-        univ: '경희대 온라인 서류 마감 (찬)',
+        univ: '경희대 온라인 서류 (찬 제출 완료)',
         short: '찬 경희 서류',
-        major: '찬: 소프트웨어융합학과 (유웨이어플라이 업로드)',
-        note: '지원자 전원 필수! 전적대 수료/졸업예정증명서(12/1 이후 발급) + 토익 성적표 업로드. 미제출 시 전형대상 제외(환불 불가).',
-        checks: ['찬 업로드 완료']
+        major: '찬: 소프트웨어융합학과 (유웨이어플라이 업로드 완료)',
+        note: '12/11 찬 서류 제출 완료!',
+        checks: []
       },
       {
         id: 'doc-ajou-bin',
@@ -3047,7 +3049,7 @@
     const ROSTERS = {
       chan: {
         name: '찬',
-        meta: '11곳 지원 완료 (+인하 검토)',
+        meta: '12곳 지원 완료',
         color: 'var(--chan)',
         items: [
           { univ: '한국항공대', major: 'AI융합대학', date: '12/12 10:00', status: '접수·결제 완료', badge: 'done' },
@@ -3061,7 +3063,7 @@
           { univ: '한양대 서울', major: '컴퓨터소프트웨어학부', date: '01/09 14:10', status: '접수 완료', badge: 'done' },
           { univ: '중앙대 서울', major: '소프트웨어학부', date: '01/10 14:00', status: '접수 완료', badge: 'done' },
           { univ: '아주대', major: '미래모빌리티학과', date: '01/11 10:00', status: '접수 완료 (12/15 18시 서류)', badge: 'done' },
-          { univ: '인하대', major: '추가 검토 중', date: '01/08 15:00', status: '12/11 18시 마감', badge: 'pending' }
+          { univ: '인하대', major: '반도체시스템공학과 (10명)', date: '01/08 15:00', status: '접수·결제 완료', badge: 'done' }
         ]
       },
       bin: {
@@ -3159,18 +3161,21 @@
       // 접수 중·예정 (10곳)
       {
         name: '인하대',
-        status: 'open',
-        statusText: '12/11 18시 마감',
+        status: 'closed',
+        statusText: '접수 완료',
         apply: '12/07 ~ 12/11 18:00',
         examDate: '01/08(금) 15:00',
         method: '수학+영어(70%) + 전적대(30%)',
         fee: 70000,
         feeNote: '1차 5만+2차 2만, 탈락 시 2만 환불',
-        applied: 'none',
+        applied: 'chan',
+        chanMajor: '반도체시스템공학과 (일반 10명)',
+        chanStatus: '접수·결제 완료',
+        chanStatCls: 'done',
         rec: 'rec',
         recText: '추천',
         overlap: '',
-        advice: '찬 검토 중(오늘 18시 마감). 추천: 반도체시스템(10)·공과계열(12)·AI(5). 컴공(2)은 비추. 1/8 서울과기대와 동시일.'
+        advice: '찬 추가 지원 완료! 1단계 100% 필기 후 2단계 전적대 30% 반영.'
       },
       {
         name: '아주대',
