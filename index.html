@@ -951,6 +951,36 @@
       font-weight: 600;
     }
 
+    .chk-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chk-link-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 10.5px;
+      line-height: 1.1;
+      padding: 2px 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chk-link-btn:hover {
+      border-color: var(--chan);
+      color: var(--chan);
+    }
+
+    .meta-link.is-focus-year {
+      border-color: var(--chan);
+      background: var(--chan-bg);
+      color: var(--chan);
+      font-weight: 700;
+    }
+
     .empty-msg {
       color: var(--text-3);
       font-size: 13px;
@@ -2488,11 +2518,17 @@
           visibleChecks.forEach(({ label, idx }) => {
             const k = checkKey(ev.id, idx);
             const isChecked = localStorage.getItem(k) === '1';
+            const pastMatch = label.match(/기출\s*(26|25|24)$/);
+            const linkBtnHtml = pastMatch
+              ? `<button type="button" class="chk-link-btn" data-past-ev="${ev.id}" data-year="${pastMatch[1]}" title="${pastMatch[1]}년 기출 링크 열기">↗</button>`
+              : '';
             checksHtml += `
-              <label class="chk-label ${isChecked ? 'checked' : ''}" data-key="${k}">
-                <input type="checkbox" ${isChecked ? 'checked' : ''} />
-                <span>${label}</span>
-              </label>
+              <span class="chk-wrap">
+                <label class="chk-label ${isChecked ? 'checked' : ''}" data-key="${k}">
+                  <input type="checkbox" ${isChecked ? 'checked' : ''} />
+                  <span>${label}</span>
+                </label>${linkBtnHtml}
+              </span>
             `;
           });
           checksHtml += '</div>';
@@ -2596,20 +2632,38 @@
         });
       }
 
+      const openPastModalFor = (evId, focusYear) => {
+        const modal = document.getElementById('pastModal');
+        const title = document.getElementById('pastTitle');
+        if (!modal) return;
+        if (title) title.textContent = `${ev.univ} 기출문제`;
+        modal.querySelectorAll('.map-link-row').forEach(row => {
+          const match = row.dataset.pastEv === evId;
+          row.classList.toggle('hidden', !match);
+          if (match) {
+            row.querySelectorAll('.meta-link').forEach(a => {
+              const isYear = focusYear && a.textContent.trim().startsWith(focusYear);
+              a.classList.toggle('is-focus-year', Boolean(isYear));
+            });
+          }
+        });
+        modal.classList.remove('hidden');
+      };
+
       const pastBtn = card.querySelector('.open-past-btn');
       if (pastBtn) {
         pastBtn.addEventListener('click', () => {
-          const evId = pastBtn.dataset.pastEv;
-          const modal = document.getElementById('pastModal');
-          const title = document.getElementById('pastTitle');
-          if (!modal) return;
-          if (title) title.textContent = `${ev.univ} 기출문제`;
-          modal.querySelectorAll('.map-link-row').forEach(row => {
-            row.classList.toggle('hidden', row.dataset.pastEv !== evId);
-          });
-          modal.classList.remove('hidden');
+          openPastModalFor(pastBtn.dataset.pastEv, null);
         });
       }
+
+      card.querySelectorAll('.chk-link-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openPastModalFor(btn.dataset.pastEv, btn.dataset.year);
+        });
+      });
 
       const mapBtn = card.querySelector('.open-map-btn');
       if (mapBtn) {
