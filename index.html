@@ -3216,10 +3216,11 @@
         examDate: '01/09(토) 10:00',
         method: '영어 30 + 수학 20 (90%) + 전적대(10%)',
         applied: 'none',
+        allowParallel: true,
         rec: 'warn',
-        recText: '1/9 한양대 겹침',
-        overlap: '01/09 한양대(14:10) 겹침',
-        advice: '둘 다 1/9 한양대 이미 접수 완료. 서강대(10~12시) 후 한양대(13:30 입실) 이동이 빠듯해 비권장.'
+        recText: '병행 가능',
+        overlap: '01/09 한양대(14:10) 동시일',
+        advice: '12시 종료 후 2호선 직통 30분이면 한양대 입실 가능. 추천: 전자공(10)·기계공(8)·화공생명(7).'
       },
       {
         name: '성균관대',
@@ -3242,10 +3243,11 @@
         examDate: '01/10(일) 10:00',
         method: '1차 영어 40+수학 60 → 2차 전적대 30%',
         applied: 'none',
+        allowParallel: true,
         rec: 'warn',
-        recText: '1/10 중앙대 겹침',
-        overlap: '01/10 중앙대(13시 입실) 겹침',
-        advice: '둘 다 1/10 중앙대 접수 완료. 충무로→흑석동 70~80분 이동으로 지각 위험 커 사실상 지원 비권장(중앙대 집중).'
+        recText: '이동 빠듯',
+        overlap: '01/10 중앙대(13시 입실) 동시일',
+        advice: '11:30 종료 후 중앙대(13시 입실) 바로 이동 필요(체력·컨디션 주의). 추천: 컴퓨터·AI(29)·기계로봇에너지(20)·시스템반도체(7).'
       },
       {
         name: '상명대 서울',
@@ -3590,7 +3592,7 @@
         const isExpanded = state.univExpandAll || state.expandedUnivs.has(u.name);
         const dk = extractExamDayKey(u.examDate);
         const appliedSameDay = (appliedByDay[dk] || []).filter(n => n !== u.name);
-        const isConflictBlocked = !isAppliedByPerson(u) && appliedSameDay.length > 0;
+        const isConflictBlocked = !isAppliedByPerson(u) && appliedSameDay.length > 0 && !u.allowParallel;
 
         let rightBadge = '';
         if (isConflictBlocked) {
