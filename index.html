@@ -1354,6 +1354,17 @@
       opacity: 0.9;
     }
 
+    .univ-card.is-blocked {
+      background: var(--surface-2);
+      opacity: 0.56;
+      box-shadow: none;
+    }
+
+    .univ-card.is-blocked .univ-name {
+      text-decoration: line-through;
+      color: var(--text-3);
+    }
+
     .univ-card-summary {
       cursor: pointer;
       display: flex;
@@ -3575,9 +3586,14 @@
         const statusCls = u.status === 'open' ? 'open' : u.status === 'soon' ? 'soon' : 'closed';
         const dotCls = getUnivDotClass(u);
         const isExpanded = state.univExpandAll || state.expandedUnivs.has(u.name);
+        const dk = extractExamDayKey(u.examDate);
+        const appliedSameDay = (appliedByDay[dk] || []).filter(n => n !== u.name);
+        const isConflictBlocked = !isAppliedByPerson(u) && appliedSameDay.length > 0;
 
         let rightBadge = '';
-        if (state.person === 'chan') {
+        if (isConflictBlocked) {
+          rightBadge = `<span class="univ-tag closed">지원 불가 (${appliedSameDay.join('·')} 겹침)</span>`;
+        } else if (state.person === 'chan') {
           if (u.chanStatus) {
             const cls = u.chanStatCls === 'pending' ? 'warn' : (u.chanStatus.includes('완료') ? 'rec' : 'chan');
             rightBadge = `<span class="univ-tag ${cls}">${u.chanStatus}</span>`;
@@ -3640,7 +3656,7 @@
           : '';
 
         return `
-          <div class="univ-card ${u.status === 'closed' ? 'is-closed' : ''} ${isExpanded ? 'is-expanded' : ''}" data-univ="${u.name}">
+          <div class="univ-card ${u.status === 'closed' ? 'is-closed' : ''} ${isConflictBlocked ? 'is-blocked' : ''} ${isExpanded ? 'is-expanded' : ''}" data-univ="${u.name}">
             <div class="univ-card-summary" role="button" tabindex="0">
               <div class="univ-card-top">
                 <div class="univ-name-row">
