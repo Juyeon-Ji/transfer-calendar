@@ -549,6 +549,7 @@
     .pill.extra { background: var(--extra-bg); color: var(--extra); border-color: var(--extra-border); border-style: dashed; }
     .pill.class { background: var(--acad-bg); color: var(--acad); border-color: var(--acad-border); }
     .pill.class.is-off { background: var(--surface-2); color: var(--text-3); border-color: var(--border); border-style: dashed; font-weight: 500; }
+    .pill.class.is-regular { background: var(--surface); color: var(--acad); border-color: var(--acad-border); }
 
     .tl-meta {
       display: flex;
@@ -820,6 +821,10 @@
       border-left: 3px dashed var(--text-3);
     }
 
+    .tl-item.is-class.is-class-regular {
+      border-left-color: var(--acad-border);
+    }
+
     .tl-date {
       font-family: 'JetBrains Mono', monospace;
       display: flex;
@@ -913,6 +918,7 @@
     .tag.extra { background: var(--extra-bg); color: var(--extra); border-color: var(--extra-border); }
     .tag.class { background: var(--acad-bg); color: var(--acad); border-color: var(--acad-border); }
     .tag.class-off { background: var(--surface-2); color: var(--text-3); border-color: var(--border); border-style: dashed; }
+    .tag.class-regular { background: var(--surface); color: var(--acad); border-color: var(--acad-border); }
 
     .tl-major {
       font-size: 11.5px;
@@ -1673,7 +1679,7 @@
           <div class="days" id="cal-2026-12"></div>
         </div>
         <div class="cal-card">
-          <div class="cal-month">2027년 1월 <span>후반기 시험 · 학원 보강</span></div>
+          <div class="cal-month">2027년 1월 <span>후반기 시험 · 학원 정기 수업·보강</span></div>
           <div class="weekdays">
             <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
           </div>
@@ -1818,6 +1824,21 @@
 
   <script>
     const TODAY = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+    // 정규 수업: 영수통합(황) 매주 토·일 10:00~14:00
+    // 변동분(12/13·12/19 휴강, 12/20 18:00~22:00, 12/27·1/3 보강)은 EVENTS에 따로 등록되어 있어 이 목록에서 뺐다.
+    const REGULAR_CLASS_DAYS = [
+      ['2026-12-26', '찬 단국대(죽전) 필기고사(10:30/15:30)와 겹칩니다. 응시하면 시험 일정이 우선입니다.'],
+      ['2027-01-02', '세종대·성균관대(추가 후보) 시험(09:00/13:00)과 겹칩니다. 응시하면 시험 일정이 우선입니다.'],
+      ['2027-01-09', '한양대 필기고사(찬·빈 14:10, 서강대 추가 후보 10:00)와 겹칩니다. 응시하면 시험 일정이 우선입니다.'],
+      ['2027-01-10', '빈 동국대(10:00)·찬·빈 중앙대(14:00) 필기고사와 겹칩니다. 응시하면 시험 일정이 우선입니다.'],
+      ['2027-01-16', ''],
+      ['2027-01-17', ''],
+      ['2027-01-23', ''],
+      ['2027-01-24', ''],
+      ['2027-01-30', ''],
+      ['2027-01-31', '']
+    ];
 
     // Events data
     const EVENTS = [
@@ -2528,7 +2549,22 @@
         major: '12/19(토) 휴강분 보강',
         note: '12/19(토) 휴강분을 이 날 오전에 보강합니다. 1월 첫 주말 수업이라 새해 첫 일정으로 잡아 두세요.',
         checks: []
-      }
+      },
+
+      // 정규 수업 — 영수통합(황) 매주 토·일 10:00~14:00 (변동분은 위 cls-* 항목)
+      ...REGULAR_CLASS_DAYS.map(([date, note]) => ({
+        id: `cls-reg-${date.slice(2).replace(/-/g, '')}`,
+        date,
+        time: '10:00~14:00',
+        type: 'class',
+        classKind: 'regular',
+        who: 'both',
+        univ: '학원 정규 수업 · 영수통합(황)',
+        short: '학원 수업',
+        major: '찬·빈 공통 · 매주 토·일 10:00~14:00',
+        note: note || '매주 토·일 10:00~14:00 정규 수업입니다. 휴강·보강·시간 변경 주간은 변동 일정으로 따로 표시됩니다.',
+        checks: []
+      }))
     ];
 
     let state = {
@@ -2700,7 +2736,7 @@
           if (ev.who === 'extra') dotsHtml += '<span class="p-dot extra" title="관심 후보"></span>';
           dotsHtml += '</span>';
 
-          pill.className = `pill ${pillClass(ev)} ${ev.type === 'exam' ? 'is-exam' : ''} ${ev.type === 'class' && ev.classKind === 'off' ? 'is-off' : ''} ${done ? 'is-done' : ''}`;
+          pill.className = `pill ${pillClass(ev)} ${ev.type === 'exam' ? 'is-exam' : ''} ${ev.type === 'class' && ev.classKind === 'off' ? 'is-off' : ''} ${ev.type === 'class' && ev.classKind === 'regular' ? 'is-regular' : ''} ${done ? 'is-done' : ''}`;
           pill.innerHTML = `<div class="pill-head">${dotsHtml}<span>${icon}</span></div><div>${ev.short}</div>`;
           cell.appendChild(pill);
         });
@@ -2740,6 +2776,7 @@
       if (ev.type === 'class') {
         card.classList.add('is-class');
         if (ev.classKind === 'off') card.classList.add('is-class-off');
+        if (ev.classKind === 'regular') card.classList.add('is-class-regular');
       }
       if (ev.who === 'extra') card.classList.add('is-extra');
       if (done) card.classList.add('is-done');
@@ -2796,6 +2833,8 @@
       const typeTag = ev.type === 'class'
         ? (ev.classKind === 'off'
           ? '<span class="tag class-off">🚫 학원 휴강</span>'
+          : ev.classKind === 'regular'
+          ? '<span class="tag class-regular">📚 정규 수업</span>'
           : ev.classKind === 'makeup'
           ? '<span class="tag class">🔁 보강 수업</span>'
           : '<span class="tag class">🕘 시간 변경</span>')
