@@ -2835,6 +2835,7 @@
 
       function getGuideKeysForEvent(ev) {
         const keys = [];
+        if (ev.type === 'class') return keys;
         const text = `${ev.univ || ''} ${ev.major || ''}`;
         const mapList = [
           ['경희대', '경희대 국제'],
