@@ -527,6 +527,10 @@
         width: 4.5px;
         height: 4.5px;
       }
+      /* 좁은 화면에서는 필터 칩의 숫자를 생략해 칩 폭을 줄인다 (넓은 화면에서는 그대로 표시) */
+      .sum-pill .sum-num {
+        display: none;
+      }
     }
 
     .pill.chan { background: var(--chan-bg); color: var(--chan); border-color: var(--chan-border); }
@@ -673,6 +677,10 @@
       background: var(--surface);
       color: var(--text);
       box-shadow: var(--shadow);
+    }
+
+    .sum-pill .sum-num {
+      font-variant-numeric: tabular-nums;
     }
 
     @media (max-width: 420px) {
@@ -3718,7 +3726,7 @@
       };
       chipsEl.querySelectorAll('.sum-pill').forEach(btn => {
         const key = btn.dataset.ufilter;
-        if (labels[key]) btn.textContent = `${labels[key]}${counts[key]}`;
+        if (labels[key]) btn.innerHTML = `${labels[key]}<span class="sum-num">${counts[key]}</span>`;
       });
     }
 
@@ -4058,15 +4066,15 @@
       const clsCnt = evs.filter(e => e.type === 'class').length;
 
       const items = [
-        { key: 'all', label: `전체 ${evs.length}` },
-        { key: 'doc', label: `📄서류 ${docCnt}` },
-        { key: 'exam', label: `✏️시험 ${examCnt}` },
-        { key: 'result', label: `📢발표 ${resCnt}` },
-        { key: 'class', label: `📚학원 ${clsCnt}` }
+        { key: 'all', label: '전체', count: evs.length },
+        { key: 'doc', label: '📄서류', count: docCnt },
+        { key: 'exam', label: '✏️시험', count: examCnt },
+        { key: 'result', label: '📢발표', count: resCnt },
+        { key: 'class', label: '📚학원', count: clsCnt }
       ];
 
       el.innerHTML = items.map(it =>
-        `<button type="button" class="sum-pill ${state.typeFilter === it.key ? 'active' : ''}" data-type="${it.key}">${it.label}</button>`
+        `<button type="button" class="sum-pill ${state.typeFilter === it.key ? 'active' : ''}" data-type="${it.key}">${it.label}<span class="sum-num">${it.count}</span></button>`
       ).join('');
 
       el.querySelectorAll('.sum-pill').forEach(btn => {
