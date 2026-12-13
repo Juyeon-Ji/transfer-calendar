@@ -2326,12 +2326,13 @@
         time: '~18:00 서류 마감',
         type: 'doc',
         who: 'chan',
+        done: true,
         docMeta: { issuedAfter: '11/9 이후', format: 'ZIP(수험번호9자리)', where: '진학어플라이 업로드' },
-        univ: '아주대 서류 제출 마감 (찬)',
+        univ: '아주대 서류 제출 (찬 제출 완료)',
         short: '찬 아주 서류',
-        major: '찬: 미래모빌리티학과 (진학어플라이 업로드)',
-        note: '11/9 이후 발급 서류 PDF 스캔 → "수험번호9자리.zip" 업로드! 미제출 시 예비번호 없이 불합격(환불 불가).',
-        checks: ['찬 ZIP 업로드 완료', '12/17 도착 확인']
+        major: '찬: 미래모빌리티학과 (서류 제출 완료)',
+        note: '찬 아주대 서류(수험번호9자리.zip) 제출 완료! (12/17 도착 확인만 체크)',
+        checks: ['12/17 도착 확인']
       },
       {
         id: 'doc-konkuk',
@@ -3062,7 +3063,7 @@
           { univ: '숭실대', major: '컴퓨터학부', date: '01/05 10:00', status: '접수 완료', badge: 'done' },
           { univ: '한양대 서울', major: '컴퓨터소프트웨어학부', date: '01/09 14:10', status: '접수 완료', badge: 'done' },
           { univ: '중앙대 서울', major: '소프트웨어학부', date: '01/10 14:00', status: '접수 완료', badge: 'done' },
-          { univ: '아주대', major: '미래모빌리티학과', date: '01/11 10:00', status: '접수 완료 (12/15 18시 서류)', badge: 'done' },
+          { univ: '아주대', major: '미래모빌리티학과', date: '01/11 10:00', status: '결제·서류 완료', badge: 'done' },
           { univ: '인하대', major: '반도체시스템공학과 (10명)', date: '01/08 15:00', status: '접수·결제 완료', badge: 'done' }
         ]
       },
@@ -3187,8 +3188,8 @@
         fee: 70000,
         applied: 'both',
         chanMajor: '미래모빌리티공학과 (일반 8명)',
-        chanStatus: '서류 ~12/15 18시',
-        chanStatCls: 'pending',
+        chanStatus: '접수·서류 완료',
+        chanStatCls: 'done',
         binMajor: '기계공학과 (일반 4명)',
         binStatus: '접수·서류 완료',
         rec: 'rec',
