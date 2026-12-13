@@ -38,6 +38,9 @@
       --result: #b45309;
       --result-bg: #fffbeb;
       --result-border: #fcd34d;
+      --acad: #0f766e;
+      --acad-bg: #f0fdfa;
+      --acad-border: #99f6e4;
       --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
       --radius: 14px;
     }
@@ -75,6 +78,9 @@
         --result: #fbbf24;
         --result-bg: rgba(217, 119, 6, 0.16);
         --result-border: rgba(251, 191, 36, 0.35);
+        --acad: #5eead4;
+        --acad-bg: rgba(13, 148, 136, 0.16);
+        --acad-border: rgba(94, 234, 212, 0.35);
         --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
       }
     }
@@ -541,6 +547,8 @@
     .pill.deadline { background: var(--urgent-bg); color: var(--urgent); border-color: var(--urgent-border); border-style: dashed; font-weight: 500; }
     .pill.result { background: var(--result-bg); color: var(--result); border-color: var(--result-border); font-weight: 600; }
     .pill.extra { background: var(--extra-bg); color: var(--extra); border-color: var(--extra-border); border-style: dashed; }
+    .pill.class { background: var(--acad-bg); color: var(--acad); border-color: var(--acad-border); }
+    .pill.class.is-off { background: var(--surface-2); color: var(--text-3); border-color: var(--border); border-style: dashed; font-weight: 500; }
 
     .tl-meta {
       display: flex;
@@ -804,6 +812,14 @@
       opacity: 0.9;
     }
 
+    .tl-item.is-class {
+      border-left: 3px solid var(--acad);
+    }
+
+    .tl-item.is-class.is-class-off {
+      border-left: 3px dashed var(--text-3);
+    }
+
     .tl-date {
       font-family: 'JetBrains Mono', monospace;
       display: flex;
@@ -895,6 +911,8 @@
     .tag.both { background: var(--both-bg); color: var(--both); border-color: var(--both-border); }
     .tag.deadline { background: var(--urgent-bg); color: var(--urgent); border-color: var(--urgent-border); }
     .tag.extra { background: var(--extra-bg); color: var(--extra); border-color: var(--extra-border); }
+    .tag.class { background: var(--acad-bg); color: var(--acad); border-color: var(--acad-border); }
+    .tag.class-off { background: var(--surface-2); color: var(--text-3); border-color: var(--border); border-style: dashed; }
 
     .tl-major {
       font-size: 11.5px;
@@ -1648,14 +1666,14 @@
     <div id="calendarView">
       <div class="calendars-wrap">
         <div class="cal-card">
-          <div class="cal-month">2026년 12월 <span>원서 마감 &amp; 전반기 시험</span></div>
+          <div class="cal-month">2026년 12월 <span>원서 마감 · 전반기 시험 · 학원 수업</span></div>
           <div class="weekdays">
             <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
           </div>
           <div class="days" id="cal-2026-12"></div>
         </div>
         <div class="cal-card">
-          <div class="cal-month">2027년 1월 <span>후반기 시험</span></div>
+          <div class="cal-month">2027년 1월 <span>후반기 시험 · 학원 보강</span></div>
           <div class="weekdays">
             <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
           </div>
@@ -2443,13 +2461,80 @@
         major: '12/2(수) ~ 1/22(금) 13:00 원서접수 사이트 업로드',
         note: '저용량 PDF 1개로 합본 업로드(방문·우편 불가). 13시 마감이니 오전 중 완료 권장!',
         checks: ['찬 PDF 업로드', '빈 PDF 업로드']
+      },
+
+      // Academy classes — 영수통합(황) 반 (기존 수업: 토·일 10:00~14:00)
+      {
+        id: 'cls-1213',
+        date: '2026-12-13',
+        time: '수업 없음',
+        type: 'class',
+        classKind: 'off',
+        who: 'both',
+        univ: '학원 휴강 · 영수통합(황)',
+        short: '학원 휴강',
+        major: '이화여대 필기고사일 · 12/27(일) 10:00~14:00 보강',
+        note: '12/13(일) 영수통합(황)은 학원 휴강입니다(이화여대 필기고사). 같은 날 기출풀이반(장)·영수통합(장)도 휴강이며, 세 반 모두 12/27(일) 10:00~14:00에 보강합니다.',
+        checks: []
+      },
+      {
+        id: 'cls-1219',
+        date: '2026-12-19',
+        time: '수업 없음',
+        type: 'class',
+        classKind: 'off',
+        who: 'both',
+        univ: '학원 휴강 · 영수통합(황)',
+        short: '학원 휴강',
+        major: '연세대·고려대·숙명여대·경기대 필기고사일 · 1/3(일) 10:00~14:00 보강',
+        note: '12/19(토) 영수통합(황) 수업은 휴강입니다(연세대·고려대·숙명여대·경기대 필기고사). 1/3(일) 10:00~14:00 보강으로 대체됩니다.',
+        checks: []
+      },
+      {
+        id: 'cls-1220',
+        date: '2026-12-20',
+        time: '18:00~22:00 (기존 10:00~14:00)',
+        type: 'class',
+        classKind: 'moved',
+        who: 'both',
+        univ: '학원 수업 시간 변경 · 영수통합(황)',
+        short: '학원 18시',
+        major: '국민대 필기고사일 · 저녁 수업으로 이동',
+        note: '국민대 필기고사일이라 영수통합(황) 수업이 10:00~14:00에서 18:00~22:00로 밀렸습니다. 같은 날 국민대 시험과 수업이 겹쳐 하루가 길어집니다.',
+        checks: []
+      },
+      {
+        id: 'cls-1227',
+        date: '2026-12-27',
+        time: '10:00~14:00',
+        type: 'class',
+        classKind: 'makeup',
+        who: 'both',
+        univ: '학원 보강 · 영수통합(황)',
+        short: '학원 보강',
+        major: '12/13(일) 이화여대 휴강분 보강',
+        note: '12/13(일) 휴강분을 이 날 오전에 보강합니다. 전날 12/26(토) 단국대(찬) 시험, 다음 날 12/28(월) 가천대(찬·빈) 시험 사이의 주말이라 체력 배분이 중요합니다.',
+        checks: []
+      },
+      {
+        id: 'cls-0103',
+        date: '2027-01-03',
+        time: '10:00~14:00',
+        type: 'class',
+        classKind: 'makeup',
+        who: 'both',
+        univ: '학원 보강 · 영수통합(황)',
+        short: '학원 보강',
+        major: '12/19(토) 휴강분 보강',
+        note: '12/19(토) 휴강분을 이 날 오전에 보강합니다. 1월 첫 주말 수업이라 새해 첫 일정으로 잡아 두세요.',
+        checks: []
       }
     ];
 
     let state = {
       person: 'all', // 'all' | 'chan' | 'bin'
       view: 'calendar', // 'calendar' | 'timeline' | 'alluniv'
-      typeFilter: 'all', // 'all' | 'doc' | 'exam' | 'result'
+      typeFilter: 'all', // 'all' | 'class' | 'doc' | 'exam' | 'result'
       showPast: false,
       univFilter: 'applied', // 'applied' | 'open' | 'unapplied' | 'all'
       expandedUnivs: new Set(),
@@ -2502,6 +2587,7 @@
     function pillClass(ev) {
       if (ev.who === 'extra') return 'extra';
       if (ev.type === 'result') return 'result';
+      if (ev.type === 'class') return 'class';
       if (ev.type === 'deadline' || ev.type === 'doc') return 'deadline';
       return ev.who; // chan | bin | both
     }
@@ -2607,14 +2693,14 @@
         dayEvents.forEach(ev => {
           const pill = document.createElement('div');
           const done = isEventDone(ev);
-          const icon = done ? '✓' : (ev.type === 'exam' ? '✏️' : ev.type === 'doc' ? '📄' : ev.type === 'result' ? '📢' : '⏰');
+          const icon = done ? '✓' : (ev.type === 'exam' ? '✏️' : ev.type === 'doc' ? '📄' : ev.type === 'result' ? '📢' : ev.type === 'class' ? '📚' : '⏰');
           let dotsHtml = '<span class="pill-dots">';
           if (ev.who === 'chan' || ev.who === 'both') dotsHtml += '<span class="p-dot chan" title="찬"></span>';
           if (ev.who === 'bin' || ev.who === 'both') dotsHtml += '<span class="p-dot bin" title="빈"></span>';
           if (ev.who === 'extra') dotsHtml += '<span class="p-dot extra" title="관심 후보"></span>';
           dotsHtml += '</span>';
 
-          pill.className = `pill ${pillClass(ev)} ${ev.type === 'exam' ? 'is-exam' : ''} ${done ? 'is-done' : ''}`;
+          pill.className = `pill ${pillClass(ev)} ${ev.type === 'exam' ? 'is-exam' : ''} ${ev.type === 'class' && ev.classKind === 'off' ? 'is-off' : ''} ${done ? 'is-done' : ''}`;
           pill.innerHTML = `<div class="pill-head">${dotsHtml}<span>${icon}</span></div><div>${ev.short}</div>`;
           cell.appendChild(pill);
         });
@@ -2651,6 +2737,10 @@
       if (ev.type === 'deadline' || ev.type === 'doc') card.classList.add('is-deadline');
       if (ev.type === 'result') card.classList.add('is-result');
       if (ev.type === 'exam' && (ev.who === 'chan' || ev.who === 'bin' || ev.who === 'both')) card.classList.add('is-' + ev.who);
+      if (ev.type === 'class') {
+        card.classList.add('is-class');
+        if (ev.classKind === 'off') card.classList.add('is-class-off');
+      }
       if (ev.who === 'extra') card.classList.add('is-extra');
       if (done) card.classList.add('is-done');
       if (ev.date < TODAY) card.classList.add('is-past');
@@ -2703,7 +2793,13 @@
       }
 
       const whoClass = ev.who === 'extra' ? 'extra' : ev.who;
-      const typeTag = ev.type === 'deadline'
+      const typeTag = ev.type === 'class'
+        ? (ev.classKind === 'off'
+          ? '<span class="tag class-off">🚫 학원 휴강</span>'
+          : ev.classKind === 'makeup'
+          ? '<span class="tag class">🔁 보강 수업</span>'
+          : '<span class="tag class">🕘 시간 변경</span>')
+        : ev.type === 'deadline'
         ? '<span class="tag deadline">⏰ 원서 마감</span>'
         : ev.type === 'doc'
         ? '<span class="tag deadline">📄 서류 마감</span>'
@@ -2931,7 +3027,7 @@
         .sort((a, b) => Number(isEventDone(a)) - Number(isEventDone(b)));
       listEl.innerHTML = '';
       if (evs.length === 0) {
-        listEl.innerHTML = '<div class="empty-msg">이 날짜에는 등록된 편입 마감/시험 일정이 없습니다.</div>';
+        listEl.innerHTML = '<div class="empty-msg">이 날짜에는 등록된 일정이 없습니다.</div>';
         if (mapBox) mapBox.classList.add('hidden');
         return;
       }
@@ -3017,7 +3113,7 @@
         const bar = document.createElement('div');
         bar.className = 'univ-list-bar';
         bar.innerHTML = `
-          <span>오늘·남은 할 일 ${upcoming.length}건 · 날짜순</span>
+          <span>오늘·남은 일정 ${upcoming.length}건 · 날짜순</span>
           <button class="univ-expand-all-btn" type="button" id="toggleAllTlBtn">${allOpen ? '모두 접기' : '모두 펼치기'}</button>
         `;
         el.appendChild(bar);
@@ -3919,12 +4015,14 @@
       const docCnt = evs.filter(e => e.type === 'doc').length;
       const examCnt = evs.filter(e => e.type === 'exam').length;
       const resCnt = evs.filter(e => e.type === 'result').length;
+      const clsCnt = evs.filter(e => e.type === 'class').length;
 
       const items = [
         { key: 'all', label: `전체 ${evs.length}` },
         { key: 'doc', label: `📄서류 ${docCnt}` },
         { key: 'exam', label: `✏️시험 ${examCnt}` },
-        { key: 'result', label: `📢발표 ${resCnt}` }
+        { key: 'result', label: `📢발표 ${resCnt}` },
+        { key: 'class', label: `📚학원 ${clsCnt}` }
       ];
 
       el.innerHTML = items.map(it =>
