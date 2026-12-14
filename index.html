@@ -1612,6 +1612,155 @@
     .univ-major-stat.pending { color: var(--urgent); }
     .univ-major-stat.plan { color: var(--bin); }
 
+    /* Same-day Comparison Card */
+    .day-compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--both);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      box-shadow: var(--shadow);
+    }
+
+    .day-compare-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .day-compare-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .day-compare-pill {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--both-bg);
+      color: var(--both);
+      border: 1px solid var(--both-border);
+    }
+
+    .day-compare-chevron {
+      font-size: 11px;
+      color: var(--text-3);
+      transition: transform 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .day-compare-card.is-expanded .day-compare-chevron {
+      transform: rotate(180deg);
+    }
+
+    .day-compare-sub {
+      font-size: 11.5px;
+      color: var(--text-2);
+      margin-top: 2px;
+    }
+
+    .day-compare-body {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-compare-card.is-expanded .day-compare-body {
+      display: flex;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 480px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-col {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .compare-col.is-pick {
+      border-color: var(--done-border);
+      background: var(--done-bg);
+    }
+
+    .compare-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .compare-col-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+
+    .compare-col.is-pick .compare-col-badge {
+      background: var(--done);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .compare-kv {
+      font-size: 11px;
+      color: var(--text-2);
+      line-height: 1.4;
+    }
+
+    .compare-kv strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .compare-verdict {
+      font-size: 11.5px;
+      color: var(--text);
+      background: var(--both-bg);
+      border: 1px solid var(--both-border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      line-height: 1.45;
+    }
+
+    .compare-verdict strong {
+      color: var(--both);
+    }
+
     .map-links-box {
       margin-top: 10px;
       padding-top: 10px;
@@ -2582,6 +2731,7 @@
       showPast: false,
       univFilter: 'applied', // 'applied' | 'open' | 'unapplied' | 'all'
       expandedUnivs: new Set(),
+      expandedCompareDays: new Set(['01/08(금)']),
       univExpandAll: false,
       expandedTimeline: new Set(),
       tlExpandAll: false,
@@ -3924,6 +4074,129 @@
         groupMap[dk].items.push(u);
       });
 
+      const DAY_COMPARISONS = {
+        '01/02(토)': {
+          title: '세종대(09시) vs 성균관대(13시)',
+          pill: '택1 권장',
+          summary: '토익 무관·수학 100% 대형 TO(세종) vs 영어50+수학50 상향 도전(성대)',
+          cols: [
+            {
+              name: '세종대',
+              badge: '추천 · TO 큼',
+              pick: true,
+              rows: [
+                ['설립·학비', '사립 · 공학 연 ~890만'],
+                ['26년 경쟁률', '일반 평균 23.37:1'],
+                ['전형 유불리', '수학 100% (토익·전적대 무관)'],
+                ['핵심 TO', 'AI데이터 36 · AI로봇 22 · 콘텐츠SW 22']
+              ]
+            },
+            {
+              name: '성균관대',
+              badge: '상향 도전',
+              pick: false,
+              rows: [
+                ['설립·학비', '사립 · 공학 연 ~950만'],
+                ['26년 경쟁률', '일반 평균 21.23:1 (27년 48명 축소)'],
+                ['전형 유불리', '영어 50+수학 50 → 2차 서류·면접'],
+                ['핵심 TO', '컴공 11 · 전자전기 7']
+              ]
+            }
+          ],
+          verdict: '<strong>판단 포인트:</strong> 시험 시간 차(09시/13시)는 있으나 체력·이동상 택1이 정석. 수학 100%에 TO가 큰 <strong>세종대</strong>가 현찬·현빈 모두 합격 확률 면에서 유리해요.'
+        },
+        '01/08(금)': {
+          title: '서울과기대(10시) vs 인하대(15시)',
+          pill: '찬 인하 기지원 · 대안 비교',
+          summary: '국립 반값 학비·낮은 경쟁률(과기대) vs 토익 무관 필기 100%(인하대)',
+          cols: [
+            {
+              name: '서울과기대',
+              badge: '국립 · 가성비',
+              pick: false,
+              rows: [
+                ['설립·학비', '국립 · 공학 연 ~558만 (사립의 63%)'],
+                ['26년 경쟁률', '일반 15.57:1 (지능반도체 12.7:1)'],
+                ['전형 유불리', '토익 100+수학 100+면접 (토익 ~15점 불리)'],
+                ['핵심 TO', 'AI응용 17 · 지능형반도체 9 (컴/AI 가산 없음)']
+              ]
+            },
+            {
+              name: '인하대',
+              badge: '찬 완료 · 필기승부',
+              pick: true,
+              rows: [
+                ['설립·학비', '사립 · 공학 연 ~888만'],
+                ['26년 경쟁률', '일반 39.36:1 (반도체시스템 30.3:1)'],
+                ['전형 유불리', '1차 필기(영+수) 100% · 토익 미반영'],
+                ['핵심 TO', '반도체시스템 10 · 공대계열 12']
+              ]
+            }
+          ],
+          verdict: '<strong>판단 포인트:</strong> 겉보기 경쟁률과 학비는 <strong>서울과기대(국립)</strong>가 훨씬 유리하지만, 토익 740·760 기준 어학 환산 손해(~15점)와 컴공/AI 동일계 가산 미적용 탓에 1단계 컷이 빡빡해요. <strong>인하대</strong>는 토익을 안 봐서 필기 실력으로 뒤집기 좋아요. (노원→인천 이동 100분↑이라 택1 권장)'
+        },
+        '01/09(토)': {
+          title: '서강대(10시) + 한양대(14:10)',
+          pill: '2호선 30분 · 병행 가능',
+          summary: '찬·빈 한양대 기지원 완료 · 체력 감수 시 서강대 오전 추가 가능',
+          cols: [
+            {
+              name: '서강대',
+              badge: '상향 추가 후보',
+              pick: false,
+              rows: [
+                ['설립·학비', '사립 · 공학 연 ~990만'],
+                ['26년 경쟁률', '일반 58.32:1 (최상위권 고경쟁)'],
+                ['전형 유불리', '영어 30+수학 20(90%) + 전적대 10%'],
+                ['핵심 TO', '전자 10 · 기계 8 · 화공생명 7']
+              ]
+            },
+            {
+              name: '한양대 서울',
+              badge: '찬·빈 완료 · 주력',
+              pick: true,
+              rows: [
+                ['설립·학비', '사립 · 공학 연 ~930만'],
+                ['26년 경쟁률', '일반 37.98:1 (컴소 28명 19.68:1)'],
+                ['전형 유불리', '1차 수학 100% (토익 600↑ 통과)'],
+                ['핵심 TO', '컴퓨터소프트웨어학부 22명']
+              ]
+            }
+          ],
+          verdict: '<strong>판단 포인트:</strong> 서강대 12시 종료 후 2호선(신촌/대흥→한양대역) 30분이면 입실 가능해 <strong>유일하게 현실적 병행 가능</strong>해요. 단, 오후 한양대(수학 100%) 컨디션 저하를 감수할지 판단이 필요해요.'
+        },
+        '01/10(일)': {
+          title: '동국대(10시) vs 중앙대(14시)',
+          pill: '이동 70~80분 주의',
+          summary: '찬·빈 중앙대 기지원 완료 · 빈 동국대 희망(이동·체력 리스크)',
+          cols: [
+            {
+              name: '동국대 서울',
+              badge: '빈 희망 · TO 큼',
+              pick: false,
+              rows: [
+                ['설립·학비', '사립 · 공학 연 ~900만'],
+                ['26년 경쟁률', '일반 49.22:1'],
+                ['전형 유불리', '1차 영40+수60 → 2차 전적대 30%'],
+                ['핵심 TO', '컴퓨터·AI 29 · 기계로봇 20 · 반도체 7']
+              ]
+            },
+            {
+              name: '중앙대 서울',
+              badge: '찬·빈 완료 · 주력',
+              pick: true,
+              rows: [
+                ['설립·학비', '사립 · 공학 연 ~920만'],
+                ['26년 경쟁률', '일반 23.13:1 (SW 23.76:1)'],
+                ['전형 유불리', '1차 수학(나) 100% → 2차 서류 40%'],
+                ['핵심 TO', '소프트웨어학부 26명']
+              ]
+            }
+          ],
+          verdict: '<strong>판단 포인트:</strong> 동국대는 TO가 크지만 11:30 종료 후 충무로→흑석역 이동(70~80분)으로 <strong>중앙대 13:00 입실이 빠듯</strong>해요. 수학 100%인 중앙대 SW에 컨디션을 온전히 쓰는 편이 안전해요.'
+        }
+      };
+
       const groupedHtml = groups.map(g => {
         const appliedNames = appliedByDay[g.dayKey] || [];
         const whoLabel = state.person === 'chan' ? '찬 기지원' : state.person === 'bin' ? '빈 기지원' : '기지원';
@@ -3935,12 +4208,44 @@
         } else if (appliedNames.length === 0 && f !== 'applied') {
           badgeHtml = `<span class="univ-tag rec">단독일</span>`;
         }
+
+        const cmp = DAY_COMPARISONS[g.dayKey];
+        let compareHtml = '';
+        if (cmp && (g.items.length >= 2 || appliedNames.length > 0)) {
+          const isCmpOpen = state.expandedCompareDays && state.expandedCompareDays.has(g.dayKey);
+          const colsHtml = cmp.cols.map(col => `
+            <div class="compare-col ${col.pick ? 'is-pick' : ''}">
+              <div class="compare-col-head">
+                <span>${col.name}</span>
+                <span class="compare-col-badge">${col.badge}</span>
+              </div>
+              ${col.rows.map(([k, v]) => `<div class="compare-kv"><strong>${k}</strong> · ${v}</div>`).join('')}
+            </div>
+          `).join('');
+          compareHtml = `
+            <div class="day-compare-card ${isCmpOpen ? 'is-expanded' : ''}" data-cmp-day="${g.dayKey}">
+              <div class="day-compare-head" role="button" tabindex="0">
+                <div>
+                  <div class="day-compare-title">⚖️ ${cmp.title} <span class="day-compare-pill">${cmp.pill}</span></div>
+                  <div class="day-compare-sub">${cmp.summary}</div>
+                </div>
+                <span class="day-compare-chevron">▾</span>
+              </div>
+              <div class="day-compare-body">
+                <div class="compare-grid">${colsHtml}</div>
+                <div class="compare-verdict">${cmp.verdict}</div>
+              </div>
+            </div>
+          `;
+        }
+
         return `
           <div class="tl-date-group">
             <div class="tl-date-header">
               <span class="tl-day">📅 ${g.dayKey}</span>
               ${badgeHtml}
             </div>
+            ${compareHtml}
             <div class="univ-list">${g.items.map(cardHtml).join('')}</div>
           </div>
         `;
@@ -4004,6 +4309,18 @@
           renderAllUniv();
         });
       }
+
+      container.querySelectorAll('.day-compare-head').forEach(headEl => {
+        headEl.addEventListener('click', () => {
+          const card = headEl.closest('.day-compare-card');
+          if (!card) return;
+          const dk = card.dataset.cmpDay;
+          const willExpand = !card.classList.contains('is-expanded');
+          card.classList.toggle('is-expanded', willExpand);
+          if (willExpand) state.expandedCompareDays.add(dk);
+          else state.expandedCompareDays.delete(dk);
+        });
+      });
 
       container.querySelectorAll('.univ-card-summary').forEach(sumEl => {
         sumEl.addEventListener('click', () => {
