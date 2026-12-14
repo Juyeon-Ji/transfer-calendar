@@ -680,36 +680,20 @@
       box-shadow: var(--shadow);
     }
 
-    #univChips .sum-pill[data-ufilter="unapplied"] {
-      background: rgba(245, 158, 11, 0.13);
-      color: #b45309;
-      border: 1px solid rgba(245, 158, 11, 0.28);
-    }
-
-    #univChips .sum-pill[data-ufilter="unapplied"].active {
-      background: #f59e0b;
-      color: #ffffff;
-      border-color: #d97706;
-      box-shadow: var(--shadow);
-    }
-
     #univChips .sum-pill[data-ufilter="applied"].active {
       color: #15803d;
     }
 
+    #univChips .sum-pill[data-ufilter="unapplied"].active {
+      color: #d97706;
+    }
+
     @media (prefers-color-scheme: dark) {
-      #univChips .sum-pill[data-ufilter="unapplied"] {
-        background: rgba(245, 158, 11, 0.18);
-        color: #fbbf24;
-        border-color: rgba(251, 191, 36, 0.3);
-      }
-      #univChips .sum-pill[data-ufilter="unapplied"].active {
-        background: #d97706;
-        color: #ffffff;
-        border-color: #f59e0b;
-      }
       #univChips .sum-pill[data-ufilter="applied"].active {
         color: #4ade80;
+      }
+      #univChips .sum-pill[data-ufilter="unapplied"].active {
+        color: #fbbf24;
       }
     }
 
@@ -1882,7 +1866,6 @@
         </div>
         <div class="summary-chips" id="summaryChips"></div>
         <div class="summary-chips hidden" id="univChips">
-          <button class="sum-pill" data-ufilter="all">전체</button>
           <button class="sum-pill active" data-ufilter="applied">지원</button>
           <button class="sum-pill" data-ufilter="unapplied">미지원</button>
         </div>
