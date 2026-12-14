@@ -2949,43 +2949,7 @@
 
       const effectiveChecks = getEventChecks(ev);
 
-      let checksHtml = '';
-      if (effectiveChecks.length > 0) {
-        const visibleChecks = effectiveChecks
-          .map((label, idx) => ({ label, idx }))
-          .filter(it => isCheckVisibleForPerson(it.label));
-        if (visibleChecks.length > 0) {
-          const renderChkItem = ({ label, idx }, stripPrefix) => {
-            const k = checkKey(ev.id, idx);
-            const isChecked = localStorage.getItem(k) === '1';
-            const displayLabel = stripPrefix ? label.replace(/^(찬|빈)\s+/, '') : label;
-            const pastMatch = label.match(/기출\s*(26|25|24)$/);
-            const linkBtnHtml = pastMatch
-              ? `<button type="button" class="chk-link-btn" data-past-ev="${ev.id}" data-year="${pastMatch[1]}" title="${pastMatch[1]}년 기출 링크 열기">↗</button>`
-              : '';
-            return `
-              <span class="chk-wrap">
-                <label class="chk-label ${isChecked ? 'checked' : ''}" data-key="${k}">
-                  <input type="checkbox" ${isChecked ? 'checked' : ''} />
-                  <span>${displayLabel}</span>
-                </label>${linkBtnHtml}
-              </span>
-            `;
-          };
-          const chanList = visibleChecks.filter(it => it.label.startsWith('찬'));
-          const binList = visibleChecks.filter(it => it.label.startsWith('빈'));
-          const etcList = visibleChecks.filter(it => !it.label.startsWith('찬') && !it.label.startsWith('빈'));
-          if (chanList.length > 0) {
-            checksHtml += `<div class="check-row check-group"><span class="check-who chan">찬</span>${chanList.map(it => renderChkItem(it, true)).join('')}</div>`;
-          }
-          if (binList.length > 0) {
-            checksHtml += `<div class="check-row check-group"><span class="check-who bin">빈</span>${binList.map(it => renderChkItem(it, true)).join('')}</div>`;
-          }
-          if (etcList.length > 0) {
-            checksHtml += `<div class="check-row">${etcList.map(it => renderChkItem(it, false)).join('')}</div>`;
-          }
-        }
-      }
+      const checksHtml = '';
 
       const whoClass = ev.who === 'extra' ? 'extra' : ev.who;
       const typeTag = ev.type === 'class'
